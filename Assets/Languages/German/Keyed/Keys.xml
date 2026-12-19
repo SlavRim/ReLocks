@@ -18,6 +18,10 @@
   <Locks_DebugWidget>Debug-Schaltflächen</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>Fügt jeder Tür des Spielers Debug-Schaltflächen hinzu: prüfen, warum eine Figur die Tür benutzen kann oder nicht, und das Schloss zurücksetzen.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>Schloss-Tab beim Auswählen einer Tür öffnen</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>Wenn aktiviert, öffnet das Auswählen einer einzelnen Tür mit Schloss ihren Schloss-Tab, außer ein anderer Tab der Tür ist bereits offen.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Schloss</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>Wenn aktiviert, dürfen auch feindliche Figuren (Angreifer, Menschenjäger, Kolonisten im Berserkerrausch), die durch die offene Tür geschlüpft sind, diese Tür benutzen, um wieder hinauszukommen. Deaktiviert lassen, um sie eingesperrt zu halten.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Hineingeschlüpfte Feinde kommen wieder heraus</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>Wegpräferenz</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>Wie sehr Figuren diese Tür auf ihrem Weg meiden. Eine gemiedene Tür öffnet sich wie gewohnt: Figuren gehen hindurch, wenn es keinen anderen Weg gibt oder der andere Weg viel länger ist. Feindliche Figuren ignorieren dies.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>Wegpräferenz: {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>Normal</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>Figuren benutzen diese Tür wie jede andere.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>Meiden</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>Figuren nehmen einen anderen Weg, wenn er höchstens etwa 10 Felder länger ist.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>Stark meiden</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>Figuren nehmen einen anderen Weg, wenn er höchstens etwa 40 Felder länger ist.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>Notlösung</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>Figuren benutzen diese Tür nur, wenn es keinen anderen Weg gibt oder der andere Weg sehr lang ist (über etwa 230 Felder).</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>Wenn aktiviert, können Gehegetiere die Tür nicht passieren. Manche Türen halten Tiere nicht auf (z. B. die Tierklappe). Siehe „roamerCanOpen“ in den Defs.</Locks_ITabPensDoorDesc>
 

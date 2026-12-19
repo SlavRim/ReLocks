@@ -11,6 +11,7 @@ public class LocksSettings : ModSettings
     public static bool revoltRespectsLocks = true;
     public static bool alwaysPensDoor;
     public static bool anomaliesIgnoreLocks = true;
+    public static bool openTabOnSelect = true;
     public static bool debugButton;
 
     public static void ResetToDefaults()
@@ -20,6 +21,7 @@ public class LocksSettings : ModSettings
         revoltRespectsLocks = true;
         alwaysPensDoor = false;
         anomaliesIgnoreLocks = true;
+        openTabOnSelect = true;
         debugButton = false;
     }
 
@@ -32,6 +34,7 @@ public class LocksSettings : ModSettings
 
         Scribe_Values.Look(ref alwaysPensDoor, ScribePrefix.Locks + "AlwaysPensDoor", false, true);
         Scribe_Values.Look(ref anomaliesIgnoreLocks, ScribePrefix.Locks + "AnomaliesIgnoreLocks", true, true);
+        Scribe_Values.Look(ref openTabOnSelect, ScribePrefix.Locks + "OpenTabOnSelect", true, true);
         Scribe_Values.Look(ref debugButton, ScribePrefix.Locks + "DebugButton", false, true);
     }
 
@@ -45,6 +48,7 @@ public class LocksSettings : ModSettings
         builder.AppendLine($"|revoltRespectsLocks|{revoltRespectsLocks}|");
         builder.AppendLine($"|alwaysPensDoor|{alwaysPensDoor}|");
         builder.AppendLine($"|anomaliesIgnoreLocks|{anomaliesIgnoreLocks}|");
+        builder.AppendLine($"|openTabOnSelect|{openTabOnSelect}|");
         builder.AppendLine($"|debugButton|{debugButton}|");
         return builder;
     }

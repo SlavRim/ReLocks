@@ -18,6 +18,10 @@
   <Locks_DebugWidget>デバッグボタン</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>プレイヤーのすべてのドアにデバッグボタンを追加します.人物がドアを使える理由や使えない理由を確認したり,錠をリセットしたりできます.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>ドアを選択したときに錠タブを開く</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>有効にすると,錠のあるドアを1つ選択したときにその錠タブが開きます.ただし,そのドアのほかのタブがすでに開いている場合を除きます.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>錠</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>有効にすると,開いたドアから紛れ込んだ敵対する人物(襲撃者,殺人鬼化した動物,狂暴化した入植者)も,このドアを使って外へ戻れます.閉じ込めておくには無効のままにしてください.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>紛れ込んだ敵は外へ戻れる</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>経路の優先度</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>移動の際に人物がこのドアをどれだけ避けるか.避けられるドアも普段通り開きます.ほかに道がないときや,ほかの道がずっと長いときは通ります.敵対する人物はこの設定を無視します.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>経路の優先度:{0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>通常</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>人物はほかのドアと同じようにこのドアを使います.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>避ける</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>ほかの道が約10マス以内の遠回りなら,人物はそちらを通ります.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>強く避ける</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>ほかの道が約40マス以内の遠回りなら,人物はそちらを通ります.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>最後の手段</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>ほかに道がないか,ほかの道がとても長い(約230マス超)ときだけ,人物はこのドアを使います.</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>有効にすると,ペンの家畜はこのドアを通れません.家畜を止められないドアもあります(例：家畜用出入口).defの"roamerCanOpen"を確認してください.</Locks_ITabPensDoorDesc>
 

@@ -18,6 +18,10 @@
   <Locks_DebugWidget>Widget de débogage</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>Ajoute des boutons de débogage à chaque porte du joueur : vérifier pourquoi un pion peut ou non utiliser la porte, et réinitialiser la serrure.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>Ouvrir l'onglet Serrure à la sélection d'une porte</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>Si activé, sélectionner une seule porte munie d'une serrure ouvre son onglet Serrure, sauf si un autre onglet de la porte est déjà ouvert.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Serrure</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>Si activé, les pions hostiles (pillards, animaux en chasse à l'homme, colons en folie furieuse) qui se faufilent par la porte ouverte peuvent eux aussi l'utiliser pour ressortir. Laissez désactivé pour les garder enfermés.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Les hostiles qui se faufilent peuvent ressortir</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>Préférence de passage</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>À quel point les pions évitent cette porte sur leur chemin. Une porte évitée s'ouvre comme d'habitude : les pions la traversent quand il n'y a pas d'autre chemin, ou quand l'autre chemin est bien plus long. Les pions hostiles n'en tiennent pas compte.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>Préférence de passage : {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>Normale</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>Les pions utilisent cette porte comme n'importe quelle autre.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>Éviter</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>Les pions prennent un autre chemin s'il n'est pas plus long que d'environ 10 cases.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>Éviter fortement</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>Les pions prennent un autre chemin s'il n'est pas plus long que d'environ 40 cases.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>En dernier recours</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>Les pions n'utilisent cette porte que s'il n'y a pas d'autre chemin, ou si l'autre chemin est très long (plus d'environ 230 cases).</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>Si activé, les animaux d'enclos ne peuvent pas franchir la porte. Certaines portes ne bloquent pas les animaux (par ex. le rideau à animaux). Voir « roamerCanOpen » dans les defs.</Locks_ITabPensDoorDesc>
 

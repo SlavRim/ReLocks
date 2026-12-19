@@ -36,6 +36,10 @@ public class LockData : IExposable
     {
         CurrentState.ExposeData("current");
         WantedState.ExposeData("wanted");
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            ApplyInstantSettings();
+        }
     }
 
     // Utilities
@@ -43,6 +47,15 @@ public class LockData : IExposable
     #region Utilities
 
     public bool NeedChange => CurrentState != WantedState;
+
+    /// <summary>
+    ///   Gives the current state the wanted settings that take effect without a pawn: the path preference only
+    ///   tells pawns which way to walk, it locks nothing. Call it after every change to <see cref="WantedState" />.
+    /// </summary>
+    internal void ApplyInstantSettings()
+    {
+        CurrentState.Preference = WantedState.Preference;
+    }
 
     /// <summary>
     ///   A pawn can apply a pending change when it holds a "key" under either the state the door is in now

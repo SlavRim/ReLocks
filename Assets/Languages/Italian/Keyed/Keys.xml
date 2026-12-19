@@ -18,6 +18,10 @@
   <Locks_DebugWidget>Pulsanti di debug</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>Aggiunge pulsanti di debug a ogni porta del giocatore: verifica perché un personaggio può o non può usare la porta e reimposta la serratura.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>Apri la scheda Serratura quando si seleziona una porta</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>Se attivo, selezionare una sola porta con serratura ne apre la scheda Serratura, a meno che non sia già aperta un'altra scheda della porta.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Serratura</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>Se attivo, anche i personaggi ostili (predoni, animali assetati di sangue, coloni in preda alla furia) che passano di nascosto dalla porta aperta possono usarla per tornare fuori. Lascialo disattivo per tenerli chiusi dentro.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Gli ostili entrati di nascosto possono uscire</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>Preferenza di percorso</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>Quanto i personaggi evitano questa porta lungo il tragitto. Una porta evitata si apre come sempre: i personaggi la attraversano quando non c'è un'altra strada, o quando l'altra strada è molto più lunga. I personaggi ostili lo ignorano.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>Preferenza di percorso: {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>Normale</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>I personaggi usano questa porta come qualsiasi altra.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>Evita</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>I personaggi prendono un'altra strada se è più lunga di non più di circa 10 caselle.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>Evita molto</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>I personaggi prendono un'altra strada se è più lunga di non più di circa 40 caselle.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>Ultima risorsa</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>I personaggi usano questa porta solo quando non c'è un'altra strada, o l'altra strada è molto lunga (oltre circa 230 caselle).</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>Se attivo, gli animali da recinto non possono attraversare la porta. Alcune porte potrebbero non bloccare gli animali (ad es. la striscia per animali). Vedi "roamerCanOpen" nelle def.</Locks_ITabPensDoorDesc>
 

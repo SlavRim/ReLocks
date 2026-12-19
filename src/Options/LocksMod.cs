@@ -42,6 +42,10 @@ internal class LocksMod : Mod
             listingStandard.Gap(GAP_HEIGHT);
         }
 
+        listingStandard.CheckboxLabeled(Translations.OpenTabOnSelect.Translate(), ref LocksSettings.openTabOnSelect,
+            Translations.OpenTabOnSelectDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
         listingStandard.CheckboxLabeled(Translations.DebugWidget.Translate(), ref LocksSettings.debugButton,
             Translations.DebugWidgetDescription.Translate());
         listingStandard.Gap(GAP_HEIGHT);

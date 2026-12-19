@@ -19,6 +19,58 @@ public static class LockLinks
         return GroupOf(door) != None;
     }
 
+    /// <summary>
+    ///   The door the Lock tab shows: the single selected thing, or the first of several selected doors when they
+    ///   all belong to one link group on one map. Linked doors share their settings, so one tab can edit them all.
+    /// </summary>
+    public static ThingWithComps? SelectedTabDoor()
+    {
+        var selector = Find.Selector;
+        if (selector is null)
+        {
+            return null;
+        }
+
+        if (selector.NumSelected == 1)
+        {
+            return selector.SingleSelectedThing as ThingWithComps;
+        }
+
+        return SelectedLinkedDoor(selector.SelectedObjects);
+    }
+
+    /// <summary>The first of <paramref name="selected" /> when they are two or more doors of one link group.</summary>
+    public static ThingWithComps? SelectedLinkedDoor(List<object> selected)
+    {
+        if (selected.Count < 2)
+        {
+            return null;
+        }
+
+        ThingWithComps? first = null;
+        var group = None;
+        for (var i = 0; i < selected.Count; i++)
+        {
+            if (selected[i] is not ThingWithComps { Spawned: true } door ||
+                door.GetComp<CompLock>() is not { LinkGroup: not None } comp)
+            {
+                return null;
+            }
+
+            if (first is null)
+            {
+                first = door;
+                group = comp.LinkGroup;
+            }
+            else if (comp.LinkGroup != group || door.Map != first.Map)
+            {
+                return null;
+            }
+        }
+
+        return first;
+    }
+
     /// <summary>The spawned doors on the door's map that share its link group, optionally including the door.</summary>
     public static List<ThingWithComps> Members(ThingWithComps? door, bool includeSelf)
     {

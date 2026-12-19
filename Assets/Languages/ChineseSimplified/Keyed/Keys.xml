@@ -18,6 +18,10 @@
   <Locks_DebugWidget>调试按钮</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>在玩家的每扇门上添加调试按钮：检查某个角色为何能或不能使用此门，以及重置门锁。</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>选中门时打开门锁标签页</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>启用后，选中单扇带锁的门时会打开它的门锁标签页，除非该门的其他标签页已经打开。</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>门锁</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>启用后，趁门打开时溜进来的敌对角色（袭击者、猎杀人类的动物、狂暴的殖民者）也可以通过此门再出去。保持禁用可以把他们关在里面。</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>溜进来的敌人可以出去</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>路径偏好</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>角色在前往某处时有多回避这扇门。被回避的门照常开启：没有其他路径，或其他路径长得多时，角色仍会穿过它。敌对角色会忽略此设置。</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>路径偏好：{0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>正常</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>角色像使用其他门一样使用这扇门。</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>回避</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>如果其他路径最多只长约 10 格，角色会改走其他路径。</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>强烈回避</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>如果其他路径最多只长约 40 格，角色会改走其他路径。</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>万不得已</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>只有在没有其他路径，或其他路径非常长（超过约 230 格）时，角色才会使用这扇门。</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>启用后，圈养动物无法通过此门。某些门可能挡不住动物（如帷幔）。请查看def中的"roamerCanOpen"。</Locks_ITabPensDoorDesc>
 

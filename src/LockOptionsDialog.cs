@@ -268,6 +268,16 @@ public class LockOptionsDialog : Window
             ref lockData.LetTrappedHostilesOut);
         TooltipHandler.TipRegion(letHostilesOutRect, Translations.LetTrappedHostilesOutDescription.Translate());
         y += RowHeight;
+
+        var preferenceRect = new Rect(body.x, y, body.width, RowHeight);
+        DrawDropdown(preferenceRect, Translations.Preference.Translate(),
+            lockData.Preference.LabelKey().Translate(), () => DoorPreferenceUtility.All
+                .Select(preference => new FloatMenuOption(preference.LabelKey().Translate(),
+                    () => lockData.Preference = preference))
+                .ToList());
+        TooltipHandler.TipRegion(preferenceRect,
+            $"{Translations.PreferenceDescription.Translate()}\n\n{lockData.Preference.DescriptionKey().Translate()}");
+        y += RowHeight;
         y += Gap / 2f;
         Widgets.DrawLineHorizontal(body.x, y, body.width);
         y += Gap / 2f;

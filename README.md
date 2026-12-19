@@ -12,6 +12,7 @@ This addon adds a new locking door system.
 - Doors can exclude visitors (wanna lock some traders?).
 - Pet doors for small animals can now be added to doors.
 - Pawns that slip through a door held open for someone else (pets, visitors, colonists...) can walk back out, and anyone stuck in a room they can't leave by any door is let out (prisoners, slaves and penned animals stay in). On by default, switchable per door ("Let trapped pawns out"). Hostiles have their own per-door setting ("Let trapped hostiles out"), off by default so they stay locked in.
+- Doors can be made less preferable for passing by ("Path preference": Normal, Avoid, Strongly avoid, Last resort). Pawns walk around an avoided door when the other way is not much longer (about 10 cells for Avoid, 40 for Strongly avoid), and use a "Last resort" door only when there is no other way or it is a very long detour. The door still opens as usual, and hostile pawns ignore the setting. It takes effect at once, no colonist has to visit the door; set it from the selector next to the title of the **Lock** tab or in the door's settings.
 - Doors can be assigned to colonists (you can simply restrict rooms to specific colonists without an allowed area manager).
 - New flicking job: locking/unlocking doors. It has a higher priority than the normal flicking job ("Flicking" doors is needed).
 
@@ -19,7 +20,7 @@ This addon adds a new locking door system.
 
 1. Select a door and left click the **Lock** command if you want to unlock/lock the door.
 2. Right click it for more options.
-3. Alternatively, you can use the **Lock** inspector tab.
+3. Alternatively, you can use the **Lock** inspector tab. It opens by itself when you select a door (can be turned off in the mod settings).
 
 ## Performance
 
@@ -32,6 +33,7 @@ I've created this mod to allow prisoners to walk through doors while keeping the
 You can use this mod to:
 
 - create heat/cold killboxes,
+- steer pawns around the freezer, the prison or a hospital when there's another way, without locking anyone out,
 - lock traders inside,
 - keep your base safe from animals while preventing pirates from destroying doors,
 - lock bedrooms for specific colonists — when that colonist is in a second camp-like base, nobody will sleep in his bed,

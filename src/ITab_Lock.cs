@@ -11,6 +11,10 @@ public class ITab_Lock : ITab
     private const float ButtonsHeight = 30f;
     private const float Spacing = 4f;
     private const float LinePadding = 2f;
+    private const float PreferenceButtonHeight = 26f;
+
+    // Keeps the preference button clear of the tab's close button in the corner.
+    private const float CloseButtonMargin = 18f;
 
     public ITab_Lock()
     {
@@ -19,7 +23,8 @@ public class ITab_Lock : ITab
         tutorTag = "Locks";
     }
 
-    private ThingWithComps? SelDoor => SelThing as ThingWithComps;
+    /// <summary>The selected door, or the first of several selected doors that are linked together.</summary>
+    private static ThingWithComps? SelDoor => LockLinks.SelectedTabDoor();
 
     public override bool IsVisible => SelDoor is not null && LockUtility.ShouldGizmoBeVisible(SelDoor);
 
@@ -38,7 +43,7 @@ public class ITab_Lock : ITab
         Text.Font = GameFont.Small;
         Widgets.BeginGroup(outer);
 
-        var y = DrawHeader(width, state.Locked);
+        var y = DrawHeader(door, state, width);
         y = DrawPending(door, width, y);
 
         var linked = LockSummary.LinkedCount(door);
@@ -80,20 +85,56 @@ public class ITab_Lock : ITab
         size.y = y + 2 * WindowGap;
     }
 
-    private static float DrawHeader(float width, bool locked)
+    private static float DrawHeader(ThingWithComps door, LockState state, float width)
     {
-        var rect = new Rect(0f, 0f, width, HeaderHeight);
+        var locked = state.Locked;
+        var preferenceWidth = DrawPreferenceButton(door, state, width - CloseButtonMargin);
+        var rect = new Rect(0f, 0f, width - CloseButtonMargin - preferenceWidth - Spacing, HeaderHeight);
         GUI.DrawTexture(new Rect(0f, (HeaderHeight - IconSize) / 2f, IconSize, IconSize),
             LockTextures.For(locked));
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
-        Widgets.Label(new Rect(IconSize + 8f, 0f, width - IconSize - 8f, HeaderHeight),
+        Widgets.Label(new Rect(IconSize + 8f, 0f, rect.width - IconSize - 8f, HeaderHeight),
             (locked ? Translations.Locked : Translations.Unlocked).Translate());
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
         TooltipHandler.TipRegion(rect,
             (locked ? Translations.TabLockedDescription : Translations.TabUnlockedDescription).Translate());
         return HeaderHeight + Spacing;
+    }
+
+    /// <summary>
+    ///   Draws the path preference selector so it ends at <paramref name="right" /> and returns its width.
+    /// </summary>
+    private static float DrawPreferenceButton(ThingWithComps door, LockState state, float right)
+    {
+        var label = state.Preference.LabelKey().Translate().ToString();
+        Text.Font = GameFont.Small;
+        var buttonWidth = Mathf.Max(Text.CalcSize(label).x + 24f, 90f);
+        var rect = new Rect(right - buttonWidth, (HeaderHeight - PreferenceButtonHeight) / 2f, buttonWidth,
+            PreferenceButtonHeight);
+        if (Widgets.ButtonText(rect, label))
+        {
+            Find.WindowStack.Add(new FloatMenu(DoorPreferenceUtility.All.Select(preference =>
+                new FloatMenuOption(preference.LabelKey().Translate(), () =>
+                {
+                    // Start from the door's settings as they are now: the menu may stay open a while.
+                    var current = LockUtility.GetData(door)?.WantedState ?? state;
+                    if (current.Preference == preference)
+                    {
+                        return;
+                    }
+
+                    var changed = current.Clone();
+                    changed.Preference = preference;
+                    CopyUtils.SetWantedStateData(door, changed);
+                })).ToList()));
+        }
+
+        TooltipHandler.TipRegion(rect,
+            $"{Translations.PreferenceSummary.Translate(label)}\n\n{Translations.PreferenceDescription.Translate()}" +
+            $"\n\n{state.Preference.DescriptionKey().Translate()}");
+        return buttonWidth;
     }
 
     private static float DrawPending(ThingWithComps door, float width, float y)

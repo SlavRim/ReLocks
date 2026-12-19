@@ -53,10 +53,12 @@ public static class LockPresets
             var pensDoor = state.AnimalDoor.PensDoor;
             var letTrappedOut = state.LetTrappedOut;
             var letTrappedHostilesOut = state.LetTrappedHostilesOut;
+            var preference = state.Preference;
             state = LockState.DefaultConfiguration();
             state.AnimalDoor.PensDoor = pensDoor;
             state.LetTrappedOut = letTrappedOut;
             state.LetTrappedHostilesOut = letTrappedHostilesOut;
+            state.Preference = preference;
         }),
 
         new LockPreset(Translations.PresetUnlocked, Translations.PresetUnlockedDescription,

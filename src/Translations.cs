@@ -18,6 +18,8 @@ internal static class Translations
     public const string AlwaysPensDoorDescription = "Locks_AlwaysPensDoor_Description";
     public const string AnomaliesIgnoreLocks = "Locks_AnomaliesIgnoreLocks";
     public const string AnomaliesIgnoreLocksDescription = "Locks_AnomaliesIgnoreLocks_Description";
+    public const string OpenTabOnSelect = "Locks_OpenTabOnSelect";
+    public const string OpenTabOnSelectDescription = "Locks_OpenTabOnSelect_Description";
     public const string DebugWidget = "Locks_DebugWidget";
     public const string DebugWidgetDescription = "Locks_DebugWidget_Description";
     public const string ResetSettings = "Locks_ResetSettings";
@@ -91,6 +93,17 @@ internal static class Translations
     public const string LetTrappedHostilesOut = "Locks_LetTrappedHostilesOut";
     public const string LetTrappedHostilesOutDescription = "Locks_LetTrappedHostilesOutDesc";
     public const string TrappedHostilesLetOut = "Locks_TrappedHostilesLetOut";
+    public const string Preference = "Locks_PathPreference";
+    public const string PreferenceDescription = "Locks_PathPreferenceDesc";
+    public const string PreferenceSummary = "Locks_PathPreferenceSummary";
+    public const string PreferenceNormal = "Locks_PreferenceNormal";
+    public const string PreferenceNormalDescription = "Locks_PreferenceNormalDesc";
+    public const string PreferenceAvoid = "Locks_PreferenceAvoid";
+    public const string PreferenceAvoidDescription = "Locks_PreferenceAvoidDesc";
+    public const string PreferenceStronglyAvoid = "Locks_PreferenceStronglyAvoid";
+    public const string PreferenceStronglyAvoidDescription = "Locks_PreferenceStronglyAvoidDesc";
+    public const string PreferenceLastResort = "Locks_PreferenceLastResort";
+    public const string PreferenceLastResortDescription = "Locks_PreferenceLastResortDesc";
     public const string TabLockedDescription = "Locks_ITabLockedDesc";
     public const string TabUnlockedDescription = "Locks_ITabUnlockedDesc";
     public const string TabPensDoorDescription = "Locks_ITabPensDoorDesc";

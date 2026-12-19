@@ -203,6 +203,13 @@ public static class LockSummary
                 Translations.LetTrappedHostilesOutDescription.Translate()));
         }
 
+        if (state.Preference != DoorPreference.Normal)
+        {
+            lines.Add(new SummaryLine(LockPage.General,
+                Translations.PreferenceSummary.Translate(state.Preference.LabelKey().Translate()),
+                state.Preference.DescriptionKey().Translate()));
+        }
+
         return lines;
     }
 

@@ -18,6 +18,10 @@
   <Locks_DebugWidget>Botones de depuración</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>Añade botones de depuración a cada puerta del jugador: comprobar por qué un personaje puede o no usar la puerta y restablecer la cerradura.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>Abrir la pestaña Cerradura al seleccionar una puerta</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>Si se activa, al seleccionar una sola puerta con cerradura se abre su pestaña Cerradura, salvo que ya haya otra pestaña de la puerta abierta.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Cerradura</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>Si se activa, los personajes hostiles (asaltantes, animales cazahombres, colonos enloquecidos) que se cuelen por la puerta abierta también pueden usarla para volver a salir. Déjalo desactivado para mantenerlos encerrados.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Los hostiles que se cuelan pueden salir</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>Preferencia de paso</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>Cuánto evitan los personajes esta puerta en su camino. Una puerta evitada se abre como siempre: la cruzan cuando no hay otro camino, o cuando el otro camino es mucho más largo. Los personajes hostiles no lo tienen en cuenta.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>Preferencia de paso: {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>Normal</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>Los personajes usan esta puerta como cualquier otra.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>Evitar</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>Los personajes toman otro camino si no es más de unas 10 casillas más largo.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>Evitar mucho</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>Los personajes toman otro camino si no es más de unas 40 casillas más largo.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>Último recurso</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>Los personajes solo usan esta puerta cuando no hay otro camino, o el otro camino es muy largo (más de unas 230 casillas).</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>Si se activa, los animales de corral no pueden cruzar la puerta. Algunas puertas no detienen a los animales (p. ej., la trampilla animal). Consulta "roamerCanOpen" en las defs.</Locks_ITabPensDoorDesc>
 

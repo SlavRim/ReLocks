@@ -22,6 +22,7 @@ public static class CopyUtils
 
         data.WantedState.CopyFrom(newState);
         data.WantedState.EnsureInitialized();
+        data.ApplyInstantSettings();
         LockUtility.UpdateLockDesignation(door);
         ShareWithLinked(door);
         RefreshOpenTab();
@@ -83,6 +84,7 @@ public static class CopyUtils
 
         data.WantedState.CopyFrom(state);
         data.WantedState.EnsureInitialized();
+        data.ApplyInstantSettings();
         LockUtility.UpdateLockDesignation(target);
     }
 

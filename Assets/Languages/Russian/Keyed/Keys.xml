@@ -18,6 +18,10 @@
   <Locks_DebugWidget>Кнопки отладки</Locks_DebugWidget>
   <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
   <Locks_DebugWidget_Description>Добавляет кнопки отладки на каждую дверь игрока: можно проверить, почему персонаж может или не может пройти через дверь, и сбросить замок.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>Открывать вкладку замка при выборе двери</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>Если включено, при выборе одной двери с замком открывается её вкладка замка, если только у двери уже не открыта другая вкладка.</Locks_OpenTabOnSelect_Description>
 
   <!-- EN: Lock -->
   <Locks_Label>Замок</Locks_Label>
@@ -50,6 +54,28 @@
   <Locks_LetTrappedHostilesOutDesc>Если включено, враждебные персонажи (налётчики, агрессивные животные, поселенцы в ярости), проскочившие в открытую дверь, тоже могут выйти через неё обратно. Оставьте выключенным, чтобы держать их взаперти.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Проскочившие внутрь враги могут выйти</Locks_TrappedHostilesLetOut>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>Предпочтение маршрута</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>Насколько персонажи избегают этой двери по пути куда-либо. Избегаемая дверь открывается как обычно: через неё идут, когда другого пути нет или он намного длиннее. Враждебные персонажи это не учитывают.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>Предпочтение маршрута: {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>Обычное</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>Персонажи пользуются этой дверью как любой другой.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>Избегать</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>Персонажи идут другим путём, если он длиннее не более чем примерно на 10 клеток.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>Сильно избегать</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>Персонажи идут другим путём, если он длиннее не более чем примерно на 40 клеток.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>Крайний случай</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>Персонажи пользуются этой дверью, только когда другого пути нет или он очень длинный (более 230 клеток).</Locks_PreferenceLastResortDesc>
   <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
   <Locks_ITabPensDoorDesc>Если включено, животные из загонов не могут пройти через дверь. Некоторые двери могут не задерживать животных (например, завеса). Смотрите «roamerCanOpen» в определениях.</Locks_ITabPensDoorDesc>
 
