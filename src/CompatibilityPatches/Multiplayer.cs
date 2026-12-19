@@ -21,16 +21,18 @@ namespace Locks.CompatibilityPatches
         {
             sync.Bind(ref state.Mode);
             sync.Bind(ref state.Locked);
-            sync.Bind(ref state.ChildLock);
 
             sync.Bind(ref state.ColonistDoor);
             sync.Bind(ref state.SlaveAllowed);
+            sync.Bind(ref state.PrisonerDoor);
             sync.Bind(ref state.AnimalDoor);
             sync.Bind(ref state.MechanoidDoor);
         }
         private static void SyncWorkerForDoorAllowed(SyncWorker sync, ref DoorAllowed allowed)
         {
             sync.Bind(ref allowed.Any);
+            sync.Bind(ref allowed.RoomOwners);
+            sync.Bind(ref allowed.ChildLock);
             sync.Bind(ref allowed.AllowedPawns);
             if (!sync.isWriting)
             {

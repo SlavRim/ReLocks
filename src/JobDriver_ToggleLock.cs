@@ -15,7 +15,7 @@ namespace Locks
             return pawn.Reserve(job.targetA, job, 1, -1, null, errorOnFailed);
         }
 
-        protected override IEnumerable<Toil> MakeNewToils()
+        public override IEnumerable<Toil> MakeNewToils()
         {
             this.FailOnDespawnedOrNull(TargetIndex.A);
             this.FailOn(() => Map.designationManager.DesignationOn(TargetThingA, LockUtility.DesDef) == null);

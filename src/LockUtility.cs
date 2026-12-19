@@ -168,7 +168,7 @@ namespace Locks
                     return true;
                 }
 
-                return HandleHumanoids(door, p, respectedState, builder);
+                return HandleHumanoids(door, p, data, respectedState, builder);
             }
 
             if (properties.Animal)
@@ -186,7 +186,7 @@ namespace Locks
                     return true;
                 }
 
-                return HandleMechanoid(door, p, respectedState, builder);
+                return HandleMechanoid(door, p, data, respectedState, builder);
             }
 
             builder?.AppendLine("Pawn doesn't match any type.");
@@ -237,7 +237,7 @@ namespace Locks
             return false;
         }
 
-        private static bool HandleMechanoid(ThingWithComps door, Pawn pawn, LockState respectedState,
+        private static bool HandleMechanoid(ThingWithComps door, Pawn pawn, LockData data, LockState respectedState,
             StringBuilder builder)
         {
             if (pawn.Faction.HostileTo(door.Faction))
@@ -263,7 +263,7 @@ namespace Locks
 #if RW_1_4_OR_GREATER
                 var overseer = pawn.GetOverseer();
                 builder?.AppendLine($"Checking if overseer ({overseer?.LabelShort ?? "none"}) may use this door.");
-                return overseer != null && respectedState.ColonistDoor.IsAllowed(overseer);
+                return overseer != null && respectedState.ColonistDoor.IsAllowed(overseer, data.RoomOwners);
 #else
                 return false;
 #endif
@@ -336,16 +336,29 @@ namespace Locks
 #endif
         }
 
-        private static bool HandleHumanoids(ThingWithComps door, Pawn pawn, LockState respectedState,
+        private static bool HandleHumanoids(ThingWithComps door, Pawn pawn, LockData data, LockState respectedState,
             StringBuilder builder)
         {
+            // Before the hostility check: most prisoners belong to a hostile faction.
+            if (pawn.IsPrisonerOf(door.Faction))
+            {
+                if (IsChildLocked(respectedState.PrisonerDoor, pawn, builder))
+                {
+                    return false;
+                }
+
+                builder?.AppendLine("Checking if prisoner can use door");
+                LogRoomOwners(respectedState.PrisonerDoor, data, builder);
+                return respectedState.PrisonerDoor.IsAllowed(pawn, data.RoomOwners);
+            }
+
             if (pawn.Faction.HostileTo(door.Faction))
             {
                 builder?.AppendLine("Pawn is hostile");
                 return false;
             }
 
-            if (pawn.Faction == door.Faction && HandleThatSameFaction(door, pawn, respectedState, builder, out var result))
+            if (pawn.Faction == door.Faction && HandleThatSameFaction(door, pawn, data, respectedState, builder, out var result))
             {
                 return result;
             }
@@ -376,31 +389,37 @@ namespace Locks
             return false;
         }
 
-        private static bool HandleThatSameFaction(ThingWithComps door, Pawn pawn, LockState respectedState,
-            StringBuilder builder, out bool result)
+        private static bool HandleThatSameFaction(ThingWithComps door, Pawn pawn, LockData data,
+            LockState respectedState, StringBuilder builder, out bool result)
         {
             builder?.AppendLine("Pawn and door share faction");
-            if (respectedState.ChildLock && pawn.ageTracker != null &&
-                pawn.ageTracker.AgeBiologicalYears < LocksSettings.childLockAge)
-            {
-                builder?.AppendLine("Child lock rule triggered");
-                result = false;
-                return true;
-            }
-
             builder?.AppendLine("Checking rules for free pawns");
             if (pawn.IsFreeNonSlaveColonist)
             {
+                if (IsChildLocked(respectedState.ColonistDoor, pawn, builder))
+                {
+                    result = false;
+                    return true;
+                }
+
                 builder?.AppendLine("Checking if colonist can use door");
-                result = respectedState.ColonistDoor.IsAllowed(pawn);
+                LogRoomOwners(respectedState.ColonistDoor, data, builder);
+                result = respectedState.ColonistDoor.IsAllowed(pawn, data.RoomOwners);
                 return true;
             }
 
             builder?.AppendLine("Checking rules for slaves");
             if (pawn.IsSlave)
             {
+                if (IsChildLocked(respectedState.SlaveAllowed, pawn, builder))
+                {
+                    result = false;
+                    return true;
+                }
+
                 builder?.AppendLine("Checking if slave can use door");
-                result = respectedState.SlaveAllowed.IsAllowed(pawn);
+                LogRoomOwners(respectedState.SlaveAllowed, data, builder);
+                result = respectedState.SlaveAllowed.IsAllowed(pawn, data.RoomOwners);
                 return true;
             }
 
@@ -424,9 +443,121 @@ namespace Locks
             return false;
         }
 
+        private static bool IsChildLocked(DoorAllowed allowed, Pawn pawn, StringBuilder builder)
+        {
+            if (!allowed.ChildLock || pawn.ageTracker == null ||
+                pawn.ageTracker.AgeBiologicalYears >= LocksSettings.childLockAge)
+            {
+                return false;
+            }
+
+            builder?.AppendLine("Child lock rule triggered");
+            return true;
+        }
+
+        private static void LogRoomOwners(DoorAllowed allowed, LockData data, StringBuilder builder)
+        {
+            if (builder != null && allowed.RoomOwners)
+            {
+                var names = string.Join(", ", data.RoomOwners.Select(owner => owner?.LabelShort ?? "null"));
+                builder.AppendLine($"Room owners allowed: [{names}]");
+            }
+        }
+
         private static bool IsPrisonerOf(this Pawn pawn, Faction faction)
         {
             return pawn.IsPrisoner && pawn.HostFaction == faction;
+        }
+
+        #endregion
+
+        #region Room owners
+
+        private const int RoomOwnersRefreshInterval = 250;
+
+        /// <summary>
+        ///   Owners of the beds in the rooms next to the door: the people who sleep in the bedrooms or barracks the
+        ///   door leads to. Reads rooms, so call it on the main thread only.
+        /// </summary>
+        public static List<Pawn> AdjacentRoomOwners(Thing door)
+        {
+            var owners = new List<Pawn>();
+            var map = door?.Map;
+            if (map == null || !door.Spawned)
+            {
+                return owners;
+            }
+
+            var doorRoom = door.GetRoom();
+            var rooms = new List<Room>();
+            foreach (var cell in GenAdj.CellsAdjacentCardinal(door))
+            {
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                var room = cell.GetRoom(map);
+                if (room != null && room != doorRoom && !rooms.Contains(room))
+                {
+                    rooms.Add(room);
+                }
+            }
+
+            foreach (var room in rooms)
+            {
+                // Outdoors is not a room anyone owns. Room.Owners is not used: it ignores a barracks with more
+                // than one owned bed, but every sleeper there should get in.
+                if (room.TouchesMapEdge || room.IsHuge || room.IsDoorway)
+                {
+                    continue;
+                }
+
+                foreach (var bed in room.ContainedBeds)
+                {
+                    if (!(bed.def.building?.bed_humanlike ?? false))
+                    {
+                        continue;
+                    }
+
+                    foreach (var owner in bed.OwnersForReading)
+                    {
+                        if (owner != null && !owners.Contains(owner))
+                        {
+                            owners.Add(owner);
+                        }
+                    }
+                }
+            }
+
+            return owners;
+        }
+
+        /// <summary>
+        ///   Rebuilds the door's cached room owners when its lock uses them and the refresh is due (or
+        ///   <paramref name="force" /> is set). Runs from ticks and synced changes only, so every Multiplayer client
+        ///   gets the same result.
+        /// </summary>
+        internal static void RefreshRoomOwners(ThingWithComps door, bool force)
+        {
+            var data = GetData(door);
+            if (data == null || door.Map == null)
+            {
+                return;
+            }
+
+            var now = Find.TickManager.TicksGame;
+            if (!force && data.NextRoomOwnersRefresh >= 0 && now < data.NextRoomOwnersRefresh)
+            {
+                return;
+            }
+
+            data.NextRoomOwnersRefresh = now + RoomOwnersRefreshInterval;
+            var owners = data.UsesRoomOwners ? AdjacentRoomOwners(door) : null;
+            if (data.SetRoomOwners(owners) && data.UsesRoomOwners)
+            {
+                door.Map.reachability.ClearCache();
+            }
         }
 
         #endregion
@@ -452,6 +583,8 @@ namespace Locks
             {
                 designation.Delete();
             }
+
+            RefreshRoomOwners(door, force: true);
 
             // Colonists respect the wanted state right away, so every edit can change who may pass.
             door.Map.reachability.ClearCache();

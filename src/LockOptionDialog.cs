@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Locks.Options;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -18,7 +19,10 @@ namespace Locks
         private const float HeaderHeight = 36f;
         private const float Gap = 10f;
 
+        private const float PresetsButtonWidth = 140f;
+
         private const string SELECTED_LABEL = "Locks_Selected";
+        private const string ROOM_OWNERS_LABEL = "Locks_RoomOwners";
         private const string ANY_LABEL = "Locks_Any";
         private const string NONE_LABEL = "Locks_None";
         private const string MECHANITOR_OWNS_LABEL = "Locks_MechanitorsOwned";
@@ -35,6 +39,7 @@ namespace Locks
         private Page page = Page.General;
         private AccessMode colonistMode;
         private AccessMode slaveMode;
+        private AccessMode prisonerMode;
         private MechMode mechMode;
         private List<PawnKindDef> mechKinds;
         private Vector2 scrollPosition;
@@ -53,9 +58,7 @@ namespace Locks
 
             lockData = (LockUtility.GetData(door)?.WantedState ?? LockState.DefaultConfiguration()).Clone();
             lockData.EnsureInitialized();
-            colonistMode = ModeOf(lockData.ColonistDoor);
-            slaveMode = ModeOf(lockData.SlaveAllowed);
-            mechMode = ModeOf(lockData.MechanoidDoor);
+            SyncModes();
 
             doCloseX = true;
             doCloseButton = false;
@@ -70,6 +73,9 @@ namespace Locks
             General,
             Colonists,
             Slaves,
+            Prisoners,
+            Visitors,
+            Animals,
             Mechs
         }
 
@@ -77,7 +83,8 @@ namespace Locks
         {
             Any,
             None,
-            Selected
+            Selected,
+            RoomOwners
         }
 
         private enum MechMode
@@ -123,9 +130,12 @@ namespace Locks
             {
                 title += " " + "Locks_PlusLinked".Translate(linkedCount);
             }
-            Widgets.Label(new Rect(0f, 0f, inRect.width - 30f, HeaderHeight), title);
+            var presetsRect = new Rect(inRect.width - 30f - PresetsButtonWidth, (HeaderHeight - RowHeight) / 2f,
+                PresetsButtonWidth, RowHeight);
+            Widgets.Label(new Rect(0f, 0f, presetsRect.x - Gap, HeaderHeight), title.Truncate(presetsRect.x - Gap));
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
+            DrawPresetsButton(presetsRect);
 
             var contentTop = HeaderHeight + Gap;
             var contentHeight = inRect.height - contentTop - BottomButtonsHeight - Gap;
@@ -149,6 +159,8 @@ namespace Locks
             var pages = new List<Page> { Page.General };
             if (!lockData.Locked)
             {
+                // Animal rules apply to unlocked doors too.
+                pages.Add(Page.Animals);
                 return pages;
             }
 
@@ -157,6 +169,11 @@ namespace Locks
             {
                 pages.Add(Page.Slaves);
             }
+
+            // Prisoner and visitor rules only matter while the door is locked.
+            pages.Add(Page.Prisoners);
+            pages.Add(Page.Visitors);
+            pages.Add(Page.Animals);
 
             if (LockUtility.BiotechActive)
             {
@@ -174,6 +191,12 @@ namespace Locks
                     return "Locks_ColonistRow".Translate();
                 case Page.Slaves:
                     return "Locks_SlavesRow".Translate();
+                case Page.Prisoners:
+                    return "Locks_PrisonersRow".Translate();
+                case Page.Visitors:
+                    return "Locks_VisitorsRow".Translate();
+                case Page.Animals:
+                    return "Locks_AnimalsRow".Translate();
                 case Page.Mechs:
                     return "Locks_MechsRow".Translate();
                 default:
@@ -205,6 +228,32 @@ namespace Locks
             quickSearchWidget.Reset();
         }
 
+        private void DrawPresetsButton(Rect rect)
+        {
+            if (Widgets.ButtonText(rect, "Locks_Presets".Translate()))
+            {
+                Find.WindowStack.Add(new FloatMenu(LockPresets.MenuOptions(lockData, ApplyPreset)));
+            }
+
+            TooltipHandler.TipRegion(rect, "Locks_PresetsDesc".Translate());
+        }
+
+        private void ApplyPreset(LockPreset preset)
+        {
+            lockData = preset.ApplyTo(lockData);
+            SyncModes();
+            SetPage(page);
+        }
+
+        /// <summary>Reads the dropdown modes back from <see cref="lockData" />.</summary>
+        private void SyncModes()
+        {
+            colonistMode = ModeOf(lockData.ColonistDoor);
+            slaveMode = ModeOf(lockData.SlaveAllowed);
+            prisonerMode = ModeOf(lockData.PrisonerDoor);
+            mechMode = ModeOf(lockData.MechanoidDoor);
+        }
+
         #endregion
 
         #region Body
@@ -218,7 +267,14 @@ namespace Locks
                     break;
                 case Page.Colonists:
                 case Page.Slaves:
+                case Page.Prisoners:
                     DrawPawnPage(body, page);
+                    break;
+                case Page.Visitors:
+                    DrawVisitorPage(body);
+                    break;
+                case Page.Animals:
+                    DrawAnimalPage(body);
                     break;
                 case Page.Mechs:
                     DrawMechPage(body);
@@ -233,55 +289,109 @@ namespace Locks
 
             listing.CheckboxLabeled("Locks_ITabLocked".Translate(), ref lockData.Locked,
                 "Locks_ITabLockedDesc".Translate());
-            if (lockData.Locked)
-            {
-                var allies = lockData.Mode == LockMode.Allies;
-                listing.CheckboxLabeled("Locks_ITabVisitorsAllowed".Translate(), ref allies,
-                    "Locks_ITabVisitorsAllowedDesc".Translate());
-                lockData.Mode = allies ? LockMode.Allies : LockMode.Colony;
+            listing.End();
+        }
 
-                listing.CheckboxLabeled("Locks_ITabChildrenLock".Translate(), ref lockData.ChildLock,
-                    "Locks_ITabChildrenLockDesc".Translate());
-            }
+        private void DrawVisitorPage(Rect body)
+        {
+            var allies = lockData.Mode == LockMode.Allies;
+            DrawDropdown(new Rect(body.x, body.y, body.width, RowHeight), ALLOWED_LABEL.Translate(),
+                (allies ? ANY_LABEL : NONE_LABEL).Translate(), () => new List<FloatMenuOption>
+                {
+                    new FloatMenuOption(ANY_LABEL.Translate(), () => lockData.Mode = LockMode.Allies),
+                    new FloatMenuOption(NONE_LABEL.Translate(), () => lockData.Mode = LockMode.Colony)
+                });
 
-            listing.Gap();
-            var animalRow = listing.GetRect(RowHeight);
-            DrawDropdown(animalRow, "Locks_AnimalMode".Translate(), GetAnimalLabel().Translate(), () =>
-                new List<FloatMenuOption>
+            var top = body.y + RowHeight + Gap;
+            Widgets.Label(new Rect(body.x, top, body.width, body.yMax - top),
+                (allies ? "Locks_VisitorsAnyDesc" : "Locks_VisitorsNoneDesc").Translate());
+        }
+
+        private void DrawAnimalPage(Rect body)
+        {
+            DrawDropdown(new Rect(body.x, body.y, body.width, RowHeight), ALLOWED_LABEL.Translate(),
+                GetAnimalLabel().Translate(), () => new List<FloatMenuOption>
                 {
                     new FloatMenuOption(ANY_LABEL.Translate(), () => ModifyAnimalsData(true, false, false)),
                     new FloatMenuOption(NONE_LABEL.Translate(), () => ModifyAnimalsData(false, false, false)),
                     new FloatMenuOption(PET_DOOR_LABEL.Translate(), () => ModifyAnimalsData(true, true, false)),
                     new FloatMenuOption(PENS_DOOR_LABEL.Translate(), () => ModifyAnimalsData(true, false, true))
                 });
-            TooltipHandler.TipRegion(animalRow, AnimalTooltip());
 
-            listing.End();
+            var top = body.y + RowHeight + Gap;
+            Widgets.Label(new Rect(body.x, top, body.width, body.yMax - top),
+                AnimalTooltip() + "\n\n" + "Locks_AnimalsHint".Translate());
         }
 
         private void DrawPawnPage(Rect body, Page pawnPage)
         {
-            var mode = pawnPage == Page.Colonists ? colonistMode : slaveMode;
+            var mode = ModeFor(pawnPage);
             DrawDropdown(new Rect(body.x, body.y, body.width, RowHeight), ALLOWED_LABEL.Translate(),
                 LabelOf(mode), () => new List<FloatMenuOption>
                 {
                     new FloatMenuOption(ANY_LABEL.Translate(), () => SetAccessMode(pawnPage, AccessMode.Any)),
                     new FloatMenuOption(NONE_LABEL.Translate(), () => SetAccessMode(pawnPage, AccessMode.None)),
                     new FloatMenuOption(SELECTED_LABEL.Translate(),
-                        () => SetAccessMode(pawnPage, AccessMode.Selected))
+                        () => SetAccessMode(pawnPage, AccessMode.Selected)),
+                    new FloatMenuOption(ROOM_OWNERS_LABEL.Translate(),
+                        () => SetAccessMode(pawnPage, AccessMode.RoomOwners))
+                    {
+                        tooltip = "Locks_RoomOwnersDesc".Translate()
+                    }
                 });
 
-            if (mode != AccessMode.Selected)
+            var childRect = new Rect(body.x, body.y + RowHeight + Gap / 2f, body.width, RowHeight);
+            string childLockKey;
+            switch (pawnPage)
+            {
+                case Page.Colonists:
+                    childLockKey = "Locks_ColonistChildLock";
+                    Widgets.CheckboxLabeled(childRect, childLockKey.Translate(), ref lockData.ColonistDoor.ChildLock);
+                    break;
+                case Page.Slaves:
+                    childLockKey = "Locks_SlaveChildLock";
+                    Widgets.CheckboxLabeled(childRect, childLockKey.Translate(), ref lockData.SlaveAllowed.ChildLock);
+                    break;
+                default:
+                    childLockKey = "Locks_PrisonerChildLock";
+                    Widgets.CheckboxLabeled(childRect, childLockKey.Translate(), ref lockData.PrisonerDoor.ChildLock);
+                    break;
+            }
+
+            TooltipHandler.TipRegion(childRect, (childLockKey + "Desc").Translate(LocksSettings.childLockAge));
+
+            if (mode != AccessMode.Selected && mode != AccessMode.RoomOwners)
             {
                 return;
             }
 
-            var candidates = pawnPage == Page.Colonists ? ColonistCandidates() : SlaveCandidates();
-            var selected = pawnPage == Page.Colonists
-                ? lockData.ColonistDoor.AllowedPawns
-                : lockData.SlaveAllowed.AllowedPawns;
-            var listRect = DrawSearchWidget(new Rect(body.x, body.y + RowHeight + Gap, body.width,
-                body.height - RowHeight - Gap));
+            var top = childRect.yMax + Gap;
+            if (mode == AccessMode.RoomOwners)
+            {
+                var hint = RoomOwnersHint();
+                var hintHeight = Text.CalcHeight(hint, body.width);
+                Widgets.Label(new Rect(body.x, top, body.width, hintHeight), hint);
+                top += hintHeight + Gap;
+            }
+
+            List<Pawn> candidates;
+            List<Pawn> selected;
+            switch (pawnPage)
+            {
+                case Page.Colonists:
+                    candidates = ColonistCandidates();
+                    selected = lockData.ColonistDoor.AllowedPawns;
+                    break;
+                case Page.Slaves:
+                    candidates = SlaveCandidates();
+                    selected = lockData.SlaveAllowed.AllowedPawns;
+                    break;
+                default:
+                    candidates = PrisonerCandidates();
+                    selected = lockData.PrisonerDoor.AllowedPawns;
+                    break;
+            }
+            var listRect = DrawSearchWidget(new Rect(body.x, top, body.width, body.yMax - top));
             var shown = candidates.Where(pawn => quickSearchWidget.filter.Matches(pawn.LabelShort) ||
                                                  quickSearchWidget.filter.Matches(pawn.Name?.ToStringFull ?? ""))
                 .ToList();
@@ -299,24 +409,43 @@ namespace Locks
             });
         }
 
+        private AccessMode ModeFor(Page pawnPage)
+        {
+            switch (pawnPage)
+            {
+                case Page.Colonists:
+                    return colonistMode;
+                case Page.Slaves:
+                    return slaveMode;
+                default:
+                    return prisonerMode;
+            }
+        }
+
         private void SetAccessMode(Page pawnPage, AccessMode mode)
         {
-            if (pawnPage == Page.Colonists)
+            switch (pawnPage)
             {
-                colonistMode = mode;
-                ApplyAccessMode(ref lockData.ColonistDoor, mode);
-            }
-            else
-            {
-                slaveMode = mode;
-                ApplyAccessMode(ref lockData.SlaveAllowed, mode);
+                case Page.Colonists:
+                    colonistMode = mode;
+                    ApplyAccessMode(ref lockData.ColonistDoor, mode);
+                    break;
+                case Page.Slaves:
+                    slaveMode = mode;
+                    ApplyAccessMode(ref lockData.SlaveAllowed, mode);
+                    break;
+                default:
+                    prisonerMode = mode;
+                    ApplyAccessMode(ref lockData.PrisonerDoor, mode);
+                    break;
             }
         }
 
         private static void ApplyAccessMode(ref DoorAllowed allowed, AccessMode mode)
         {
             allowed.Any = mode == AccessMode.Any;
-            if (mode != AccessMode.Selected)
+            allowed.RoomOwners = mode == AccessMode.RoomOwners;
+            if (mode != AccessMode.Selected && mode != AccessMode.RoomOwners)
             {
                 allowed.AllowedPawns.Clear();
             }
@@ -502,10 +631,20 @@ namespace Locks
                 .Distinct().OrderBy(pawn => pawn.LabelShort).ToList();
         }
 
+        private List<Pawn> PrisonerCandidates()
+        {
+            var map = door.MapHeld;
+            var pawns = map != null ? map.mapPawns.PrisonersOfColonySpawned : Enumerable.Empty<Pawn>();
+            return pawns.Concat(lockData.PrisonerDoor.AllowedPawns).Where(pawn => pawn != null && !pawn.Destroyed)
+                .Distinct().OrderBy(pawn => pawn.LabelShort).ToList();
+        }
+
         private static AccessMode ModeOf(DoorAllowed allowed)
         {
             if (allowed.Any)
                 return AccessMode.Any;
+            if (allowed.RoomOwners)
+                return AccessMode.RoomOwners;
             return allowed.AllowedPawns?.Count > 0 ? AccessMode.Selected : AccessMode.None;
         }
 
@@ -526,9 +665,26 @@ namespace Locks
                     return ANY_LABEL.Translate();
                 case AccessMode.Selected:
                     return SELECTED_LABEL.Translate();
+                case AccessMode.RoomOwners:
+                    return ROOM_OWNERS_LABEL.Translate();
                 default:
                     return NONE_LABEL.Translate();
             }
+        }
+
+        private string RoomOwnersHint()
+        {
+            var owners = LockUtility.AdjacentRoomOwners(door);
+            var hint = owners.Count == 0
+                ? "Locks_RoomOwnersNone".Translate().ToString()
+                : "Locks_RoomOwnersCurrent".Translate(string.Join(", ", owners.Select(pawn => pawn.LabelShort)))
+                    .ToString();
+            if (doors.Count > 1)
+            {
+                hint += "\n" + "Locks_RoomOwnersPerDoor".Translate();
+            }
+
+            return hint + "\n" + "Locks_RoomOwnersExtra".Translate();
         }
 
         private static string LabelOf(MechMode mode)
@@ -565,7 +721,7 @@ namespace Locks
         {
             if (!lockData.AnimalDoor.Allowed)
             {
-                return "Locks_ITabAnimalAllowedDesc".Translate();
+                return "Locks_AnimalsNoneDesc".Translate();
             }
 
             if (lockData.AnimalDoor.PensDoor)
@@ -573,7 +729,9 @@ namespace Locks
                 return "Locks_ITabPensDoorDesc".Translate();
             }
 
-            return lockData.AnimalDoor.OnlyPets ? "Locks_ITabPetDoorDesc".Translate() : "Locks_ITabAnimalAllowedDesc".Translate();
+            return lockData.AnimalDoor.OnlyPets
+                ? "Locks_AnimalsPetsDesc".Translate()
+                : "Locks_AnimalsAnyDesc".Translate();
         }
 
         private void ModifyAnimalsData(bool allowed, bool onlyPets, bool onlyPen)

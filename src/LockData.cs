@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Verse;
 
 namespace Locks
@@ -6,6 +7,33 @@ namespace Locks
     {
         public LockState CurrentState = LockState.DefaultConfiguration();
         public LockState WantedState = LockState.DefaultConfiguration();
+
+        private static readonly List<Pawn> NoOwners = new List<Pawn>();
+
+        // Not saved: rebuilt from the map by LockUtility.RefreshRoomOwners. Path finding may read it off the main
+        // thread, so a refresh swaps in a new list instead of changing this one.
+        private List<Pawn> roomOwners = NoOwners;
+
+        /// <summary>Owners of the bedrooms next to the door, as of the last refresh.</summary>
+        public IReadOnlyList<Pawn> RoomOwners => roomOwners;
+
+        /// <summary>Game tick of the next scheduled refresh of <see cref="RoomOwners" />; -1 means as soon as possible.</summary>
+        internal int NextRoomOwnersRefresh = -1;
+
+        public bool UsesRoomOwners => CurrentState.UsesRoomOwners || WantedState.UsesRoomOwners;
+
+        /// <summary>Replaces <see cref="RoomOwners" />. Returns true when the owners changed.</summary>
+        internal bool SetRoomOwners(List<Pawn> owners)
+        {
+            owners = owners == null || owners.Count == 0 ? NoOwners : owners;
+            if (LockUtility.Equals(roomOwners, owners))
+            {
+                return false;
+            }
+
+            roomOwners = owners;
+            return true;
+        }
 
         public void ExposeData()
         {
@@ -31,8 +59,8 @@ namespace Locks
                 return false;
             }
 
-            return !CurrentState.Locked || CurrentState.ColonistDoor.IsAllowed(pawn) ||
-                   WantedState.ColonistDoor.IsAllowed(pawn);
+            return !CurrentState.Locked || CurrentState.ColonistDoor.IsAllowed(pawn, RoomOwners) ||
+                   WantedState.ColonistDoor.IsAllowed(pawn, RoomOwners);
         }
 
         public void Reset()

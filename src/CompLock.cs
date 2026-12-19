@@ -58,6 +58,17 @@ namespace Locks
             return text;
         }
 
+        public override void CompTick()
+        {
+            base.CompTick();
+            var data = LockData;
+            if (data.UsesRoomOwners || data.RoomOwners.Count > 0)
+            {
+                // Bed assignments change without telling the door, so the owners are re-read every few seconds.
+                LockUtility.RefreshRoomOwners(parent, force: false);
+            }
+        }
+
         public override void PostExposeData()
         {
             LockData.ExposeData();

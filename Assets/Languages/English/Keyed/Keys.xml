@@ -93,6 +93,26 @@
   
   <Locks_ChildrenLockEnabled>Child lock enabled</Locks_ChildrenLockEnabled>
   <Locks_ChildrenLockDisabled>Child lock disabled</Locks_ChildrenLockDisabled>
+  <Locks_ChildLockFor>Child lock: {0}</Locks_ChildLockFor>
+  <Locks_GroupColonists>colonists</Locks_GroupColonists>
+  <Locks_GroupSlaves>slaves</Locks_GroupSlaves>
+  <Locks_GroupPrisoners>prisoners</Locks_GroupPrisoners>
+  <Locks_PrisonerChildLock>Child lock</Locks_PrisonerChildLock>
+  <Locks_PrisonerChildLockDesc>Prisoner children younger than {0} may not pass, whatever the setting above. The age is set in the mod options.</Locks_PrisonerChildLockDesc>
+  <Locks_PrisonersRow>Prisoners</Locks_PrisonersRow>
+  <Locks_AnyPrisonerAllowed>Prisoners: any</Locks_AnyPrisonerAllowed>
+  <Locks_PrisonerNone>Prisoners: none</Locks_PrisonerNone>
+  <Locks_FewPrisoner>Prisoners: {0} allowed</Locks_FewPrisoner>
+  <Locks_AllowedPrisoners>Prisoners allowed: \n{0}</Locks_AllowedPrisoners>
+  <Locks_RoomOwnersPrisoner>Prisoners: cell owners</Locks_RoomOwnersPrisoner>
+  <Locks_PresetPrisonCell>Prison cell</Locks_PresetPrisonCell>
+  <Locks_PresetPrisonCellDesc>Colonists may pass; of the prisoners, only those assigned to a bed behind this door. No visitors, no animals. Follows bed reassignments.</Locks_PresetPrisonCellDesc>
+  <Locks_PresetPrisonersAllowed>Prisoners allowed</Locks_PresetPrisonersAllowed>
+  <Locks_PresetPrisonersAllowedDesc>Let all prisoners through, e.g. into a prison yard or dining room. Escaping prisoners can use the door too. Other settings stay as they are.</Locks_PresetPrisonersAllowedDesc>
+  <Locks_ColonistChildLock>Child lock</Locks_ColonistChildLock>
+  <Locks_ColonistChildLockDesc>Colonist children younger than {0} may not pass, whatever the setting above. The age is set in the mod options.</Locks_ColonistChildLockDesc>
+  <Locks_SlaveChildLock>Child lock</Locks_SlaveChildLock>
+  <Locks_SlaveChildLockDesc>Slave children younger than {0} may not pass, whatever the setting above. The age is set in the mod options.</Locks_SlaveChildLockDesc>
 
   <Locks_ITabChildrenLock>Children lock</Locks_ITabChildrenLock>
   <Locks_ITabChildrenLockDesc>When enabled only humanlike pawn over age (check options) are allowed to pass through this door. Works only on pawn from that same faction as door.</Locks_ITabChildrenLockDesc>
@@ -101,6 +121,14 @@
   <Locks_ColonistRow>Colonist</Locks_ColonistRow>
   <Locks_SlavesRow>Slaves</Locks_SlavesRow>
   <Locks_MechsRow>Mechs</Locks_MechsRow>
+  <Locks_AnimalsRow>Animals</Locks_AnimalsRow>
+  <Locks_VisitorsRow>Visitors</Locks_VisitorsRow>
+  <Locks_VisitorsAnyDesc>Guests, traders and allies may pass, along with their animals and mechs. Prisoners and wild people may not.</Locks_VisitorsAnyDesc>
+  <Locks_VisitorsNoneDesc>Only members of your colony may pass. Guests, traders and allies are kept out, and so are their animals and mechs.</Locks_VisitorsNoneDesc>
+  <Locks_AnimalsAnyDesc>Colony and friendly animals may pass. With visitors forbidden, animals of other factions are kept out.</Locks_AnimalsAnyDesc>
+  <Locks_AnimalsNoneDesc>No animals may pass.</Locks_AnimalsNoneDesc>
+  <Locks_AnimalsPetsDesc>Only small colony animals, like dogs and cats, may pass.</Locks_AnimalsPetsDesc>
+  <Locks_AnimalsHint>Animal rules apply even when the door is unlocked. An animal led on a rope may always pass with a handler who can use the door.</Locks_AnimalsHint>
   
   <Locks_UpdateButton>Update</Locks_UpdateButton>
   <Locks_CancelButton>Cancel</Locks_CancelButton>
@@ -129,4 +157,35 @@
   <Locks_LinkedWith>Settings linked with {0} other doors</Locks_LinkedWith>
   <Locks_LinkedTabDesc>Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door.</Locks_LinkedTabDesc>
   <Locks_PlusLinked>(+{0} linked)</Locks_PlusLinked>
+
+  <Locks_RoomOwners>Room owners</Locks_RoomOwners>
+  <Locks_RoomOwnersDesc>Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned.</Locks_RoomOwnersDesc>
+  <Locks_RoomOwnersCurrent>Owners now: {0}</Locks_RoomOwnersCurrent>
+  <Locks_RoomOwnersNone>No owned bedroom next to this door.</Locks_RoomOwnersNone>
+  <Locks_RoomOwnersPerDoor>Each door uses the owners of its own rooms.</Locks_RoomOwnersPerDoor>
+  <Locks_RoomOwnersExtra>Also allowed:</Locks_RoomOwnersExtra>
+  <Locks_RoomOwnersColonist>Colonists: room owners</Locks_RoomOwnersColonist>
+  <Locks_RoomOwnersSlave>Slaves: room owners</Locks_RoomOwnersSlave>
+
+  <Locks_Presets>Presets</Locks_Presets>
+  <Locks_PresetsDesc>Apply a ready-made set of lock settings.</Locks_PresetsDesc>
+  <Locks_PresetActive>(current)</Locks_PresetActive>
+  <Locks_PresetEveryone>Everyone</Locks_PresetEveryone>
+  <Locks_PresetEveryoneDesc>Reset to the default: colonists, slaves, visitors, animals and mechs may all pass. Prisoners may not.</Locks_PresetEveryoneDesc>
+  <Locks_PresetUnlocked>Unlocked</Locks_PresetUnlocked>
+  <Locks_PresetUnlockedDesc>Unlock the door. Only the animal settings still apply.</Locks_PresetUnlockedDesc>
+  <Locks_PresetBedroom>Bedroom: owners only</Locks_PresetBedroom>
+  <Locks_PresetBedroomDesc>Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments.</Locks_PresetBedroomDesc>
+  <Locks_PresetColonistsOnly>Colonists only</Locks_PresetColonistsOnly>
+  <Locks_PresetColonistsOnlyDesc>Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs.</Locks_PresetColonistsOnlyDesc>
+  <Locks_PresetNoVisitors>No visitors</Locks_PresetNoVisitors>
+  <Locks_PresetNoVisitorsDesc>Keep visitors, traders and allies out. Other settings stay as they are.</Locks_PresetNoVisitorsDesc>
+  <Locks_PresetNoSlaves>No slaves</Locks_PresetNoSlaves>
+  <Locks_PresetNoSlavesDesc>Keep slaves out. Other settings stay as they are.</Locks_PresetNoSlavesDesc>
+  <Locks_PresetNoAnimals>No animals</Locks_PresetNoAnimals>
+  <Locks_PresetNoAnimalsDesc>Keep all animals out. Other settings stay as they are.</Locks_PresetNoAnimalsDesc>
+  <Locks_PresetPetsOnly>Pets only</Locks_PresetPetsOnly>
+  <Locks_PresetPetsOnlyDesc>Only small colony animals, like dogs and cats, may pass. Other settings stay as they are.</Locks_PresetPetsOnlyDesc>
+  <Locks_PresetPenGate>Pen gate</Locks_PresetPenGate>
+  <Locks_PresetPenGateDesc>Pen animals stay in, other animals may pass. Other settings stay as they are.</Locks_PresetPenGateDesc>
 </LanguageData>

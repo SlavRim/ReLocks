@@ -13,7 +13,6 @@ namespace Locks
         private const float WindowGap = 15f;
         private const float MainSettingsHeight = 9 * 26f;
         private const float Spacing = 4f;
-        private const float ButtonWidth = 80f;
 
         private static readonly Vector2 WinSize = new Vector2(320f,
             MainSettingsHeight + ButtonsHeight + 2 * WindowGap + Spacing);
@@ -31,7 +30,7 @@ namespace Locks
 
         public override bool IsVisible => SelDoor != null && LockUtility.ShouldGizmoBeVisible(SelDoor);
 
-        protected override void FillTab()
+        public override void FillTab()
         {
             var door = SelDoor;
             var data = Data;
@@ -47,7 +46,7 @@ namespace Locks
             var state = data.WantedState;
             var listing = new Listing_Standard(GameFont.Small);
             listing.Begin(new Rect(0f, 0f, mainRect.width, MainSettingsHeight));
-            DrawSummary(listing, state, data.NeedChange);
+            DrawSummary(listing, state, data.NeedChange, data.RoomOwners);
             if (LockLinks.IsLinked(door))
             {
                 listing.Label("Locks_LinkedWith".Translate(LockLinks.Members(door, includeSelf: false).Count),
@@ -56,11 +55,11 @@ namespace Locks
             listing.End();
 
             var buttonsY = mainRect.height - ButtonsHeight;
-            var totalWidth = 3 * ButtonWidth + 2 * Spacing;
-            var startX = (mainRect.width - totalWidth) / 2f;
-            var copyRect = new Rect(startX, buttonsY, ButtonWidth, ButtonsHeight);
-            var pasteRect = new Rect(copyRect.xMax + Spacing, buttonsY, ButtonWidth, ButtonsHeight);
-            var editRect = new Rect(pasteRect.xMax + Spacing, buttonsY, ButtonWidth, ButtonsHeight);
+            var buttonWidth = (mainRect.width - 3 * Spacing) / 4f;
+            var copyRect = new Rect(0f, buttonsY, buttonWidth, ButtonsHeight);
+            var pasteRect = new Rect(copyRect.xMax + Spacing, buttonsY, buttonWidth, ButtonsHeight);
+            var presetsRect = new Rect(pasteRect.xMax + Spacing, buttonsY, buttonWidth, ButtonsHeight);
+            var editRect = new Rect(presetsRect.xMax + Spacing, buttonsY, buttonWidth, ButtonsHeight);
 
             if (Widgets.ButtonText(copyRect, "Locks_Copy".Translate()))
             {
@@ -78,6 +77,18 @@ namespace Locks
                 }
             }
 
+            if (Widgets.ButtonText(presetsRect, "Locks_Presets".Translate()))
+            {
+                Find.WindowStack.Add(new FloatMenu(LockPresets.MenuOptions(state, preset =>
+                {
+                    SoundDefOf.Tick_High.PlayOneShotOnCamera();
+                    var current = LockUtility.GetData(door)?.WantedState ?? state;
+                    CopyUtils.SetWantedStateData(door, preset.ApplyTo(current));
+                })));
+            }
+
+            TooltipHandler.TipRegion(presetsRect, "Locks_PresetsDesc".Translate());
+
             if (Widgets.ButtonText(editRect, "Locks_Edit".Translate()))
             {
                 Find.WindowStack.Add(new LockOptionsDialog(door));
@@ -86,7 +97,8 @@ namespace Locks
             Widgets.EndGroup();
         }
 
-        private static void DrawSummary(Listing_Standard listing, LockState state, bool needChange)
+        private static void DrawSummary(Listing_Standard listing, LockState state, bool needChange,
+            IReadOnlyList<Pawn> roomOwners)
         {
             var title = state.Locked ? "Locks_Locked".Translate() : "Locks_Unlocked".Translate();
             if (needChange)
@@ -97,18 +109,19 @@ namespace Locks
             listing.Label(title, tooltip: "Locks_ITabLockedDesc".Translate());
             if (state.Locked)
             {
-                listing.Label(state.ChildLock
-                    ? "Locks_ChildrenLockEnabled".Translate()
-                    : "Locks_ChildrenLockDisabled".Translate());
+                listing.Label(ChildLockLabel(state));
                 listing.Label(state.Mode == LockMode.Allies ? "Locks_Allies".Translate() : "Locks_ColonyOnly".Translate());
-                DrawPawnSummary(listing, state.ColonistDoor, "Locks_AnyColonistAllowed", "Locks_ColonistNone",
-                    "Locks_FewColonist", "Locks_AllowedColonist");
+                DrawPawnSummary(listing, state.ColonistDoor, roomOwners, "Locks_AnyColonistAllowed",
+                    "Locks_ColonistNone", "Locks_FewColonist", "Locks_AllowedColonist", "Locks_RoomOwnersColonist");
 
                 if (ModsConfig.IdeologyActive)
                 {
-                    DrawPawnSummary(listing, state.SlaveAllowed, "Locks_AnySlaveAllowed", "Locks_SlaveNone",
-                        "Locks_FewSlave", "Locks_AllowedSlaves");
+                    DrawPawnSummary(listing, state.SlaveAllowed, roomOwners, "Locks_AnySlaveAllowed",
+                        "Locks_SlaveNone", "Locks_FewSlave", "Locks_AllowedSlaves", "Locks_RoomOwnersSlave");
                 }
+
+                DrawPawnSummary(listing, state.PrisonerDoor, roomOwners, "Locks_AnyPrisonerAllowed",
+                    "Locks_PrisonerNone", "Locks_FewPrisoner", "Locks_AllowedPrisoners", "Locks_RoomOwnersPrisoner");
             }
 
             listing.Label(AnimalLabel(state.AnimalDoor));
@@ -119,8 +132,9 @@ namespace Locks
             }
         }
 
-        private static void DrawPawnSummary(Listing_Standard listing, DoorAllowed allowed, string anyKey,
-            string noneKey, string fewKey, string tooltipKey)
+        private static void DrawPawnSummary(Listing_Standard listing, DoorAllowed allowed,
+            IReadOnlyList<Pawn> roomOwners, string anyKey, string noneKey, string fewKey, string tooltipKey,
+            string roomOwnersKey)
         {
             if (allowed.Any)
             {
@@ -129,6 +143,16 @@ namespace Locks
             }
 
             var pawns = allowed.AllowedPawns?.Where(pawn => pawn != null).ToList() ?? new List<Pawn>();
+            if (allowed.RoomOwners)
+            {
+                var everyone = roomOwners.Where(pawn => pawn != null).Concat(pawns).Distinct().ToList();
+                var ownerNames = everyone.Count > 0
+                    ? string.Join("\n", everyone.Select(pawn => pawn.LabelShort))
+                    : "Locks_RoomOwnersNone".Translate().ToString();
+                listing.Label(roomOwnersKey.Translate(), tooltip: tooltipKey.Translate(ownerNames));
+                return;
+            }
+
             if (pawns.Count == 0)
             {
                 listing.Label(noneKey.Translate());
@@ -158,6 +182,29 @@ namespace Locks
                 DefDatabase<PawnKindDef>.GetNamedSilentFail(defName)?.LabelCap.ToString() ?? defName));
             listing.Label("Locks_OnlyAllowedMechs".Translate(allowed.Count),
                 tooltip: allowed.Count > 0 ? "Locks_AllowedMechsToolTip".Translate(names).ToString() : null);
+        }
+
+        private static string ChildLockLabel(LockState state)
+        {
+            var groups = new List<string>();
+            if (state.ColonistDoor.ChildLock)
+            {
+                groups.Add("Locks_GroupColonists".Translate());
+            }
+
+            if (state.SlaveAllowed.ChildLock && ModsConfig.IdeologyActive)
+            {
+                groups.Add("Locks_GroupSlaves".Translate());
+            }
+
+            if (state.PrisonerDoor.ChildLock)
+            {
+                groups.Add("Locks_GroupPrisoners".Translate());
+            }
+
+            return groups.Count == 0
+                ? "Locks_ChildrenLockDisabled".Translate().ToString()
+                : "Locks_ChildLockFor".Translate(string.Join(", ", groups)).ToString();
         }
 
         private static string AnimalLabel(AnimalDoor animalDoor)
