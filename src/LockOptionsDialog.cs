@@ -4,8 +4,8 @@ using Verse.Sound;
 namespace Locks;
 
 /// <summary>
-///   Edits the lock settings of one door, or of several at once. Changes are kept in the dialog until
-///   "Update" (or Enter) applies them; a colonist then has to visit each door to make them take effect.
+///   Edits the lock settings of one door, or of several at once. Each change is applied to the doors right
+///   away; a colonist then has to visit each door to make it take effect.
 /// </summary>
 public class LockOptionsDialog : Window
 {
@@ -14,6 +14,7 @@ public class LockOptionsDialog : Window
     private const float RowHeight = 30f;
     private const float ListRowHeight = 40f;
     private const float BottomButtonsHeight = 38f;
+    private const float CloseButtonWidth = 160f;
     private const float HeaderHeight = 36f;
     private const float Gap = 10f;
     private const float SmallButtonWidth = 70f;
@@ -29,6 +30,10 @@ public class LockOptionsDialog : Window
     private List<string>? stashedMechs;
 
     private LockState lockData;
+
+    // The settings last given to the doors. Only an edit since then is applied, so opening the dialog on doors
+    // with different settings leaves them alone until something is changed.
+    private LockState appliedData;
     private LockPage page;
     private AccessMode colonistMode;
     private AccessMode slaveMode;
@@ -57,6 +62,7 @@ public class LockOptionsDialog : Window
 
         lockData = (LockUtility.GetData(door)?.WantedState ?? LockState.DefaultConfiguration()).Clone();
         lockData.EnsureInitialized();
+        appliedData = lockData.Clone();
         SyncModes();
         page = initialPage;
 
@@ -88,12 +94,6 @@ public class LockOptionsDialog : Window
 
     private List<PawnKindDef> MechKinds => mechKinds ??= LockUtility.MechKinds();
 
-    private bool HasChanges => doors.Any(d =>
-    {
-        var data = LockUtility.GetData(d);
-        return data is not null && !d.Destroyed && data.WantedState != lockData;
-    });
-
     public override void DoWindowContents(Rect inRect)
     {
         if (door is null || door.Destroyed || LockUtility.GetData(door) is null)
@@ -118,7 +118,8 @@ public class LockOptionsDialog : Window
         DrawMenu(menu, pages);
         Widgets.DrawMenuSection(body);
         DrawBody(body.ContractedBy(Gap));
-        DrawBottomButtons(inRect);
+        DrawCloseButton(inRect);
+        ApplyIfChanged();
 
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -681,24 +682,11 @@ public class LockOptionsDialog : Window
         return true;
     }
 
-    private void DrawBottomButtons(Rect inRect)
+    private void DrawCloseButton(Rect inRect)
     {
-        var width = inRect.width * 0.25f;
-        var y = inRect.height - BottomButtonsHeight;
-        var changed = HasChanges;
-        var applyRect = new Rect(inRect.width / 2f - width - Gap / 2f, y, width, BottomButtonsHeight);
-        var closeRect = new Rect(inRect.width / 2f + Gap / 2f, y, width, BottomButtonsHeight);
-
-        if (Widgets.ButtonText(applyRect, Translations.UpdateButton.Translate(), active: changed) && changed)
-        {
-            Apply();
-            Close();
-        }
-
-        TooltipHandler.TipRegion(applyRect,
-            (changed ? Translations.UpdateButtonDescription : Translations.NoChanges).Translate());
-
-        if (Widgets.ButtonText(closeRect, Translations.CancelButton.Translate()))
+        var closeRect = new Rect((inRect.width - CloseButtonWidth) / 2f, inRect.height - BottomButtonsHeight,
+            CloseButtonWidth, BottomButtonsHeight);
+        if (Widgets.ButtonText(closeRect, "CloseButton".Translate()))
         {
             Close();
         }
@@ -714,16 +702,27 @@ public class LockOptionsDialog : Window
             return;
         }
 
-        if (HasChanges)
-        {
-            Apply();
-        }
-
         base.OnAcceptKeyPressed();
     }
 
-    private void Apply()
+    public override void PreClose()
     {
+        base.PreClose();
+        ApplyIfChanged();
+    }
+
+    /// <summary>
+    ///   Gives the doors the dialog's settings when they changed since the last time. Runs every frame, which also
+    ///   catches changes made from float menus and the presets menu between frames.
+    /// </summary>
+    private void ApplyIfChanged()
+    {
+        if (lockData == appliedData)
+        {
+            return;
+        }
+
+        appliedData = lockData.Clone();
         foreach (var target in doors.Where(target => !target.Destroyed))
         {
             CopyUtils.SetWantedStateData(target, lockData);
