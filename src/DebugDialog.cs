@@ -218,7 +218,7 @@ public class DebugDialog : Window
     {
         var mdBuilder = new StringBuilder();
         mdBuilder.AppendLine($"# {title}");
-        mdBuilder.AppendLine($"Locks {Initialization.VERSION}");
+        mdBuilder.AppendLine($"Locks {BuildMetadata.Version}");
         mdBuilder.AppendLine("## Player faction");
         mdBuilder.AppendLine($"{Faction.OfPlayer}");
         mdBuilder.AppendLine("## Pawn");
