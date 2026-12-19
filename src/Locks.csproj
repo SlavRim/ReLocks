@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<Project Sdk="SlavRim.ModSdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <OutputType>Library</OutputType>
+        <RootNamespace>Locks</RootNamespace>
+        <AssemblyName>Locks</AssemblyName>
+        <NeutralLanguage>en-US</NeutralLanguage>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <GenerateDependencyFile>false</GenerateDependencyFile>
+        <Deterministic>false</Deterministic>
+        <!-- Publicizing turns protected game members public, which breaks "protected override" members such as
+             ITab.FillTab and JobDriver.MakeNewToils. The mod only uses public API, so build against the real one. -->
+        <PublicizeGameAssemblies>false</PublicizeGameAssemblies>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Reference Include="0MultiplayerAPI">
+            <HintPath>..\Libraries\0MultiplayerAPI.dll</HintPath>
+        </Reference>
+        <PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" PrivateAssets="all"/>
+        <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0"/>
+    </ItemGroup>
+
+</Project>

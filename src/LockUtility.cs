@@ -1,0 +1,495 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using Locks.Options;
+using RimWorld;
+using Verse;
+using Verse.AI.Group;
+
+namespace Locks
+{
+    public static class LockUtility
+    {
+        private const float MaxPetSize = 0.86f;
+
+        /// <summary>Read-only settings used for doors that have no lock component. Never modify it.</summary>
+        private static readonly LockData DefaultData = new LockData();
+
+        private static DesignationDef designationDef;
+        private static JobDef jobDef;
+        private static WorkGiverDef workGiverDef;
+        private static MechsCompatibilityDef mechsCompatibilityDef;
+        private static MechCompatibleFleshTypeDef fleshForMechsFromOtherMods;
+
+        public static DesignationDef DesDef =>
+            designationDef ?? (designationDef = DefDatabase<DesignationDef>.GetNamed("Locks_Flick"));
+
+        public static JobDef JobDef => jobDef ?? (jobDef = DefDatabase<JobDef>.GetNamed("Locks_Flick"));
+
+        public static WorkTypeDef WorkType =>
+            workGiverDef?.workType ??
+            (workGiverDef = DefDatabase<WorkGiverDef>.GetNamedSilentFail("Locks_Flick"))?.workType;
+
+        private static MechsCompatibilityDef MechsCompatibilityDef =>
+            mechsCompatibilityDef ?? (mechsCompatibilityDef =
+                DefDatabase<MechsCompatibilityDef>.GetNamedSilentFail("Locks_MechsCompatibility"));
+
+        private static MechCompatibleFleshTypeDef CompatibleMechsFleshFromMods =>
+            fleshForMechsFromOtherMods ?? (fleshForMechsFromOtherMods =
+                DefDatabase<MechCompatibleFleshTypeDef>.GetNamedSilentFail("Locks_MechsFleshTypeCompatibility"));
+
+        /// <summary>Every mechanoid kind a door can be configured for: vanilla, modded and compatibility-listed ones.</summary>
+        public static List<PawnKindDef> MechKinds()
+        {
+            var mechs = DefDatabase<PawnKindDef>.AllDefs
+                .Where(def => def.race?.race != null && IsMechanoid(def.race.race));
+
+            var fromMods = MechsCompatibilityDef?.mechsFromMods?.Where(def => def != null) ??
+                           Enumerable.Empty<PawnKindDef>();
+
+            return mechs.Concat(fromMods).Distinct().OrderBy(def => def.label ?? def.defName).ToList();
+        }
+
+#if RW_1_4_OR_GREATER
+        public static bool BiotechActive => ModsConfig.BiotechActive;
+#else
+        public static bool BiotechActive => false;
+#endif
+
+#if RW_1_5_OR_GREATER
+        public static bool AnomalyActive => ModsConfig.AnomalyActive;
+#else
+        public static bool AnomalyActive => false;
+#endif
+
+        public static LockData GetData(ThingWithComps door)
+        {
+            return door?.GetComp<CompLock>()?.LockData;
+        }
+
+        public static bool HasLock(Thing thing)
+        {
+            return thing is ThingWithComps door && door.GetComp<CompLock>() != null;
+        }
+
+        #region Door access
+
+        /// <summary>Entry point used by transpilers of modded doors (e.g. SoS2 airlocks).</summary>
+        public static bool PawnCanOpen(ThingWithComps door, Pawn p)
+        {
+            return PawnCanOpen(door, p, GetData(door) ?? DefaultData, null);
+        }
+
+        public static bool PawnCanOpenLogged(ThingWithComps door, Pawn p, StringBuilder builder = null)
+        {
+            return PawnCanOpen(door, p, GetData(door) ?? DefaultData, builder);
+        }
+
+        // Note: this runs from path finding jobs too, which may be off the main thread. It must only read state.
+        internal static bool PawnCanOpen(ThingWithComps door, Pawn p, LockData data, StringBuilder builder)
+        {
+            if (door == null || p == null)
+            {
+                return false;
+            }
+
+#if RW_1_6_OR_GREATER
+            if (!p.CanOpenDoors)
+            {
+                builder?.AppendLine("Pawn can't open doors (pawn kind or mutant rule)");
+                return false;
+            }
+#elif RW_1_5_OR_GREATER
+            if (ModsConfig.AnomalyActive && p.IsMutant && !p.mutant.Def.canOpenDoors)
+            {
+                builder?.AppendLine("Anomaly mutant should not open doors");
+                return false;
+            }
+#endif
+
+            var lordJob = p.GetLord()?.LordJob;
+            var canOpenAnyDoor = lordJob?.CanOpenAnyDoor(p) ?? false;
+            var releasedGuest = p.guest?.Released ?? false;
+
+            if (canOpenAnyDoor || releasedGuest)
+            {
+                builder?.AppendLine(
+                    $"Special rule. LordJob open any door: {canOpenAnyDoor}, released guest: {releasedGuest}. LordJob: {lordJob?.GetType().Name}");
+                return true;
+            }
+
+#if RW_1_6_OR_GREATER
+            if (p.kindDef != null && p.kindDef.canOpenAnyDoor)
+            {
+                builder?.AppendLine("Pawn kind can open any door");
+                return true;
+            }
+
+            if (WildManUtility.WildManShouldReachOutsideNow(p))
+            {
+                builder?.AppendLine("Wild man trying to reach outside");
+                return true;
+            }
+#endif
+
+            if (door.Faction == null)
+            {
+#if RW_1_5_OR_GREATER
+                builder?.AppendLine(
+                    $"Door without faction. Returning pawn RaceProps: {p.RaceProps?.canOpenFactionlessDoors}");
+                return p.RaceProps?.canOpenFactionlessDoors ?? false;
+#else
+                builder?.AppendLine("Door without faction. Anyone can open it");
+                return true;
+#endif
+            }
+
+            if ((door.Map?.Parent?.doorsAlwaysOpenForPlayerPawns ?? false) && p.Faction == Faction.OfPlayer &&
+                door.Faction != Faction.OfPlayer)
+            {
+                builder?.AppendLine("Map lets player pawns open all foreign doors");
+                return true;
+            }
+
+            var respectedState = GetRespectedState(door, p, data);
+
+            if (!(p.RaceProps is RaceProperties properties))
+            {
+                builder?.AppendLine("Pawn doesn't have RaceProps set");
+                return HandleAnomalies(p, builder);
+            }
+
+            if (properties.Humanlike)
+            {
+                builder?.AppendLine("Pawn recognized as Humanlike");
+                if (!respectedState.Locked)
+                {
+                    builder?.AppendLine("Door is unlocked");
+                    return true;
+                }
+
+                return HandleHumanoids(door, p, respectedState, builder);
+            }
+
+            if (properties.Animal)
+            {
+                builder?.AppendLine("Pawn recognized as Animal");
+                return HandleAnimals(door, p, data, respectedState, builder);
+            }
+
+            if (IsMechanoid(properties))
+            {
+                builder?.AppendLine("Pawn recognized as Mechanoid");
+                if (!respectedState.Locked)
+                {
+                    builder?.AppendLine("Door is unlocked");
+                    return true;
+                }
+
+                return HandleMechanoid(door, p, respectedState, builder);
+            }
+
+            builder?.AppendLine("Pawn doesn't match any type.");
+            return HandleAnomalies(p, builder);
+        }
+
+        private static bool IsMechanoid(RaceProperties properties)
+        {
+            if (properties.IsMechanoid)
+            {
+                return true;
+            }
+
+            var flesh = properties.FleshType?.defName;
+            return flesh != null && (CompatibleMechsFleshFromMods?.fleshFromMods?.Contains(flesh) ?? false);
+        }
+
+        public static LockState GetRespectedState(ThingWithComps door, Pawn p)
+        {
+            return GetRespectedState(door, p, GetData(door) ?? DefaultData);
+        }
+
+        /// <summary>
+        ///   Members and friends of the door's faction already follow the new (wanted) rules. Prisoners, enemies and
+        ///   pawns in a mental state only care about the physical lock, which changes once a colonist flicks it.
+        /// </summary>
+        private static LockState GetRespectedState(ThingWithComps door, Pawn p, LockData data)
+        {
+            if (p.IsPrisoner || door.Faction.HostileTo(p.Faction) || p.InMentalState)
+                return data.CurrentState;
+            return data.WantedState;
+        }
+
+        private static bool HandleAnomalies(Pawn p, StringBuilder builder)
+        {
+#if RW_1_5_OR_GREATER
+            if (ModsConfig.AnomalyActive)
+            {
+                var mutantOpensAny = p.IsMutant && p.mutant.Def.canOpenAnyDoor;
+                var revenant = p.kindDef == PawnKindDefOf.Revenant;
+                builder?.AppendLine(
+                    $"Anomalies check. IgnoreLock: {LocksSettings.anomaliesIgnoreLocks}, pawn is revenant: {revenant}, mutant can open any door: {mutantOpensAny}");
+                return LocksSettings.anomaliesIgnoreLocks && (mutantOpensAny || revenant);
+            }
+#endif
+
+            builder?.AppendLine("Anomaly is not active");
+            return false;
+        }
+
+        private static bool HandleMechanoid(ThingWithComps door, Pawn pawn, LockState respectedState,
+            StringBuilder builder)
+        {
+            if (pawn.Faction.HostileTo(door.Faction))
+            {
+                builder?.AppendLine("Pawn is hostile");
+                return false;
+            }
+
+            if (respectedState.Mode == LockMode.Colony && pawn.Faction != null && pawn.Faction != door.Faction)
+            {
+                builder?.AppendLine("Colony only: mechs of other factions are not allowed");
+                return false;
+            }
+
+            if (respectedState.MechanoidDoor.Any)
+            {
+                builder?.AppendLine("Any mech allowed");
+                return true;
+            }
+
+            if (respectedState.MechanoidDoor.OnlyMechanitorsMechs)
+            {
+#if RW_1_4_OR_GREATER
+                var overseer = pawn.GetOverseer();
+                builder?.AppendLine($"Checking if overseer ({overseer?.LabelShort ?? "none"}) may use this door.");
+                return overseer != null && respectedState.ColonistDoor.IsAllowed(overseer);
+#else
+                return false;
+#endif
+            }
+
+            builder?.AppendLine("Checking allowed mechs pool.");
+            return pawn.kindDef != null &&
+                   (respectedState.MechanoidDoor.AllowedMechanoids?.Contains(pawn.kindDef.defName) ?? false);
+        }
+
+        private static bool HandleAnimals(ThingWithComps door, Pawn pawn, LockData data, LockState respectedState,
+            StringBuilder builder)
+        {
+            if (pawn.Faction.HostileTo(door.Faction))
+            {
+                builder?.AppendLine("Animal is hostile");
+                return false;
+            }
+
+            // A roped animal goes wherever the pawn leading it is allowed to go.
+            var roper = pawn.roping?.RopedByPawn;
+            if (roper != null && roper != pawn && PawnCanOpen(door, roper, data, null))
+            {
+                builder?.AppendLine($"Animal is roped by {roper.LabelShort}, who can use the door");
+                return true;
+            }
+
+            if (!respectedState.AnimalDoor.Allowed)
+            {
+                builder?.AppendLine("Animals not allowed");
+                return false;
+            }
+
+            if (respectedState.AnimalDoor.PensDoor && IsFenceBlocked(pawn) && !(door.def.building?.roamerCanOpen ?? false))
+            {
+                builder?.AppendLine("Pen animal should not leave the pen. Checking LordJob configuration");
+                return pawn.GetLord()?.LordJob is LordJob_TradeWithColony;
+            }
+
+            if (respectedState.AnimalDoor.OnlyPets)
+            {
+                var isPet = pawn.Faction != null && pawn.Faction == door.Faction &&
+                            pawn.RaceProps.baseBodySize <= MaxPetSize;
+                builder?.AppendLine($"Pet door. Animal is a pet of door's faction: {isPet}");
+                return isPet;
+            }
+
+            if (pawn.Faction == null)
+            {
+                builder?.AppendLine("Animal without faction. Return false");
+                return false;
+            }
+
+            if (respectedState.Locked && respectedState.Mode == LockMode.Colony && pawn.Faction != door.Faction)
+            {
+                builder?.AppendLine("No allies allowed");
+                return false;
+            }
+
+            builder?.AppendLine("No rules matching here. Return true.");
+            return true;
+        }
+
+        private static bool IsFenceBlocked(Pawn pawn)
+        {
+#if RW_1_6_OR_GREATER
+            return pawn.FenceBlocked;
+#else
+            return pawn.RaceProps.FenceBlocked;
+#endif
+        }
+
+        private static bool HandleHumanoids(ThingWithComps door, Pawn pawn, LockState respectedState,
+            StringBuilder builder)
+        {
+            if (pawn.Faction.HostileTo(door.Faction))
+            {
+                builder?.AppendLine("Pawn is hostile");
+                return false;
+            }
+
+            if (pawn.Faction == door.Faction && HandleThatSameFaction(door, pawn, respectedState, builder, out var result))
+            {
+                return result;
+            }
+
+            if (respectedState.Mode == LockMode.Allies)
+            {
+                builder?.AppendLine("Checking allies mode");
+                if (pawn.IsWildMan())
+                {
+                    builder?.AppendLine("Deny wild man");
+                    return false;
+                }
+
+                if (pawn.HostFaction == null)
+                {
+                    builder?.AppendLine("Pawn is freeman");
+                    return true;
+                }
+
+                if (!pawn.IsPrisonerOf(door.Faction) && pawn.HostFaction == door.Faction)
+                {
+                    builder?.AppendLine("Pawn is guest of faction");
+                    return true;
+                }
+            }
+
+            builder?.AppendLine("No other options for Humanoids");
+            return false;
+        }
+
+        private static bool HandleThatSameFaction(ThingWithComps door, Pawn pawn, LockState respectedState,
+            StringBuilder builder, out bool result)
+        {
+            builder?.AppendLine("Pawn and door share faction");
+            if (respectedState.ChildLock && pawn.ageTracker != null &&
+                pawn.ageTracker.AgeBiologicalYears < LocksSettings.childLockAge)
+            {
+                builder?.AppendLine("Child lock rule triggered");
+                result = false;
+                return true;
+            }
+
+            builder?.AppendLine("Checking rules for free pawns");
+            if (pawn.IsFreeNonSlaveColonist)
+            {
+                builder?.AppendLine("Checking if colonist can use door");
+                result = respectedState.ColonistDoor.IsAllowed(pawn);
+                return true;
+            }
+
+            builder?.AppendLine("Checking rules for slaves");
+            if (pawn.IsSlave)
+            {
+                builder?.AppendLine("Checking if slave can use door");
+                result = respectedState.SlaveAllowed.IsAllowed(pawn);
+                return true;
+            }
+
+            if ((door.Map?.Parent?.doorsAlwaysOpenForPlayerPawns ?? false) && !pawn.IsPrisonerOfColony)
+            {
+                builder?.AppendLine("Free colonist with doorsAlwaysOpenForPlayerPawns");
+                result = true;
+                return true;
+            }
+
+#if RW_1_5_OR_GREATER
+            if (pawn.IsMutant)
+            {
+                builder?.AppendLine("Mutant can open door");
+                result = true;
+                return true;
+            }
+#endif
+
+            result = false;
+            return false;
+        }
+
+        private static bool IsPrisonerOf(this Pawn pawn, Faction faction)
+        {
+            return pawn.IsPrisoner && pawn.HostFaction == faction;
+        }
+
+        #endregion
+
+        #region State changes
+
+        /// <summary>Adds or removes the "change lock" designation and refreshes path finding.</summary>
+        public static void UpdateLockDesignation(ThingWithComps door)
+        {
+            if (door == null || !door.Spawned)
+            {
+                return;
+            }
+
+            var needChange = GetData(door)?.NeedChange ?? false;
+            var designationManager = door.Map.designationManager;
+            var designation = designationManager.DesignationOn(door, DesDef);
+            if (needChange && designation == null)
+            {
+                designationManager.AddDesignation(new Designation(door, DesDef));
+            }
+            else if (!needChange && designation != null)
+            {
+                designation.Delete();
+            }
+
+            // Colonists respect the wanted state right away, so every edit can change who may pass.
+            door.Map.reachability.ClearCache();
+        }
+
+        #endregion
+
+        public static bool Equals<T>(List<T> list1, List<T> list2)
+        {
+            if (ReferenceEquals(list1, list2))
+            {
+                return true;
+            }
+
+            var count1 = list1?.Count ?? 0;
+            var count2 = list2?.Count ?? 0;
+            if (count1 != count2)
+            {
+                return false;
+            }
+
+            if (count1 == 0)
+            {
+                // null and empty lists mean the same thing
+                return true;
+            }
+
+            return list1.All(list2.Contains) && list2.All(list1.Contains);
+        }
+
+        public static bool ShouldGizmoBeVisible(Thing thing)
+        {
+            if (thing == null || thing.Faction != Faction.OfPlayer || !HasLock(thing))
+            {
+                return false;
+            }
+
+            return !thing.IsHackable() || thing.IsHacked();
+        }
+    }
+}
