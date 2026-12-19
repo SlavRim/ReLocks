@@ -1,15 +1,11 @@
-﻿using System.Collections.Generic;
-using Verse;
+﻿namespace Locks;
 
-namespace Locks
+public class MechsCompatibilityDef : Def
 {
-    public class MechsCompatibilityDef : Def
-    {
-        public List<PawnKindDef> mechsFromMods;
-    }
+    public List<PawnKindDef?>? mechsFromMods;
+}
 
-    public class MechCompatibleFleshTypeDef : Def
-    {
-        public List<string> fleshFromMods;
-    }
+public class MechCompatibleFleshTypeDef : Def
+{
+    public List<string>? fleshFromMods;
 }

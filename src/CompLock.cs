@@ -1,176 +1,169 @@
-using System.Collections.Generic;
-using System.Linq;
 using Locks.Commands;
 using Locks.Options;
-using RimWorld;
-using Verse;
 
-namespace Locks
+namespace Locks;
+
+public class CompProperties_Lock : CompProperties
 {
-    public class CompProperties_Lock : CompProperties
+    public CompProperties_Lock()
     {
-        public CompProperties_Lock()
+        compClass = typeof(CompLock);
+    }
+}
+
+public class CompLock : ThingComp
+{
+    private bool initialized;
+    private int linkGroup;
+
+    /// <summary>Link group shared with other doors, or <see cref="LockLinks.None" />. See <see cref="LockLinks" />.</summary>
+    public int LinkGroup
+    {
+        get => linkGroup;
+        internal set => linkGroup = value;
+    }
+
+    public LockData LockData
+    {
+        get => field ??= new LockData();
+        set;
+    } = new();
+
+    public override string? CompInspectStringExtra()
+    {
+        if (parent.Faction != Faction.OfPlayer)
         {
-            compClass = typeof(CompLock);
+            return null;
+        }
+
+        string text = Translations.StatePrefix.Translate() + " " +
+                      (LockData.CurrentState.Locked ? Translations.StateLocked : Translations.StateUnlocked).Translate();
+
+        var pending = LockSummary.PendingChange(parent, out _);
+        if (!pending.NullOrEmpty())
+        {
+            text += "\n" + pending;
+        }
+
+        var linked = LockSummary.LinkedCount(parent);
+        if (linked > 0)
+        {
+            text += "\n" + Translations.LinkedWith.Translate(linked);
+        }
+
+        return text;
+    }
+
+    public override void CompTick()
+    {
+        base.CompTick();
+        var data = LockData;
+        if (data.UsesRoomOwners || data.RoomOwners.Count > 0)
+        {
+            // Bed assignments change without telling the door, so the owners are re-read every few seconds.
+            LockUtility.RefreshRoomOwners(parent, force: false);
         }
     }
 
-    public class CompLock : ThingComp
+    public override void PostExposeData()
     {
-        private LockData lockData = new LockData();
-        private bool initialized;
-        private int linkGroup;
+        LockData.ExposeData();
+        Scribe_Values.Look(ref initialized, ScribePrefix.Locks + "Initialized");
+        Scribe_Values.Look(ref linkGroup, ScribePrefix.Locks + "LinkGroup", LockLinks.None);
+    }
 
-        /// <summary>Link group shared with other doors, or <see cref="LockLinks.None" />. See <see cref="LockLinks" />.</summary>
-        public int LinkGroup
+    public override void PostDestroy(DestroyMode mode, Map? previousMap)
+    {
+        base.PostDestroy(mode, previousMap);
+        if (linkGroup == LockLinks.None || previousMap is null)
         {
-            get => linkGroup;
-            internal set => linkGroup = value;
+            return;
         }
 
-        public LockData LockData
+        // A group of one is no link at all.
+        var remaining = LockLinks.MembersOf(previousMap, linkGroup).Where(door => door != parent).ToList();
+        if (remaining.Count == 1)
         {
-            get => lockData ?? (lockData = new LockData());
-            set => lockData = value;
+            remaining[0].GetComp<CompLock>().LinkGroup = LockLinks.None;
+        }
+    }
+
+    public override void PostDrawExtraSelectionOverlays()
+    {
+        base.PostDrawExtraSelectionOverlays();
+        if (linkGroup == LockLinks.None || !parent.Spawned)
+        {
+            return;
         }
 
-        public override string CompInspectStringExtra()
+        var from = parent.TrueCenter();
+        foreach (var other in LockLinks.Members(parent, includeSelf: false))
         {
-            if (parent.Faction != Faction.OfPlayer)
-            {
-                return null;
-            }
+            GenDraw.DrawLineBetween(from, other.TrueCenter(), SimpleColor.Green);
+        }
+    }
 
-            string text = Translations.StatePrefix.Translate() + " " +
-                          (LockData.CurrentState.Locked ? Translations.StateLocked : Translations.StateUnlocked).Translate();
-
-            var pending = LockSummary.PendingChange(parent, out _);
-            if (!pending.NullOrEmpty())
-            {
-                text += "\n" + pending;
-            }
-
-            var linked = LockSummary.LinkedCount(parent);
-            if (linked > 0)
-            {
-                text += "\n" + Translations.LinkedWith.Translate(linked);
-            }
-
-            return text;
+    public override IEnumerable<Gizmo> CompGetGizmosExtra()
+    {
+        if (!LockUtility.ShouldGizmoBeVisible(parent))
+        {
+            yield break;
         }
 
-        public override void CompTick()
+        yield return new LockGizmo(parent);
+        yield return new CopySettingsGizmo(parent);
+        var pasteSettingsGizmo = new PasteSettingsGizmo(parent);
+        if (!Clipboard.HasState)
         {
-            base.CompTick();
-            var data = LockData;
-            if (data.UsesRoomOwners || data.RoomOwners.Count > 0)
-            {
-                // Bed assignments change without telling the door, so the owners are re-read every few seconds.
-                LockUtility.RefreshRoomOwners(parent, force: false);
-            }
+            pasteSettingsGizmo.Disable(Translations.ClipboardEmpty.Translate());
         }
 
-        public override void PostExposeData()
+        yield return pasteSettingsGizmo;
+
+        yield return LinkSettingsGizmo.For(parent);
+        if (linkGroup != LockLinks.None)
         {
-            LockData.ExposeData();
-            Scribe_Values.Look(ref initialized, ScribePrefix.Locks + "Initialized");
-            Scribe_Values.Look(ref linkGroup, ScribePrefix.Locks + "LinkGroup", LockLinks.None);
+            yield return new UnlinkSettingsGizmo(parent);
+            yield return new SelectLinkedGizmo(parent);
         }
 
-        public override void PostDestroy(DestroyMode mode, Map previousMap)
+        if (LocksSettings.debugButton)
         {
-            base.PostDestroy(mode, previousMap);
-            if (linkGroup == LockLinks.None || previousMap == null)
-            {
-                return;
-            }
-
-            // A group of one is no link at all.
-            var remaining = LockLinks.MembersOf(previousMap, linkGroup).Where(door => door != parent).ToList();
-            if (remaining.Count == 1)
-            {
-                remaining[0].GetComp<CompLock>().LinkGroup = LockLinks.None;
-            }
+            yield return new DebugButtonGizmo(parent);
+            yield return new ResetButtonGizmo(parent);
         }
+    }
 
-        public override void PostDrawExtraSelectionOverlays()
+    public override void PostSpawnSetup(bool respawningAfterLoad)
+    {
+        base.PostSpawnSetup(respawningAfterLoad);
+        if (!respawningAfterLoad && linkGroup != LockLinks.None)
         {
-            base.PostDrawExtraSelectionOverlays();
-            if (linkGroup == LockLinks.None || !parent.Spawned)
+            // A reinstalled door takes the settings its link group has now.
+            var memberData = LockUtility.GetData(LockLinks.Members(parent, includeSelf: false).FirstOrDefault());
+            if (memberData is not null)
             {
-                return;
-            }
-
-            var from = parent.TrueCenter();
-            foreach (var other in LockLinks.Members(parent, includeSelf: false))
-            {
-                GenDraw.DrawLineBetween(from, other.TrueCenter(), SimpleColor.Green);
+                CopyUtils.CopySharedSettings(parent, memberData.WantedState);
             }
         }
 
-        public override IEnumerable<Gizmo> CompGetGizmosExtra()
+        if (initialized)
         {
-            if (!LockUtility.ShouldGizmoBeVisible(parent))
-            {
-                yield break;
-            }
-
-            yield return new LockGizmo(parent);
-            yield return new CopySettingsGizmo(parent);
-            var pasteSettingsGizmo = new PasteSettingsGizmo(parent);
-            if (!Clipboard.HasState)
-            {
-                pasteSettingsGizmo.Disable(Translations.ClipboardEmpty.Translate());
-            }
-
-            yield return pasteSettingsGizmo;
-
-            yield return LinkSettingsGizmo.For(parent);
-            if (linkGroup != LockLinks.None)
-            {
-                yield return new UnlinkSettingsGizmo(parent);
-                yield return new SelectLinkedGizmo(parent);
-            }
-
-            if (LocksSettings.debugButton)
-            {
-                yield return new DebugButtonGizmo(parent);
-                yield return new ResetButtonGizmo(parent);
-            }
+            return;
         }
 
-        public override void PostSpawnSetup(bool respawningAfterLoad)
+        // Saves made before this flag existed already hold the player's settings.
+        initialized = true;
+        if (respawningAfterLoad)
         {
-            base.PostSpawnSetup(respawningAfterLoad);
-            if (!respawningAfterLoad && linkGroup != LockLinks.None)
-            {
-                // A reinstalled door takes the settings its link group has now.
-                var member = LockLinks.Members(parent, includeSelf: false).FirstOrDefault();
-                if (member != null)
-                {
-                    CopyUtils.CopySharedSettings(parent, LockUtility.GetData(member).WantedState);
-                }
-            }
+            return;
+        }
 
-            if (initialized)
-            {
-                return;
-            }
-
-            // Saves made before this flag existed already hold the player's settings.
-            initialized = true;
-            if (respawningAfterLoad)
-            {
-                return;
-            }
-
-            // Defaults for a newly built door. Reinstalled (minified) doors keep their settings.
-            if ((LocksDefsOf.Locks_AllFenceDoors?.IsFenceGate(parent.def.defName) ?? false) ||
-                LocksSettings.alwaysPensDoor)
-            {
-                LockData.CurrentState.AnimalDoor.PensDoor = true;
-                LockData.WantedState.AnimalDoor.PensDoor = true;
-            }
+        // Defaults for a newly built door. Reinstalled (minified) doors keep their settings.
+        if (LocksSettings.alwaysPensDoor || (LocksDefsOf.Locks_AllFenceDoors?.IsFenceGate(parent.def.defName) ?? false))
+        {
+            LockData.CurrentState.AnimalDoor.PensDoor = true;
+            LockData.WantedState.AnimalDoor.PensDoor = true;
         }
     }
 }

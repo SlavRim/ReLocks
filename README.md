@@ -1,6 +1,8 @@
-# Locks
+# Re: Locks
 
 <!-- DESCRIPTION:START -->
+REincarnation of the iconic Locks mod!
+
 ## Description
 
 This addon adds a new locking door system.
@@ -41,4 +43,11 @@ You can use this mod to:
 - There can be compatibility issues with mods that add custom doors with custom security mechanics.
 - **Lockable Doors** — as long as you **do not** assign any pawns through the lockable door menu ("set unlockable"), doors will follow this mod's mechanics.
 - **Clutter Structure** — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.
+
+## Credits
+
+Original authors: Avius, Hazzer
+
+- [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1157085076)
+- [Source code](https://github.com/SlavRim/ReLock)
 <!-- DESCRIPTION:END -->

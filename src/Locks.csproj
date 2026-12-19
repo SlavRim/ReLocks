@@ -5,6 +5,7 @@
     <PropertyGroup>
         <ModName>Locks</ModName>
         <RootNamespace>Locks</RootNamespace>
+        <PackageId>Sl4vP0weR.ReLocks</PackageId>
     </PropertyGroup>
 
     <ItemGroup>

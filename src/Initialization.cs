@@ -1,35 +1,32 @@
-using System;
-using Locks.CompatibilityPatches;
+﻿using Locks.CompatibilityPatches;
 using Locks.HarmonyPatches;
-using Verse;
 
-namespace Locks
+namespace Locks;
+
+[StaticConstructorOnStartup]
+public static class Initialization
 {
-    [StaticConstructorOnStartup]
-    public static class Initialization
+    public const string VERSION = "4.0.1";
+
+    static Initialization()
     {
-        public const string VERSION = "3.2.1";
+        HarmonyPatcher.Init();
+        Run(LockDefsSetup.Run, "def setup");
+        Run(ClutterStructure.Init, "Clutter Structure compatibility");
+        Run(DoorsExpanded.Init, "Doors Expanded compatibility");
+        Run(SoS2.Init, "SoS2 compatibility");
+        Log.Message($"Locks version: {VERSION} loaded.");
+    }
 
-        static Initialization()
+    private static void Run(Action action, string what)
+    {
+        try
         {
-            HPatcher.Init();
-            Run(LockDefsSetup.Run, "def setup");
-            Run(ClutterStructure.Init, "Clutter Structure compatibility");
-            Run(DoorsExpanded.Init, "Doors Expanded compatibility");
-            Run(SoS2.Init, "SoS2 compatibility");
-            Log.Message($"Locks version: {VERSION} loaded.");
+            action();
         }
-
-        private static void Run(Action action, string what)
+        catch (Exception e)
         {
-            try
-            {
-                action();
-            }
-            catch (Exception e)
-            {
-                Log.Error($"Locks: {what} failed: {e}");
-            }
+            Log.Error($"Locks: {what} failed: {e}");
         }
     }
 }

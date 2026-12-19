@@ -1,16 +1,12 @@
-﻿using System.Linq;
-using Verse;
+﻿namespace Locks.CompatibilityPatches;
 
-namespace Locks.CompatibilityPatches
+internal class DoorsExpanded
 {
-    internal class DoorsExpanded
+    public static void Init()
     {
-        public static void Init()
-        {
-            var mod = LoadedModManager.RunningMods.FirstOrDefault(m =>
-              m.Name == "Doors Expanded (Dev)" || m.Name == "Doors Expanded");
-            if (mod != null)
-                Log.Message("Locks: Doors expanded found");
-        }
+        var mod = LoadedModManager.RunningMods.FirstOrDefault(m => m.Name.Contains("Doors Expanded"));
+        if (mod is null)
+            return;
+        Log.Message("Locks: Doors expanded found");
     }
 }

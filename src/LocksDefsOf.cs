@@ -1,10 +1,7 @@
-﻿using RimWorld;
+﻿namespace Locks;
 
-namespace Locks
+[DefOf]
+public static class LocksDefsOf
 {
-    [DefOf]
-    public static class LocksDefsOf
-    {
-        public static FenceDoorsDef Locks_AllFenceDoors;
-    }
+    public static FenceDoorsDef? Locks_AllFenceDoors;
 }

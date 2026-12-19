@@ -1,15 +1,11 @@
-﻿using System.Collections.Generic;
-using Verse;
+﻿namespace Locks;
 
-namespace Locks
+public class FenceDoorsDef : Def
 {
-    public class FenceDoorsDef : Def
-    {
-        public List<string> fenceGatesDefNames;
+    public List<string>? fenceGatesDefNames;
 
-        public bool IsFenceGate(string defName)
-        {
-            return fenceGatesDefNames?.Contains(defName) ?? false;
-        }
+    public bool IsFenceGate(string defName)
+    {
+        return fenceGatesDefNames?.Contains(defName) ?? false;
     }
 }

@@ -1,9 +1,8 @@
 ﻿using System.Text;
 
-namespace Locks.Debug
+namespace Locks.Debug;
+
+public interface IMarkdown
 {
-    public interface IMarkdown
-    {
-        StringBuilder ToMarkdown();
-    }
+    StringBuilder ToMarkdown();
 }

@@ -1,65 +1,61 @@
-using UnityEngine;
-using Verse;
+namespace Locks.Options;
 
-namespace Locks.Options
+internal class LocksMod : Mod
 {
-    internal class LocksMod : Mod
+    private static readonly float GAP_HEIGHT = 12f;
+
+    public LocksMod(ModContentPack content) : base(content)
     {
-        private static readonly float GAP_HEIGHT = 12f;
+        GetSettings<LocksSettings>();
+    }
 
-        public LocksMod(ModContentPack content) : base(content)
+    public override void DoSettingsWindowContents(Rect inRect)
+    {
+        var listingStandard = new Listing_Standard();
+
+        listingStandard.Begin(inRect);
+        listingStandard.Gap(GAP_HEIGHT);
+
+        listingStandard.Label(Translations.ChildrenLock.Translate(LocksSettings.childLockAge),
+            tooltip: Translations.ChildrenLockDescription.Translate());
+        LocksSettings.childLockAge = (int)listingStandard.Slider(LocksSettings.childLockAge, 0, 18);
+        listingStandard.Gap(GAP_HEIGHT);
+
+        listingStandard.CheckboxLabeled(Translations.PrisonBreak.Translate(),
+            ref LocksSettings.prisonerBreakRespectsLock,
+            Translations.PrisonBreakDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
+        listingStandard.CheckboxLabeled(Translations.SlaveRebel.Translate(), ref LocksSettings.revoltRespectsLocks,
+            Translations.SlaveRebelDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
+        listingStandard.CheckboxLabeled(Translations.AlwaysPensDoor.Translate(), ref LocksSettings.alwaysPensDoor,
+            Translations.AlwaysPensDoorDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
+        if (LockUtility.AnomalyActive)
         {
-            GetSettings<LocksSettings>();
+            listingStandard.CheckboxLabeled(Translations.AnomaliesIgnoreLocks.Translate(),
+                ref LocksSettings.anomaliesIgnoreLocks,
+                Translations.AnomaliesIgnoreLocksDescription.Translate());
+            listingStandard.Gap(GAP_HEIGHT);
         }
 
-        public override void DoSettingsWindowContents(Rect inRect)
+        listingStandard.CheckboxLabeled(Translations.DebugWidget.Translate(), ref LocksSettings.debugButton,
+            Translations.DebugWidgetDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
+        if (listingStandard.ButtonText(Translations.ResetSettings.Translate()))
         {
-            var listingStandard = new Listing_Standard();
-
-            listingStandard.Begin(inRect);
-            listingStandard.Gap(GAP_HEIGHT);
-
-            listingStandard.Label(Translations.ChildrenLock.Translate(LocksSettings.childLockAge),
-              tooltip: Translations.ChildrenLockDescription.Translate());
-            LocksSettings.childLockAge = (int)listingStandard.Slider(LocksSettings.childLockAge, 0, 18);
-            listingStandard.Gap(GAP_HEIGHT);
-
-            listingStandard.CheckboxLabeled(Translations.PrisonBreak.Translate(),
-              ref LocksSettings.prisonerBreakRespectsLock,
-              Translations.PrisonBreakDescription.Translate());
-            listingStandard.Gap(GAP_HEIGHT);
-
-            listingStandard.CheckboxLabeled(Translations.SlaveRebel.Translate(), ref LocksSettings.revoltRespectsLocks,
-              Translations.SlaveRebelDescription.Translate());
-            listingStandard.Gap(GAP_HEIGHT);
-
-            listingStandard.CheckboxLabeled(Translations.AlwaysPensDoor.Translate(), ref LocksSettings.alwaysPensDoor,
-              Translations.AlwaysPensDoorDescription.Translate());
-            listingStandard.Gap(GAP_HEIGHT);
-
-            if (LockUtility.AnomalyActive)
-            {
-                listingStandard.CheckboxLabeled(Translations.AnomaliesIgnoreLocks.Translate(),
-                  ref LocksSettings.anomaliesIgnoreLocks,
-                  Translations.AnomaliesIgnoreLocksDescription.Translate());
-                listingStandard.Gap(GAP_HEIGHT);
-            }
-
-            listingStandard.CheckboxLabeled(Translations.DebugWidget.Translate(), ref LocksSettings.debugButton,
-              Translations.DebugWidgetDescription.Translate());
-            listingStandard.Gap(GAP_HEIGHT);
-
-            if (listingStandard.ButtonText(Translations.ResetSettings.Translate()))
-            {
-                LocksSettings.ResetToDefaults();
-            }
-
-            listingStandard.End();
+            LocksSettings.ResetToDefaults();
         }
 
-        public override string SettingsCategory()
-        {
-            return Translations.ModName.Translate();
-        }
+        listingStandard.End();
+    }
+
+    public override string SettingsCategory()
+    {
+        return Translations.ModName.Translate();
     }
 }
