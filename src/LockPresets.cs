@@ -51,8 +51,12 @@ public static class LockPresets
         new LockPreset(Translations.PresetEveryone, Translations.PresetEveryoneDescription, (ref LockState state) =>
         {
             var pensDoor = state.AnimalDoor.PensDoor;
+            var letTrappedOut = state.LetTrappedOut;
+            var letTrappedHostilesOut = state.LetTrappedHostilesOut;
             state = LockState.DefaultConfiguration();
             state.AnimalDoor.PensDoor = pensDoor;
+            state.LetTrappedOut = letTrappedOut;
+            state.LetTrappedHostilesOut = letTrappedHostilesOut;
         }),
 
         new LockPreset(Translations.PresetUnlocked, Translations.PresetUnlockedDescription,

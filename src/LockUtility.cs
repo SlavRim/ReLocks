@@ -81,7 +81,9 @@ public static class LockUtility
     }
 
     // Note: this runs from path finding jobs too, which may be off the main thread. It must only read state.
-    internal static bool PawnCanOpen(ThingWithComps? door, Pawn? pawn, LockData data, StringBuilder? builder)
+    // useExitPasses: false ignores the exit passes of ExitPasses, which are worked out from this very check.
+    internal static bool PawnCanOpen(ThingWithComps? door, Pawn? pawn, LockData data, StringBuilder? builder,
+        bool useExitPasses = true)
     {
         if (door is null || pawn is null)
         {
@@ -147,6 +149,17 @@ public static class LockUtility
         }
 
         var respectedState = GetRespectedState(door, pawn, data);
+
+        // Got in while the door stood open for someone else (or an animal sent out of a room it can't leave).
+        var exitPass = useExitPasses
+            ? door.GetComp<CompLock>()?.ExitPasses.PassFor(pawn) ?? ExitPassKind.None
+            : ExitPassKind.None;
+        if ((exitPass == ExitPassKind.Friendly && respectedState.LetTrappedOut) ||
+            (exitPass == ExitPassKind.Hostile && respectedState.LetTrappedHostilesOut))
+        {
+            builder?.AppendLine($"Pawn has an exit pass for this door ({exitPass})");
+            return true;
+        }
 
         if (pawn.RaceProps is not RaceProperties properties)
         {
@@ -322,7 +335,7 @@ public static class LockUtility
         return true;
     }
 
-    private static bool IsFenceBlocked(Pawn pawn)
+    internal static bool IsFenceBlocked(Pawn pawn)
     {
 #if RW_1_6_OR_GREATER
         return pawn.FenceBlocked;

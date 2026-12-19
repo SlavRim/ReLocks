@@ -85,6 +85,12 @@ internal static class Translations
     #region Inspector tab
     public const string Label = "Locks_Label";
     public const string TabLocked = "Locks_ITabLocked";
+    public const string LetTrappedOut = "Locks_LetTrappedOut";
+    public const string LetTrappedOutDescription = "Locks_LetTrappedOutDesc";
+    public const string TrappedStayIn = "Locks_TrappedStayIn";
+    public const string LetTrappedHostilesOut = "Locks_LetTrappedHostilesOut";
+    public const string LetTrappedHostilesOutDescription = "Locks_LetTrappedHostilesOutDesc";
+    public const string TrappedHostilesLetOut = "Locks_TrappedHostilesLetOut";
     public const string TabLockedDescription = "Locks_ITabLockedDesc";
     public const string TabUnlockedDescription = "Locks_ITabUnlockedDesc";
     public const string TabPensDoorDescription = "Locks_ITabPensDoorDesc";

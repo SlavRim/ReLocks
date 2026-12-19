@@ -254,6 +254,15 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     /// <summary>The colony's prisoners. They follow the physical lock (current state), like before a change.</summary>
     public DoorAllowed PrisonerDoor;
 
+    /// <summary>
+    ///   Pawns that got through while the door stood open for someone else may use it to get back out. See
+    ///   <see cref="ExitPasses" />.
+    /// </summary>
+    public bool LetTrappedOut;
+
+    /// <summary>The same as <see cref="LetTrappedOut" />, for pawns hostile to the door. Off by default.</summary>
+    public bool LetTrappedHostilesOut;
+
     public static LockState DefaultConfiguration()
     {
         return new LockState(LockMode.Allies, true, new AnimalDoor(true, false, false),
@@ -262,8 +271,11 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     }
 
     public LockState(LockMode mode, bool locked, AnimalDoor animalDoor, DoorAllowed colonistDoor,
-        DoorAllowed slaveAllowed, DoorAllowed prisonerDoor, MechanoidDoor mechanoidDoor)
+        DoorAllowed slaveAllowed, DoorAllowed prisonerDoor, MechanoidDoor mechanoidDoor, bool letTrappedOut = true,
+        bool letTrappedHostilesOut = false)
     {
+        LetTrappedOut = letTrappedOut;
+        LetTrappedHostilesOut = letTrappedHostilesOut;
         Mode = mode;
         Locked = locked;
         AnimalDoor = animalDoor;
@@ -298,6 +310,8 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     {
         Mode = copy.Mode;
         Locked = copy.Locked;
+        LetTrappedOut = copy.LetTrappedOut;
+        LetTrappedHostilesOut = copy.LetTrappedHostilesOut;
 
         ColonistDoor = new DoorAllowed(copy.ColonistDoor);
         SlaveAllowed = new DoorAllowed(copy.SlaveAllowed);
@@ -316,7 +330,8 @@ public struct LockState : IEquatable<LockState>, IMarkdown
 
     public bool Equals(LockState other)
     {
-        return Mode == other.Mode && Locked == other.Locked &&
+        return Mode == other.Mode && Locked == other.Locked && LetTrappedOut == other.LetTrappedOut &&
+               LetTrappedHostilesOut == other.LetTrappedHostilesOut &&
                AnimalDoor.Equals(other.AnimalDoor) && MechanoidDoor.Equals(other.MechanoidDoor) &&
                ColonistDoor.Equals(other.ColonistDoor) && SlaveAllowed.Equals(other.SlaveAllowed) &&
                PrisonerDoor.Equals(other.PrisonerDoor);
@@ -333,6 +348,8 @@ public struct LockState : IEquatable<LockState>, IMarkdown
         {
             var hashCode = (int)Mode;
             hashCode = (hashCode * 397) ^ Locked.GetHashCode();
+            hashCode = (hashCode * 397) ^ LetTrappedOut.GetHashCode();
+            hashCode = (hashCode * 397) ^ LetTrappedHostilesOut.GetHashCode();
             hashCode = (hashCode * 397) ^ AnimalDoor.GetHashCode();
             hashCode = (hashCode * 397) ^ MechanoidDoor.GetHashCode();
             hashCode = (hashCode * 397) ^ ColonistDoor.GetHashCode();
@@ -359,6 +376,8 @@ public struct LockState : IEquatable<LockState>, IMarkdown
         builder.AppendLine("|----|----|");
         builder.AppendLine($"|Mode|{Mode}|");
         builder.AppendLine($"|Locked|{Locked}|");
+        builder.AppendLine($"|LetTrappedOut|{LetTrappedOut}|");
+        builder.AppendLine($"|LetTrappedHostilesOut|{LetTrappedHostilesOut}|");
         builder.AppendLine("### AnimalDoor");
         builder.Append(AnimalDoor.ToMarkdown());
         builder.AppendLine("### ColonistDoor");
@@ -394,6 +413,9 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     {
         Scribe_Values.Look(ref Mode, $"{ScribePrefix.LockData}{nameof(Mode)}_{postfix}");
         Scribe_Values.Look(ref Locked, $"{ScribePrefix.LockData}{nameof(Locked)}_{postfix}", true);
+        Scribe_Values.Look(ref LetTrappedOut, $"{ScribePrefix.LockData}{nameof(LetTrappedOut)}_{postfix}", true);
+        Scribe_Values.Look(ref LetTrappedHostilesOut,
+            $"{ScribePrefix.LockData}{nameof(LetTrappedHostilesOut)}_{postfix}");
 
         // Saves before the split had one child lock for everyone; it becomes the default of both groups.
         var legacyChildLock = false;

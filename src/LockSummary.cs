@@ -190,6 +190,19 @@ public static class LockSummary
             lines.Add(MechLine(state.MechanoidDoor));
         }
 
+        if (!state.LetTrappedOut)
+        {
+            lines.Add(new SummaryLine(LockPage.General, Translations.TrappedStayIn.Translate(),
+                Translations.LetTrappedOutDescription.Translate()));
+        }
+
+        // Off is the default for hostiles, so only the exception is worth a line.
+        if (state.LetTrappedHostilesOut)
+        {
+            lines.Add(new SummaryLine(LockPage.General, Translations.TrappedHostilesLetOut.Translate(),
+                Translations.LetTrappedHostilesOutDescription.Translate()));
+        }
+
         return lines;
     }
 

@@ -23,6 +23,9 @@ public class CompLock : ThingComp
         internal set => linkGroup = value;
     }
 
+    /// <summary>Pawns this door lets out of a room the lock would keep them in. See <see cref="Locks.ExitPasses" />.</summary>
+    public ExitPasses ExitPasses { get; } = new();
+
     public LockData LockData
     {
         get => field ??= new LockData();
@@ -63,6 +66,8 @@ public class CompLock : ThingComp
             // Bed assignments change without telling the door, so the owners are re-read every few seconds.
             LockUtility.RefreshRoomOwners(parent, force: false);
         }
+
+        ExitPasses.Tick(parent);
     }
 
     public override void PostExposeData()
@@ -70,6 +75,7 @@ public class CompLock : ThingComp
         LockData.ExposeData();
         Scribe_Values.Look(ref initialized, ScribePrefix.Locks + "Initialized");
         Scribe_Values.Look(ref linkGroup, ScribePrefix.Locks + "LinkGroup", LockLinks.None);
+        ExitPasses.ExposeData();
     }
 
     public override void PostDestroy(DestroyMode mode, Map? previousMap)

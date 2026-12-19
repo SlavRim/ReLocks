@@ -23,6 +23,12 @@
 
   <Locks_ITabLocked>Locked</Locks_ITabLocked>
   <Locks_ITabLockedDesc>When unlocked door settings do not apply, therefore all humanoids capable of opening doors can pass.</Locks_ITabLockedDesc>
+  <Locks_LetTrappedOut>Let trapped pawns out</Locks_LetTrappedOut>
+  <Locks_LetTrappedOutDesc>When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting.</Locks_LetTrappedOutDesc>
+  <Locks_TrappedStayIn>Pawns that slip in stay trapped</Locks_TrappedStayIn>
+  <Locks_LetTrappedHostilesOut>Let trapped hostiles out</Locks_LetTrappedHostilesOut>
+  <Locks_LetTrappedHostilesOutDesc>When enabled, hostile pawns (raiders, manhunters, berserk colonists) that slip through while the door is open may use this door to get back out as well. Keep it disabled to keep them locked in.</Locks_LetTrappedHostilesOutDesc>
+  <Locks_TrappedHostilesLetOut>Hostiles that slip in can get back out</Locks_TrappedHostilesLetOut>
   <Locks_ITabVisitorsAllowed>Visitors allowed</Locks_ITabVisitorsAllowed>
   <Locks_ITabVisitorsAllowedDesc>When disabled, allies and traders will not be allowed to pass through this door. This setting do not apply when owners are set.</Locks_ITabVisitorsAllowedDesc>
   <Locks_ITabPetDoor>Pet door</Locks_ITabPetDoor>

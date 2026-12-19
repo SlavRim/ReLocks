@@ -11,6 +11,7 @@ This addon adds a new locking door system.
   > **Note:** In order to unlock/lock a door, a colonist must "flick" the door. An unflicked door will work as unchanged for enemies and prisoners.
 - Doors can exclude visitors (wanna lock some traders?).
 - Pet doors for small animals can now be added to doors.
+- Pawns that slip through a door held open for someone else (pets, visitors, colonists...) can walk back out, and anyone stuck in a room they can't leave by any door is let out (prisoners, slaves and penned animals stay in). On by default, switchable per door ("Let trapped pawns out"). Hostiles have their own per-door setting ("Let trapped hostiles out"), off by default so they stay locked in.
 - Doors can be assigned to colonists (you can simply restrict rooms to specific colonists without an allowed area manager).
 - New flicking job: locking/unlocking doors. It has a higher priority than the normal flicking job ("Flicking" doors is needed).
 

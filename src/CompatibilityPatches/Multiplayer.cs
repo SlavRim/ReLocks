@@ -20,6 +20,8 @@ public static class MultiplayerCompatibility
     {
         sync.Bind(ref state.Mode);
         sync.Bind(ref state.Locked);
+        sync.Bind(ref state.LetTrappedOut);
+        sync.Bind(ref state.LetTrappedHostilesOut);
 
         sync.Bind(ref state.ColonistDoor);
         sync.Bind(ref state.SlaveAllowed);

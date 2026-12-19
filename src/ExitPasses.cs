@@ -1,0 +1,399 @@
+namespace Locks;
+
+/// <summary>Which of the door's "let trapped out" settings decides whether a pass is honoured.</summary>
+public enum ExitPassKind
+{
+    None,
+    Friendly,
+    Hostile
+}
+
+/// <summary>
+///   Lets pawns out of rooms that a lock keeps them out of. A pawn gets in while the door is open for someone else,
+///   and then the same lock keeps it from opening the door to get back out. A door gives a pawn an exit pass in two
+///   cases:
+///   <list type="bullet">
+///     <item>
+///       Slipped in: any pawn (colonist, guest, animal, mech...) walked through the open door although the lock
+///       forbids it. It may use this door for as long as it stays in the room it got into.
+///     </item>
+///     <item>
+///       Trapped: a pawn is in a room it cannot leave by any door, however it got there (before this was tracked,
+///       or the lock changed while it was inside). It may use the locked doors of that room. Confinement that is
+///       usually on purpose is left alone: prisoners, slaves, and roamer animals kept in by the pens rule.
+///     </item>
+///   </list>
+///   Each door has a setting per category: <see cref="LockState.LetTrappedOut" /> for everyone else (on by default)
+///   and <see cref="LockState.LetTrappedHostilesOut" /> for pawns hostile to the door (off by default, so locked-in
+///   raiders and manhunters stay locked in). Every pawn that slips in is tracked; its category is worked out again
+///   each tick, since a pet can turn manhunter. <see cref="LockUtility" /> only honours a pass when the state the
+///   pawn respects has the setting of its category on.
+///   Passes are worked out in door ticks on the main thread, so every Multiplayer client gets the same ones. Path
+///   finding reads them, possibly off the main thread, so every change swaps in a new list.
+/// </summary>
+public class ExitPasses
+{
+    private const int TrappedRefreshInterval = 250;
+
+    private static readonly List<Pawn> NoPasses = [];
+
+    private List<Slip> slips = [];
+    private List<Pawn> trapped = NoPasses;
+    private List<Pawn> friendlyPasses = NoPasses;
+    private List<Pawn> hostilePasses = NoPasses;
+
+    /// <summary>Set after loading, so the first tick sorts the loaded passes into their categories.</summary>
+    private bool dirty;
+
+    public ExitPassKind PassFor(Pawn pawn)
+    {
+        if (friendlyPasses.Contains(pawn))
+        {
+            return ExitPassKind.Friendly;
+        }
+
+        return hostilePasses.Contains(pawn) ? ExitPassKind.Hostile : ExitPassKind.None;
+    }
+
+    internal void Tick(ThingWithComps door)
+    {
+        if (!door.Spawned || door.Map is not { } map)
+        {
+            return;
+        }
+
+        var data = LockUtility.GetData(door);
+        if (data is null || (!AnyLetOut(data.CurrentState) && !AnyLetOut(data.WantedState)))
+        {
+            Clear(map);
+            return;
+        }
+
+        var changed = dirty;
+        if (slips.Count > 0 || door is not Building_Door { Open: false })
+        {
+            changed |= TrackSlips(door, data, map);
+        }
+
+        // Also right after loading, so pawns stuck in an older save get out without waiting.
+        if (dirty || door.IsHashIntervalTick(TrappedRefreshInterval))
+        {
+            changed |= RefreshTrapped(door, data, map);
+        }
+
+        dirty = false;
+
+        // With passes out, sort them again every tick: hostility changes without telling the door.
+        if (!changed && friendlyPasses.Count == 0 && hostilePasses.Count == 0)
+        {
+            return;
+        }
+
+        var friendly = new List<Pawn>();
+        var hostile = new List<Pawn>();
+        foreach (var pawn in slips.Where(slip => slip.Crossed && slip.Pawn is not null).Select(slip => slip.Pawn!)
+                     .Concat(trapped).Distinct())
+        {
+            (pawn.HostileTo(door) ? hostile : friendly).Add(pawn);
+        }
+
+        if (LockUtility.Equals(friendlyPasses, friendly) && LockUtility.Equals(hostilePasses, hostile))
+        {
+            return;
+        }
+
+        friendlyPasses = friendly.Count == 0 ? NoPasses : friendly;
+        hostilePasses = hostile.Count == 0 ? NoPasses : hostile;
+        map.reachability.ClearCache();
+    }
+
+    private static bool AnyLetOut(LockState state)
+    {
+        return state.LetTrappedOut || state.LetTrappedHostilesOut;
+    }
+
+    /// <summary>Forgets every pass, for a door that has the feature switched off.</summary>
+    private void Clear(Map map)
+    {
+        if (slips.Count == 0 && trapped.Count == 0 && friendlyPasses.Count == 0 && hostilePasses.Count == 0)
+        {
+            return;
+        }
+
+        slips.Clear();
+        trapped = NoPasses;
+        friendlyPasses = NoPasses;
+        hostilePasses = NoPasses;
+        map.reachability.ClearCache();
+    }
+
+    #region Slipped in
+
+    /// <summary>
+    ///   A pawn is recorded while it steps into the door, when the side it comes from is still known. It holds a
+    ///   pass from the moment it stands in the doorway for as long as it stays in the room it got into: it loses the
+    ///   pass once it is back where it came from, or has left that room another way.
+    /// </summary>
+    private bool TrackSlips(ThingWithComps door, LockData data, Map map)
+    {
+        var changed = false;
+        var rect = door.OccupiedRect();
+
+        // Things that stand in the doorway or are about to step into it. Diagonal steps into a door are not
+        // allowed, but the expanded rect is the simplest way to get every cell next to a door of any size.
+        foreach (var cell in rect.ExpandedBy(1).Cells)
+        {
+            if (!cell.InBounds(map))
+            {
+                continue;
+            }
+
+            foreach (var thing in cell.GetThingList(map))
+            {
+                if (thing is not Pawn pawn || !CanHoldPass(pawn) || !IsEntering(pawn, rect) ||
+                    slips.Any(slip => slip.Pawn == pawn) ||
+                    LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false))
+                {
+                    continue;
+                }
+
+                slips.Add(new Slip { Pawn = pawn, Origin = RoomCellBehind(pawn.Position, pawn.pather.nextCell, map) });
+            }
+        }
+
+        for (var i = slips.Count - 1; i >= 0; i--)
+        {
+            var slip = slips[i];
+            var pawn = slip.Pawn;
+            if (pawn is null || !pawn.Spawned || pawn.Map != map || !CanHoldPass(pawn))
+            {
+                changed |= slip.Crossed;
+                slips.RemoveAt(i);
+                continue;
+            }
+
+            if (rect.Contains(pawn.Position))
+            {
+                changed |= !slip.Crossed;
+                slip.Crossed = true;
+                continue;
+            }
+
+            if (!slip.Crossed)
+            {
+                // Turned away before reaching the door.
+                if (!IsEntering(pawn, rect))
+                {
+                    slips.RemoveAt(i);
+                }
+
+                continue;
+            }
+
+            // On the way through another door, say the second door of an airlock: nothing to decide yet.
+            var room = pawn.GetRoom();
+            if (room is null || room.IsDoorway)
+            {
+                continue;
+            }
+
+            if (!slip.Inside.IsValid)
+            {
+                // First step past the door: the pawn either turned back or is now in the room it slipped into.
+                if (room == RoomAt(slip.Origin, map))
+                {
+                    changed = true;
+                    slips.RemoveAt(i);
+                }
+                else
+                {
+                    slip.Inside = pawn.Position;
+                }
+
+                continue;
+            }
+
+            if (room != RoomAt(slip.Inside, map))
+            {
+                changed = true;
+                slips.RemoveAt(i);
+            }
+        }
+
+        return changed;
+    }
+
+    private static Room? RoomAt(IntVec3 cell, Map map)
+    {
+        return cell.InBounds(map) ? cell.GetRoom(map) : null;
+    }
+
+    /// <summary>
+    ///   The cell the pawn comes from, or when that is the doorway of another door right behind this one, the first
+    ///   cell past that door, so the side it came from is a real room.
+    /// </summary>
+    private static IntVec3 RoomCellBehind(IntVec3 from, IntVec3 doorCell, Map map)
+    {
+        var step = from - doorCell;
+        var cell = from;
+        for (var i = 0; i < 3 && RoomAt(cell, map) is { IsDoorway: true }; i++)
+        {
+            cell += step;
+        }
+
+        return cell;
+    }
+
+    private static bool IsEntering(Pawn pawn, CellRect doorRect)
+    {
+        return !doorRect.Contains(pawn.Position) && pawn.pather is { Moving: true } pather &&
+               doorRect.Contains(pather.nextCell);
+    }
+
+    #endregion
+
+    #region Trapped
+
+    private bool RefreshTrapped(ThingWithComps door, LockData data, Map map)
+    {
+        var rect = door.OccupiedRect();
+        var doorRooms = AdjacentRooms(door, map);
+        var result = new List<Pawn>();
+        if (doorRooms.Count > 0)
+        {
+            foreach (var pawn in map.mapPawns.AllPawnsSpawned)
+            {
+                if (!CanHoldPass(pawn) || pawn.IsPrisoner || pawn.IsSlave)
+                {
+                    continue;
+                }
+
+                // Halfway through the door: keep the pass it is using.
+                if (rect.Contains(pawn.Position))
+                {
+                    if (trapped.Contains(pawn))
+                    {
+                        result.Add(pawn);
+                    }
+
+                    continue;
+                }
+
+                var room = pawn.GetRoom();
+                if (room is null || !doorRooms.Contains(room) || IsPennedOnPurpose(door, pawn) ||
+                    CanLeave(room, pawn))
+                {
+                    continue;
+                }
+
+                result.Add(pawn);
+            }
+        }
+
+        if (LockUtility.Equals(trapped, result))
+        {
+            return false;
+        }
+
+        trapped = result.Count == 0 ? NoPasses : result;
+        return true;
+    }
+
+    /// <summary>A roamer that this door's pens rule keeps in, the way a fence gate would.</summary>
+    private static bool IsPennedOnPurpose(ThingWithComps door, Pawn pawn)
+    {
+        return pawn.RaceProps.Animal && LockUtility.IsFenceBlocked(pawn) &&
+               LockUtility.GetRespectedState(door, pawn).AnimalDoor.PensDoor;
+    }
+
+    /// <summary>The rooms next to the door a pawn can be trapped in. Outdoors always has another way out.</summary>
+    private static List<Room> AdjacentRooms(ThingWithComps door, Map map)
+    {
+        var rooms = new List<Room>();
+        foreach (var cell in GenAdj.CellsAdjacentCardinal(door))
+        {
+            if (cell.InBounds(map) && cell.GetRoom(map) is { TouchesMapEdge: false, IsDoorway: false } room &&
+                !rooms.Contains(room))
+            {
+                rooms.Add(room);
+            }
+        }
+
+        return rooms;
+    }
+
+    /// <summary>True when one of the room's doors lets the pawn through without an exit pass.</summary>
+    private static bool CanLeave(Room room, Pawn pawn)
+    {
+        foreach (var region in room.Regions)
+        {
+            foreach (var neighbor in region.Neighbors)
+            {
+                if (neighbor.door is { } door && (door.FreePassage || CanOpenWithoutPass(door, pawn)))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool CanOpenWithoutPass(Building_Door door, Pawn pawn)
+    {
+        var data = LockUtility.GetData(door);
+        return data is null
+            ? door.PawnCanOpen(pawn)
+            : LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false);
+    }
+
+    #endregion
+
+    /// <summary>Anyone alive is tracked; whether a pass counts is decided by its category, see the class remarks.</summary>
+    private static bool CanHoldPass(Pawn pawn)
+    {
+        return !pawn.Dead;
+    }
+
+    public void ExposeData()
+    {
+        // Only pawns still on this map: a pass for anyone else is dropped on the next tick anyway.
+        var toSave = Scribe.mode == LoadSaveMode.Saving
+            ? slips.Where(slip => slip.Pawn is { Spawned: true, Destroyed: false }).ToList()
+            : slips;
+        Scribe_Collections.Look(ref toSave, ScribePrefix.Locks + "SlippedPawns", LookMode.Deep);
+        if (Scribe.mode == LoadSaveMode.Saving)
+        {
+            return;
+        }
+
+        slips = toSave ?? [];
+        if (Scribe.mode == LoadSaveMode.PostLoadInit)
+        {
+            slips.RemoveAll(slip => slip.Pawn is null);
+            dirty = true;
+        }
+    }
+
+    internal sealed class Slip : IExposable
+    {
+        public Pawn? Pawn;
+
+        /// <summary>A cell of the room the pawn stepped into the door from.</summary>
+        public IntVec3 Origin;
+
+        /// <summary>Set once the pawn stood in the doorway; only then does it hold a pass.</summary>
+        public bool Crossed;
+
+        /// <summary>A cell of the room the pawn got into, set on its first step past the door.</summary>
+        public IntVec3 Inside = IntVec3.Invalid;
+
+        public void ExposeData()
+        {
+            Scribe_References.Look(ref Pawn, "pawn");
+            Scribe_Values.Look(ref Origin, "origin");
+            Scribe_Values.Look(ref Crossed, "crossed");
+            Scribe_Values.Look(ref Inside, "inside", IntVec3.Invalid);
+        }
+    }
+}

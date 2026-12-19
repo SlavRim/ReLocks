@@ -256,6 +256,17 @@ public class LockOptionsDialog : Window
         y = DrawText(body.x, y, body.width,
             (lockData.Locked ? Translations.GeneralLockedDescription : Translations.TabUnlockedDescription)
             .Translate(), LockColors.Muted);
+
+        var letOutRect = new Rect(body.x, y, body.width, RowHeight);
+        Widgets.CheckboxLabeled(letOutRect, Translations.LetTrappedOut.Translate(), ref lockData.LetTrappedOut);
+        TooltipHandler.TipRegion(letOutRect, Translations.LetTrappedOutDescription.Translate());
+        y += RowHeight;
+
+        var letHostilesOutRect = new Rect(body.x, y, body.width, RowHeight);
+        Widgets.CheckboxLabeled(letHostilesOutRect, Translations.LetTrappedHostilesOut.Translate(),
+            ref lockData.LetTrappedHostilesOut);
+        TooltipHandler.TipRegion(letHostilesOutRect, Translations.LetTrappedHostilesOutDescription.Translate());
+        y += RowHeight;
         y += Gap / 2f;
         Widgets.DrawLineHorizontal(body.x, y, body.width);
         y += Gap / 2f;
