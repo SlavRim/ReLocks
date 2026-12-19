@@ -22,8 +22,8 @@ namespace Locks.Commands
                 canTargetItems = false
             };
             action = PerformAction;
-            defaultLabel = "Locks_DebugCheck".Translate();
-            defaultDesc = "Locks_DebugCheck_Desc".Translate();
+            defaultLabel = Translations.DebugCheck.Translate();
+            defaultDesc = Translations.DebugCheckDescription.Translate();
             icon = QuestionMark;
         }
 
@@ -45,7 +45,7 @@ namespace Locks.Commands
             }
             else
             {
-                Messages.Message("Locks_DebugNoPawn".Translate(), MessageTypeDefOf.RejectInput, false);
+                Messages.Message(Translations.DebugNoPawn.Translate(), MessageTypeDefOf.RejectInput, false);
             }
         }
     }

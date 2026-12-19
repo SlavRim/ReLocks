@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
   <Locks_ModName>Locks</Locks_ModName>
-  <Locks_ChildrenLock>Child lock minimal age: {0}</Locks_ChildrenLock>
-  <Lock_ChildrenLock_Description>Minimal age needed for humanlike pawn to open doors</Lock_ChildrenLock_Description>
+  <Locks_ChildrenLock>Child lock age: {0}</Locks_ChildrenLock>
+  <Lock_ChildrenLock_Description>Doors with a child lock keep out children younger than this age.</Lock_ChildrenLock_Description>
   <Locks_AlwaysPensDoor>Always pens door</Locks_AlwaysPensDoor>
-  <Locks_AlwaysPensDoor_Description>When enabled every door will has "pens door" option turn on after construction.</Locks_AlwaysPensDoor_Description>
+  <Locks_AlwaysPensDoor_Description>When enabled, every newly built door starts as a pens door, so pen animals can't pass it.</Locks_AlwaysPensDoor_Description>
   <Locks_AnomaliesIgnoreLocks>Anomalies ignore locks</Locks_AnomaliesIgnoreLocks>
-  <Locks_AnomaliesIgnoreLocks_Description>When disables anomalies will respect door locks settings.</Locks_AnomaliesIgnoreLocks_Description>
+  <Locks_AnomaliesIgnoreLocks_Description>When disabled, anomalies (revenants, mutants that can open any door) respect the lock settings.</Locks_AnomaliesIgnoreLocks_Description>
   <Locks_DebugWidget>Debug widget</Locks_DebugWidget>
-  <Locks_DebugWidget_Description>Enable debug button on each player door to help check door status for selected pawn</Locks_DebugWidget_Description>
+  <Locks_DebugWidget_Description>Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock.</Locks_DebugWidget_Description>
   
   <Locks_Label>Lock</Locks_Label>
   <Locks_Description>When unlocked all pawn will be allowed to use this door.\n[Right click for more options]</Locks_Description>
@@ -52,8 +52,8 @@
   <Locks_FailOnWrongUser>Lock does not belong to {0}</Locks_FailOnWrongUser>
 
   <Locks_AlertLocksCantBeChanged>Locks can't be changed</Locks_AlertLocksCantBeChanged>
-  <Locks_AlertLocksCantBeChangedDesc>Some locks can't be changed, because owners of those locks do not perform flick jobs:\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
-  <Locks_AlertLocksCantBeChangedDefaultDesc>Some locks can't be changed, because owners of those locks do not perform flick jobs.</Locks_AlertLocksCantBeChangedDefaultDesc>
+  <Locks_AlertLocksCantBeChangedDesc>These locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock:\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
+  <Locks_AlertLocksCantBeChangedDefaultDesc>Some locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock.</Locks_AlertLocksCantBeChangedDefaultDesc>
 
   <Locks_Cancel>Cancel</Locks_Cancel>
   <Locks_Close>Close</Locks_Close>
@@ -63,8 +63,8 @@
   
   <Locks_Locked>Locked</Locks_Locked>
   <Locks_Unlocked>Unlocked</Locks_Unlocked>
-  <Locks_Allies>Allies allowed</Locks_Allies>
-  <Locks_ColonyOnly>Colony only</Locks_ColonyOnly>
+  <Locks_Allies>Visitors: any</Locks_Allies>
+  <Locks_ColonyOnly>Visitors: none (colony only)</Locks_ColonyOnly>
   <Locks_AnyColonistAllowed>Colonists: any</Locks_AnyColonistAllowed>
   <Locks_ColonistNone>Colonists: none</Locks_ColonistNone>
   <Locks_FewColonist>Colonists: {0} allowed</Locks_FewColonist>
@@ -118,7 +118,7 @@
   <Locks_ITabChildrenLockDesc>When enabled only humanlike pawn over age (check options) are allowed to pass through this door. Works only on pawn from that same faction as door.</Locks_ITabChildrenLockDesc>
   
   <Locks_GeneralRow>General</Locks_GeneralRow>
-  <Locks_ColonistRow>Colonist</Locks_ColonistRow>
+  <Locks_ColonistRow>Colonists</Locks_ColonistRow>
   <Locks_SlavesRow>Slaves</Locks_SlavesRow>
   <Locks_MechsRow>Mechs</Locks_MechsRow>
   <Locks_AnimalsRow>Animals</Locks_AnimalsRow>
@@ -188,4 +188,58 @@
   <Locks_PresetPetsOnlyDesc>Only small colony animals, like dogs and cats, may pass. Other settings stay as they are.</Locks_PresetPetsOnlyDesc>
   <Locks_PresetPenGate>Pen gate</Locks_PresetPenGate>
   <Locks_PresetPenGateDesc>Pen animals stay in, other animals may pass. Other settings stay as they are.</Locks_PresetPenGateDesc>
+
+  <!-- Status and pending changes -->
+  <Locks_PendingLock>Waiting for a colonist to lock the door</Locks_PendingLock>
+  <Locks_PendingUnlock>Waiting for a colonist to unlock the door</Locks_PendingUnlock>
+  <Locks_PendingSettings>Waiting for a colonist to apply the new settings</Locks_PendingSettings>
+  <Locks_PendingBlocked>Change pending, but no colonist can make it!</Locks_PendingBlocked>
+  <Locks_PendingDesc>Colonists, slaves, visitors and animals follow the new settings right away. Prisoners, enemies and pawns in a mental state still face the old lock until a colonist who does basic work changes it at the door.</Locks_PendingDesc>
+  <Locks_PendingBlockedDesc>No colonist on this map who does basic work may change this lock. A pawn can change it when the door lets them through under the old or the new settings. Allow someone through, or enable basic work for a pawn who is allowed.</Locks_PendingBlockedDesc>
+  <Locks_ITabUnlockedDesc>Unlocked: everyone who can open doors may pass. Only the animal settings still apply.</Locks_ITabUnlockedDesc>
+  <Locks_GeneralLockedDesc>Locked: only those allowed on the other pages may pass.</Locks_GeneralLockedDesc>
+
+  <!-- Lock button -->
+  <Locks_GizmoLockedDesc>This door is locked: only those its settings allow may pass.\n\nClick to unlock.</Locks_GizmoLockedDesc>
+  <Locks_GizmoUnlockedDesc>This door is unlocked: everyone who can open doors may pass. Animal settings still apply.\n\nClick to lock.</Locks_GizmoUnlockedDesc>
+  <Locks_GizmoHint>Right-click for all lock settings. With several doors selected, the settings apply to all of them.</Locks_GizmoHint>
+
+  <!-- Inspector tab -->
+  <Locks_ClickToEdit>Click to edit.</Locks_ClickToEdit>
+  <Locks_CopiedMessage>Lock settings copied.</Locks_CopiedMessage>
+  <Locks_PasteTabDesc>Paste the copied lock settings to this door.</Locks_PasteTabDesc>
+  <Locks_EditDesc>Open all lock settings of this door.\n\nTip: right-click the lock button to edit several selected doors at once.</Locks_EditDesc>
+  <Locks_ChildLockShort>child lock</Locks_ChildLockShort>
+  <Locks_ChildLockSummaryDesc>Children younger than {0} in these groups may not pass, whatever the other settings. The age is set in the mod options.</Locks_ChildLockSummaryDesc>
+
+  <!-- Settings dialog -->
+  <Locks_PresetsDialogDesc>Apply a ready-made set of lock settings. Press Update to keep them.</Locks_PresetsDialogDesc>
+  <Locks_SummaryHeader>Who may pass (click a line to change it):</Locks_SummaryHeader>
+  <Locks_MultipleDoorsNote>Showing the settings of {0}. Update gives all {1} doors these settings.</Locks_MultipleDoorsNote>
+  <Locks_ApplyNote>After you press Update, a colonist has to visit the door to change the lock.</Locks_ApplyNote>
+  <Locks_UpdateButtonDesc>Apply these settings. A colonist then has to visit the door to change the lock.</Locks_UpdateButtonDesc>
+  <Locks_NoChanges>Nothing changed yet.</Locks_NoChanges>
+  <Locks_SelectedCount>{0} selected</Locks_SelectedCount>
+  <Locks_SelectAll>All</Locks_SelectAll>
+  <Locks_SelectAllDesc>Tick every entry in the list. With a search, only the matching ones.</Locks_SelectAllDesc>
+  <Locks_SelectNone>None</Locks_SelectNone>
+  <Locks_SelectNoneDesc>Untick every entry in the list. With a search, only the matching ones.</Locks_SelectNoneDesc>
+  <Locks_NoCandidates>Nobody of this group is on the map.</Locks_NoCandidates>
+  <Locks_RoomOwnerTag>(room owner)</Locks_RoomOwnerTag>
+  <Locks_DeadTag>(dead)</Locks_DeadTag>
+  <Locks_AccessAnyDesc>Everyone in this group may pass.</Locks_AccessAnyDesc>
+  <Locks_AccessSelectedDesc>Only the pawns ticked below may pass.</Locks_AccessSelectedDesc>
+  <Locks_AccessNoneDesc>No one in this group may pass.</Locks_AccessNoneDesc>
+  <Locks_MechsAnyDesc>Every friendly mech may pass. With visitors forbidden, mechs of other factions are kept out.</Locks_MechsAnyDesc>
+  <Locks_MechsSelectedDesc>Only colony mechs of the types ticked below may pass.</Locks_MechsSelectedDesc>
+  <Locks_MechsNoneDesc>No mechs may pass.</Locks_MechsNoneDesc>
+
+  <!-- Mod settings -->
+  <Locks_PrisonBreak_Description>When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla.</Locks_PrisonBreak_Description>
+  <Locks_SlaveRebel_Description>When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla.</Locks_SlaveRebel_Description>
+  <Locks_ResetSettings>Reset to defaults</Locks_ResetSettings>
+
+  <!-- Debug -->
+  <Locks_DebugSaved>Debug report saved to {0}</Locks_DebugSaved>
+  <Locks_DebugSaveFailed>Could not save the debug report: {0}</Locks_DebugSaveFailed>
 </LanguageData>

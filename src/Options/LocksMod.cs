@@ -5,17 +5,6 @@ namespace Locks.Options
 {
     internal class LocksMod : Mod
     {
-        private const string MOD_NAME = "Locks_ModName";
-        private const string CHILD_LOCK = "Locks_ChildrenLock";
-        private const string CHILD_LOCK_DESC = "Lock_ChildrenLock_Description";
-        private const string PRISON_BREAK = "Locks_PrisonBreak";
-        private const string SLAVE_REBELION = "Locks_SlaveRebel";
-        private const string ALWAYS_PENS_DOOR = "Locks_AlwaysPensDoor";
-        private const string ALWAYS_PENS_DOOR_DESC = "Locks_AlwaysPensDoor_Description";
-        private const string ANOMALIES_IGNORE_LOCKS = "Locks_AnomaliesIgnoreLocks";
-        private const string ANOMALIES_IGNORE_LOCKS_DESC = "Locks_AnomaliesIgnoreLocks_Description";
-        private const string DEBUG_BUTTON = "Locks_DebugWidget";
-        private const string DEBUG_BUTTON_DESC = "Locks_DebugWidget_Description";
         private static readonly float GAP_HEIGHT = 12f;
 
         public LocksMod(ModContentPack content) : base(content)
@@ -30,37 +19,47 @@ namespace Locks.Options
             listingStandard.Begin(inRect);
             listingStandard.Gap(GAP_HEIGHT);
 
-            listingStandard.Label(CHILD_LOCK.Translate(LocksSettings.childLockAge), tooltip: CHILD_LOCK_DESC.Translate());
+            listingStandard.Label(Translations.ChildrenLock.Translate(LocksSettings.childLockAge),
+              tooltip: Translations.ChildrenLockDescription.Translate());
             LocksSettings.childLockAge = (int)listingStandard.Slider(LocksSettings.childLockAge, 0, 18);
             listingStandard.Gap(GAP_HEIGHT);
 
-            listingStandard.CheckboxLabeled(PRISON_BREAK.Translate(), ref LocksSettings.prisonerBreakRespectsLock);
+            listingStandard.CheckboxLabeled(Translations.PrisonBreak.Translate(),
+              ref LocksSettings.prisonerBreakRespectsLock,
+              Translations.PrisonBreakDescription.Translate());
             listingStandard.Gap(GAP_HEIGHT);
 
-            listingStandard.CheckboxLabeled(SLAVE_REBELION.Translate(), ref LocksSettings.revoltRespectsLocks);
+            listingStandard.CheckboxLabeled(Translations.SlaveRebel.Translate(), ref LocksSettings.revoltRespectsLocks,
+              Translations.SlaveRebelDescription.Translate());
             listingStandard.Gap(GAP_HEIGHT);
 
-            listingStandard.CheckboxLabeled(ALWAYS_PENS_DOOR.Translate(), ref LocksSettings.alwaysPensDoor,
-              ALWAYS_PENS_DOOR_DESC.Translate());
+            listingStandard.CheckboxLabeled(Translations.AlwaysPensDoor.Translate(), ref LocksSettings.alwaysPensDoor,
+              Translations.AlwaysPensDoorDescription.Translate());
             listingStandard.Gap(GAP_HEIGHT);
 
             if (LockUtility.AnomalyActive)
             {
-                listingStandard.CheckboxLabeled(ANOMALIES_IGNORE_LOCKS.Translate(), ref LocksSettings.anomaliesIgnoreLocks,
-                  ANOMALIES_IGNORE_LOCKS_DESC.Translate());
+                listingStandard.CheckboxLabeled(Translations.AnomaliesIgnoreLocks.Translate(),
+                  ref LocksSettings.anomaliesIgnoreLocks,
+                  Translations.AnomaliesIgnoreLocksDescription.Translate());
                 listingStandard.Gap(GAP_HEIGHT);
             }
 
-            listingStandard.CheckboxLabeled(DEBUG_BUTTON.Translate(), ref LocksSettings.debugButton,
-              DEBUG_BUTTON_DESC.Translate());
+            listingStandard.CheckboxLabeled(Translations.DebugWidget.Translate(), ref LocksSettings.debugButton,
+              Translations.DebugWidgetDescription.Translate());
             listingStandard.Gap(GAP_HEIGHT);
+
+            if (listingStandard.ButtonText(Translations.ResetSettings.Translate()))
+            {
+                LocksSettings.ResetToDefaults();
+            }
 
             listingStandard.End();
         }
 
         public override string SettingsCategory()
         {
-            return MOD_NAME.Translate();
+            return Translations.ModName.Translate();
         }
     }
 }

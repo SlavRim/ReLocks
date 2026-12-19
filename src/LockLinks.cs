@@ -106,7 +106,7 @@ namespace Locks
 
         public override void ExposeData()
         {
-            Scribe_Values.Look(ref nextLinkGroup, "Locks_NextLinkGroup", 1);
+            Scribe_Values.Look(ref nextLinkGroup, ScribePrefix.Locks + "NextLinkGroup", 1);
         }
     }
 }

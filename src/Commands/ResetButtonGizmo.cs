@@ -15,8 +15,8 @@ namespace Locks.Commands
         public ResetButtonGizmo(ThingWithComps parent)
         {
             this.parent = parent;
-            defaultLabel = "Locks_ForceReset".Translate();
-            defaultDesc = "Locks_ForceReset_Desc".Translate();
+            defaultLabel = Translations.ForceReset.Translate();
+            defaultDesc = Translations.ForceResetDescription.Translate();
             icon = ResetIcon;
             action = ClickAction;
         }

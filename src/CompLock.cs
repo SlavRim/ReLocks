@@ -41,18 +41,19 @@ namespace Locks
                 return null;
             }
 
-            string text = "Locks_StatePrefix".Translate() + " ";
+            string text = Translations.StatePrefix.Translate() + " " +
+                          (LockData.CurrentState.Locked ? Translations.StateLocked : Translations.StateUnlocked).Translate();
 
-            if (LockData.CurrentState.Locked)
-                text += "Locks_StateLocked".Translate();
-            else
-                text += "Locks_StateUnlocked".Translate();
-            if (LockData.NeedChange)
-                text += $" ({"Locks_StateChanging".Translate()})";
-
-            if (linkGroup != LockLinks.None)
+            var pending = LockSummary.PendingChange(parent, out _);
+            if (!pending.NullOrEmpty())
             {
-                text += "\n" + "Locks_LinkedWith".Translate(LockLinks.Members(parent, includeSelf: false).Count);
+                text += "\n" + pending;
+            }
+
+            var linked = LockSummary.LinkedCount(parent);
+            if (linked > 0)
+            {
+                text += "\n" + Translations.LinkedWith.Translate(linked);
             }
 
             return text;
@@ -72,8 +73,8 @@ namespace Locks
         public override void PostExposeData()
         {
             LockData.ExposeData();
-            Scribe_Values.Look(ref initialized, "Locks_Initialized");
-            Scribe_Values.Look(ref linkGroup, "Locks_LinkGroup", LockLinks.None);
+            Scribe_Values.Look(ref initialized, ScribePrefix.Locks + "Initialized");
+            Scribe_Values.Look(ref linkGroup, ScribePrefix.Locks + "LinkGroup", LockLinks.None);
         }
 
         public override void PostDestroy(DestroyMode mode, Map previousMap)
@@ -119,7 +120,7 @@ namespace Locks
             var pasteSettingsGizmo = new PasteSettingsGizmo(parent);
             if (!Clipboard.HasState)
             {
-                pasteSettingsGizmo.Disable("Locks_ClipboardEmpty".Translate());
+                pasteSettingsGizmo.Disable(Translations.ClipboardEmpty.Translate());
             }
 
             yield return pasteSettingsGizmo;

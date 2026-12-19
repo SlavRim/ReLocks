@@ -67,6 +67,11 @@ namespace Locks
             return false;
         }
 
+        /// <summary>
+        ///   Replaces a missing list and drops entries that can't be used any more: null (a pawn that failed to load)
+        ///   and discarded pawns. A discarded pawn is gone from the game, and saving a reference to it would log
+        ///   errors on the next load.
+        /// </summary>
         public void EnsureInitialized()
         {
             if (AllowedPawns == null)
@@ -75,9 +80,13 @@ namespace Locks
             }
             else
             {
-                AllowedPawns.RemoveAll(pawn => pawn == null);
+                AllowedPawns.RemoveAll(pawn => pawn == null || pawn.Discarded);
             }
         }
+
+        /// <summary>The allowed pawns that can still use a door: not dead, not destroyed.</summary>
+        public IEnumerable<Pawn> LivingAllowedPawns =>
+            AllowedPawns?.Where(pawn => pawn != null && !pawn.Dead && !pawn.Destroyed) ?? Enumerable.Empty<Pawn>();
 
         public bool Equals(DoorAllowed other)
         {
@@ -268,6 +277,15 @@ namespace Locks
 
         public bool UsesRoomOwners => ColonistDoor.RoomOwners || SlaveAllowed.RoomOwners || PrisonerDoor.RoomOwners;
 
+        /// <summary>
+        ///   The rules of the group a member of the door's faction belongs to: slaves follow
+        ///   <see cref="SlaveAllowed" />, everyone else <see cref="ColonistDoor" />.
+        /// </summary>
+        public DoorAllowed RulesForMember(Pawn pawn)
+        {
+            return pawn != null && pawn.IsSlave ? SlaveAllowed : ColonistDoor;
+        }
+
         /// <summary>Deep copy: the returned state shares no lists with this one.</summary>
         public LockState Clone()
         {
@@ -354,49 +372,64 @@ namespace Locks
             return builder;
         }
 
+        /// <summary>
+        ///   Saves or loads a pawn list. Pawns the game has discarded are left out of the save: a reference to them
+        ///   could not be resolved on the next load. The list itself is not changed while saving, so every
+        ///   Multiplayer client keeps the same state.
+        /// </summary>
+        private static void LookPawns(ref List<Pawn> pawns, string label)
+        {
+            if (Scribe.mode == LoadSaveMode.Saving && pawns != null && pawns.Any(pawn => pawn == null || pawn.Discarded))
+            {
+                var kept = pawns.Where(pawn => pawn != null && !pawn.Discarded).ToList();
+                Scribe_Collections.Look(ref kept, label, LookMode.Reference);
+                return;
+            }
+
+            Scribe_Collections.Look(ref pawns, label, LookMode.Reference);
+        }
+
         public void ExposeData(string postfix)
         {
-            Scribe_Values.Look(ref Mode, $"Locks_LockData_Mode_{postfix}");
-            Scribe_Values.Look(ref Locked, $"Locks_LockData_Locked_{postfix}", true);
+            Scribe_Values.Look(ref Mode, $"{ScribePrefix.LockData}{nameof(Mode)}_{postfix}");
+            Scribe_Values.Look(ref Locked, $"{ScribePrefix.LockData}{nameof(Locked)}_{postfix}", true);
 
             // Saves before the split had one child lock for everyone; it becomes the default of both groups.
             var legacyChildLock = false;
             if (Scribe.mode == LoadSaveMode.LoadingVars)
             {
-                Scribe_Values.Look(ref legacyChildLock, $"Locks_LockData_ChildLock_{postfix}");
+                Scribe_Values.Look(ref legacyChildLock, $"{ScribePrefix.LockData}ChildLock_{postfix}");
             }
 
-            Scribe_Values.Look(ref ColonistDoor.ChildLock, $"Locks_LockData_ColonistChildLock_{postfix}",
+            Scribe_Values.Look(ref ColonistDoor.ChildLock, $"{ScribePrefix.LockData}ColonistChildLock_{postfix}",
                 legacyChildLock);
-            Scribe_Values.Look(ref SlaveAllowed.ChildLock, $"Locks_LockData_SlaveChildLock_{postfix}",
+            Scribe_Values.Look(ref SlaveAllowed.ChildLock, $"{ScribePrefix.LockData}SlaveChildLock_{postfix}",
                 legacyChildLock);
 
-            Scribe_Values.Look(ref AnimalDoor.Allowed, $"Locks_LockData_NonAnimalDoor_{postfix}", true);
-            Scribe_Values.Look(ref AnimalDoor.OnlyPets, $"Locks_LockData_PetDoor_{postfix}");
-            Scribe_Values.Look(ref AnimalDoor.PensDoor, $"Locks_LockData_PensDoor_{postfix}");
+            Scribe_Values.Look(ref AnimalDoor.Allowed, $"{ScribePrefix.LockData}NonAnimalDoor_{postfix}", true);
+            Scribe_Values.Look(ref AnimalDoor.OnlyPets, $"{ScribePrefix.LockData}PetDoor_{postfix}");
+            Scribe_Values.Look(ref AnimalDoor.PensDoor,
+                $"{ScribePrefix.LockData}{nameof(AnimalDoor.PensDoor)}_{postfix}");
 
-            Scribe_Values.Look(ref SlaveAllowed.Any, $"Locks_LockData_SlaveDoor_{postfix}", true);
-            Scribe_Values.Look(ref SlaveAllowed.RoomOwners, $"Locks_LockData_SlaveRoomOwners_{postfix}");
-            Scribe_Collections.Look(ref SlaveAllowed.AllowedPawns, $"Locks_LockData_AllowedSlaves_{postfix}",
-                LookMode.Reference);
+            Scribe_Values.Look(ref SlaveAllowed.Any, $"{ScribePrefix.LockData}SlaveDoor_{postfix}", true);
+            Scribe_Values.Look(ref SlaveAllowed.RoomOwners, $"{ScribePrefix.LockData}SlaveRoomOwners_{postfix}");
+            LookPawns(ref SlaveAllowed.AllowedPawns, $"{ScribePrefix.LockData}AllowedSlaves_{postfix}");
 
             // Saves from before this setting load as "no prisoners", which is how locked doors always behaved.
-            Scribe_Values.Look(ref PrisonerDoor.Any, $"Locks_LockData_AnyPrisoner_{postfix}");
-            Scribe_Values.Look(ref PrisonerDoor.RoomOwners, $"Locks_LockData_PrisonerRoomOwners_{postfix}");
-            Scribe_Values.Look(ref PrisonerDoor.ChildLock, $"Locks_LockData_PrisonerChildLock_{postfix}");
-            Scribe_Collections.Look(ref PrisonerDoor.AllowedPawns, $"Locks_LockData_AllowedPrisoners_{postfix}",
-                LookMode.Reference);
+            Scribe_Values.Look(ref PrisonerDoor.Any, $"{ScribePrefix.LockData}AnyPrisoner_{postfix}");
+            Scribe_Values.Look(ref PrisonerDoor.RoomOwners, $"{ScribePrefix.LockData}PrisonerRoomOwners_{postfix}");
+            Scribe_Values.Look(ref PrisonerDoor.ChildLock, $"{ScribePrefix.LockData}PrisonerChildLock_{postfix}");
+            LookPawns(ref PrisonerDoor.AllowedPawns, $"{ScribePrefix.LockData}AllowedPrisoners_{postfix}");
 
-            Scribe_Values.Look(ref ColonistDoor.Any, $"Locks_LockData_AnyColonist_{postfix}", true);
-            Scribe_Values.Look(ref ColonistDoor.RoomOwners, $"Locks_LockData_ColonistRoomOwners_{postfix}");
-            Scribe_Collections.Look(ref ColonistDoor.AllowedPawns, $"Locks_LockData_Owners_{postfix}",
-                LookMode.Reference);
+            Scribe_Values.Look(ref ColonistDoor.Any, $"{ScribePrefix.LockData}AnyColonist_{postfix}", true);
+            Scribe_Values.Look(ref ColonistDoor.RoomOwners, $"{ScribePrefix.LockData}ColonistRoomOwners_{postfix}");
+            LookPawns(ref ColonistDoor.AllowedPawns, $"{ScribePrefix.LockData}Owners_{postfix}");
 
-            Scribe_Values.Look(ref MechanoidDoor.Any, $"Locks_LockData_AnyMech_{postfix}", true);
+            Scribe_Values.Look(ref MechanoidDoor.Any, $"{ScribePrefix.LockData}AnyMech_{postfix}", true);
             Scribe_Values.Look(ref MechanoidDoor.OnlyMechanitorsMechs,
-                $"Locks_LockData_OnlyMechanitorsMechs_{postfix}", true);
-            Scribe_Collections.Look(ref MechanoidDoor.AllowedMechanoids, $"Locks_LockData_AllowedMechs_{postfix}",
-                LookMode.Value);
+                $"{ScribePrefix.LockData}{nameof(MechanoidDoor.OnlyMechanitorsMechs)}_{postfix}", true);
+            Scribe_Collections.Look(ref MechanoidDoor.AllowedMechanoids,
+                $"{ScribePrefix.LockData}AllowedMechs_{postfix}", LookMode.Value);
 
             if (Scribe.mode == LoadSaveMode.PostLoadInit)
             {

@@ -50,7 +50,8 @@ namespace Locks
         /// <summary>
         ///   A pawn can apply a pending change when it holds a "key" under either the state the door is in now
         ///   or the state it is being changed to. Checking both lets a door be switched to fewer (or no) owners
-        ///   by the colonists that can use it today.
+        ///   by the colonists that can use it today. Slaves hold a key when the slave rules let them through, and
+        ///   a child lock keeps young children from changing the lock as well.
         /// </summary>
         public bool CanChangeLocks(Pawn pawn)
         {
@@ -59,8 +60,13 @@ namespace Locks
                 return false;
             }
 
-            return !CurrentState.Locked || CurrentState.ColonistDoor.IsAllowed(pawn, RoomOwners) ||
-                   WantedState.ColonistDoor.IsAllowed(pawn, RoomOwners);
+            return !CurrentState.Locked || HoldsKey(CurrentState, pawn) || HoldsKey(WantedState, pawn);
+        }
+
+        private bool HoldsKey(LockState state, Pawn pawn)
+        {
+            var rules = state.RulesForMember(pawn);
+            return !LockUtility.IsChildLocked(rules, pawn, null) && rules.IsAllowed(pawn, RoomOwners);
         }
 
         public void Reset()

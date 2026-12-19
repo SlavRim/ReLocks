@@ -29,6 +29,10 @@ namespace Locks.CompatibilityPatches
             }
         }
 
+        // LockUtility has several PawnCanOpen overloads: pick the (door, pawn) one explicitly.
+        private static readonly MethodInfo PawnCanOpenMethod = AccessTools.Method(typeof(LockUtility),
+            nameof(LockUtility.PawnCanOpen), new[] { typeof(ThingWithComps), typeof(Pawn) });
+
         public static IEnumerable<CodeInstruction> AirLockTranspiler(ILGenerator gen, MethodBase mBase,
           IEnumerable<CodeInstruction> instr)
         {
@@ -53,7 +57,7 @@ namespace Locks.CompatibilityPatches
                 {
                     yield return new CodeInstruction(OpCodes.Ldarg_0);
                     yield return new CodeInstruction(OpCodes.Ldarg_1);
-                    yield return new CodeInstruction(OpCodes.Call, typeof(LockUtility).GetMethod("PawnCanOpen"));
+                    yield return new CodeInstruction(OpCodes.Call, PawnCanOpenMethod);
                     yield return new CodeInstruction(OpCodes.Ret);
                 }
             }

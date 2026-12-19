@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Locks.Options;
@@ -62,7 +62,7 @@ namespace Locks
         public static bool AnomalyActive => false;
 #endif
 
-        public static LockData GetData(ThingWithComps door)
+        public static LockData? GetData(ThingWithComps door)
         {
             return door?.GetComp<CompLock>()?.LockData;
         }
@@ -75,41 +75,41 @@ namespace Locks
         #region Door access
 
         /// <summary>Entry point used by transpilers of modded doors (e.g. SoS2 airlocks).</summary>
-        public static bool PawnCanOpen(ThingWithComps door, Pawn p)
+        public static bool PawnCanOpen(ThingWithComps door, Pawn pawn)
         {
-            return PawnCanOpen(door, p, GetData(door) ?? DefaultData, null);
+            return PawnCanOpen(door, pawn, GetData(door) ?? DefaultData, null);
         }
 
-        public static bool PawnCanOpenLogged(ThingWithComps door, Pawn p, StringBuilder builder = null)
+        public static bool PawnCanOpenLogged(ThingWithComps door, Pawn p, StringBuilder? builder = null)
         {
             return PawnCanOpen(door, p, GetData(door) ?? DefaultData, builder);
         }
 
         // Note: this runs from path finding jobs too, which may be off the main thread. It must only read state.
-        internal static bool PawnCanOpen(ThingWithComps door, Pawn p, LockData data, StringBuilder builder)
+        internal static bool PawnCanOpen(ThingWithComps? door, Pawn? pawn, LockData data, StringBuilder? builder)
         {
-            if (door == null || p == null)
+            if (door is null || pawn is null)
             {
                 return false;
             }
 
 #if RW_1_6_OR_GREATER
-            if (!p.CanOpenDoors)
+            if (!pawn.CanOpenDoors)
             {
                 builder?.AppendLine("Pawn can't open doors (pawn kind or mutant rule)");
                 return false;
             }
 #elif RW_1_5_OR_GREATER
-            if (ModsConfig.AnomalyActive && p.IsMutant && !p.mutant.Def.canOpenDoors)
+            if (ModsConfig.AnomalyActive && pawn.IsMutant && !pawn.mutant.Def.canOpenDoors)
             {
                 builder?.AppendLine("Anomaly mutant should not open doors");
                 return false;
             }
 #endif
 
-            var lordJob = p.GetLord()?.LordJob;
-            var canOpenAnyDoor = lordJob?.CanOpenAnyDoor(p) ?? false;
-            var releasedGuest = p.guest?.Released ?? false;
+            var lordJob = pawn.GetLord()?.LordJob;
+            var canOpenAnyDoor = lordJob?.CanOpenAnyDoor(pawn) ?? false;
+            var releasedGuest = pawn.guest?.Released ?? false;
 
             if (canOpenAnyDoor || releasedGuest)
             {
@@ -119,13 +119,13 @@ namespace Locks
             }
 
 #if RW_1_6_OR_GREATER
-            if (p.kindDef != null && p.kindDef.canOpenAnyDoor)
+            if (pawn.kindDef != null && pawn.kindDef.canOpenAnyDoor)
             {
                 builder?.AppendLine("Pawn kind can open any door");
                 return true;
             }
 
-            if (WildManUtility.WildManShouldReachOutsideNow(p))
+            if (WildManUtility.WildManShouldReachOutsideNow(pawn))
             {
                 builder?.AppendLine("Wild man trying to reach outside");
                 return true;
@@ -136,27 +136,27 @@ namespace Locks
             {
 #if RW_1_5_OR_GREATER
                 builder?.AppendLine(
-                    $"Door without faction. Returning pawn RaceProps: {p.RaceProps?.canOpenFactionlessDoors}");
-                return p.RaceProps?.canOpenFactionlessDoors ?? false;
+                    $"Door without faction. Returning pawn RaceProps: {pawn.RaceProps?.canOpenFactionlessDoors}");
+                return pawn.RaceProps?.canOpenFactionlessDoors ?? false;
 #else
                 builder?.AppendLine("Door without faction. Anyone can open it");
                 return true;
 #endif
             }
 
-            if ((door.Map?.Parent?.doorsAlwaysOpenForPlayerPawns ?? false) && p.Faction == Faction.OfPlayer &&
+            if ((door.Map?.Parent?.doorsAlwaysOpenForPlayerPawns ?? false) && pawn.Faction == Faction.OfPlayer &&
                 door.Faction != Faction.OfPlayer)
             {
                 builder?.AppendLine("Map lets player pawns open all foreign doors");
                 return true;
             }
 
-            var respectedState = GetRespectedState(door, p, data);
+            var respectedState = GetRespectedState(door, pawn, data);
 
-            if (!(p.RaceProps is RaceProperties properties))
+            if (!(pawn.RaceProps is RaceProperties properties))
             {
                 builder?.AppendLine("Pawn doesn't have RaceProps set");
-                return HandleAnomalies(p, builder);
+                return HandleAnomalies(pawn, builder);
             }
 
             if (properties.Humanlike)
@@ -168,13 +168,13 @@ namespace Locks
                     return true;
                 }
 
-                return HandleHumanoids(door, p, data, respectedState, builder);
+                return HandleHumanoids(door, pawn, data, respectedState, builder);
             }
 
             if (properties.Animal)
             {
                 builder?.AppendLine("Pawn recognized as Animal");
-                return HandleAnimals(door, p, data, respectedState, builder);
+                return HandleAnimals(door, pawn, data, respectedState, builder);
             }
 
             if (IsMechanoid(properties))
@@ -186,11 +186,11 @@ namespace Locks
                     return true;
                 }
 
-                return HandleMechanoid(door, p, data, respectedState, builder);
+                return HandleMechanoid(door, pawn, data, respectedState, builder);
             }
 
             builder?.AppendLine("Pawn doesn't match any type.");
-            return HandleAnomalies(p, builder);
+            return HandleAnomalies(pawn, builder);
         }
 
         private static bool IsMechanoid(RaceProperties properties)
@@ -443,7 +443,7 @@ namespace Locks
             return false;
         }
 
-        private static bool IsChildLocked(DoorAllowed allowed, Pawn pawn, StringBuilder builder)
+        internal static bool IsChildLocked(DoorAllowed allowed, Pawn pawn, StringBuilder builder)
         {
             if (!allowed.ChildLock || pawn.ageTracker == null ||
                 pawn.ageTracker.AgeBiologicalYears >= LocksSettings.childLockAge)
@@ -563,6 +563,34 @@ namespace Locks
         #endregion
 
         #region State changes
+
+        /// <summary>Colonists on <paramref name="map" /> that do the work of changing locks.</summary>
+        public static IEnumerable<Pawn> LockWorkers(Map? map)
+        {
+            if (map is null)
+            {
+                return [];
+            }
+
+            var workType = WorkType;
+            return map.mapPawns.FreeColonistsSpawned.Where(pawn =>
+                pawn.workSettings != null && (workType is null || pawn.workSettings.WorkIsActive(workType)));
+        }
+
+        /// <summary>
+        ///   False when the door waits for a lock change that no colonist on its map is able to carry out, because
+        ///   none of them holds a key or none of them does the work.
+        /// </summary>
+        public static bool AnyoneCanApplyChange(ThingWithComps door)
+        {
+            var data = GetData(door);
+            if (data == null || !door.Spawned)
+            {
+                return true;
+            }
+
+            return LockWorkers(door.Map).Any(data.CanChangeLocks);
+        }
 
         /// <summary>Adds or removes the "change lock" designation and refreshes path finding.</summary>
         public static void UpdateLockDesignation(ThingWithComps door)

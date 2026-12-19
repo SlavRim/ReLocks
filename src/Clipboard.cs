@@ -1,34 +1,19 @@
-﻿using System.Collections.Generic;
-
-namespace Locks
+﻿namespace Locks
 {
+    /// <summary>The lock settings last copied with the copy button. Local to this game client, never saved.</summary>
     public static class Clipboard
     {
-        private const int MaxItemCount = 10;
+        private static LockState? stored;
 
-        private static readonly List<LockState> ClipboardStack = new List<LockState>();
+        public static bool HasState => stored.HasValue;
 
-        public static bool HasState => ClipboardStack.Count > 0;
-
+        /// <summary>A deep copy of the copied settings, so callers may change it freely.</summary>
         public static LockState? StoredState
         {
-            get
-            {
-                if (ClipboardStack.Count > 0)
-                    return ClipboardStack[0].Clone();
-                return null;
-            }
-            set
-            {
-                if (value.HasValue)
-                {
-                    // Store a deep copy, so later edits to the source door don't leak into the clipboard.
-                    ClipboardStack.Insert(0, value.Value.Clone());
-                }
-
-                if (ClipboardStack.Count > MaxItemCount)
-                    ClipboardStack.RemoveAt(MaxItemCount);
-            }
+            get => stored?.Clone();
+            set =>
+                // Store a deep copy, so later edits to the source door don't leak into the clipboard.
+                stored = value?.Clone();
         }
     }
 }

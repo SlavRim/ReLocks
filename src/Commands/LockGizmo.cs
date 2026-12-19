@@ -7,12 +7,8 @@ using Verse.Sound;
 
 namespace Locks.Commands
 {
-    [StaticConstructorOnStartup]
     public class LockGizmo : Command
     {
-        private static readonly Texture2D LockTexture = ContentFinder<Texture2D>.Get("lock", false) ?? BaseContent.BadTex;
-        private static readonly Texture2D UnlockTexture = ContentFinder<Texture2D>.Get("unlock", false) ?? BaseContent.BadTex;
-
         public readonly ThingWithComps parent;
         private readonly bool locked;
 
@@ -21,15 +17,24 @@ namespace Locks.Commands
             parent = door;
             var data = LockUtility.GetData(door);
             locked = data?.WantedState.Locked ?? true;
-            defaultLabel = locked ? "Locks_Locked".Translate() : "Locks_Unlocked".Translate();
-            defaultDesc = "Locks_Description".Translate();
-            if (data != null && data.NeedChange)
+            defaultLabel = locked ? Translations.Locked.Translate() : Translations.Unlocked.Translate();
+            defaultDesc = (locked ? Translations.GizmoLockedDescription : Translations.GizmoUnlockedDescription).Translate();
+            var pending = LockSummary.PendingChange(door, out _);
+            if (!pending.NullOrEmpty())
             {
-                defaultDesc += "\n\n" + "Locks_StatePrefix".Translate() + " " + "Locks_StateChanging".Translate();
+                defaultDesc += "\n\n" + pending;
             }
 
+            var linked = LockSummary.LinkedCount(door);
+            if (linked > 0)
+            {
+                defaultDesc += "\n\n" + Translations.LinkedWith.Translate(linked);
+            }
+
+            defaultDesc += "\n\n" + Translations.GizmoHint.Translate().Colorize(ColoredText.SubtleGrayColor);
+
             // The icon is part of grouping: locked and unlocked doors get separate buttons when several are selected.
-            icon = locked ? LockTexture : UnlockTexture;
+            icon = LockTextures.For(locked);
         }
 
         public override bool Visible => LockUtility.ShouldGizmoBeVisible(parent);

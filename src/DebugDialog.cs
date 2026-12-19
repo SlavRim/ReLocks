@@ -87,12 +87,15 @@ namespace Locks
 
     public class DebugDialog : Window
     {
-        private const float ButtonHeight = 50f;
+        private const float ButtonHeight = 40f;
+        private const float Gap = 10f;
         private readonly StringBuilder builder;
         private readonly ThingWithComps parent;
         private readonly Pawn pawn;
         private readonly bool result;
-        private PawnDebug targetPawn;
+        private readonly PawnDebug targetPawn;
+        private Vector2 leftScroll;
+        private Vector2 rightScroll;
 
         public DebugDialog(ThingWithComps parent, Pawn pawn, StringBuilder builder, bool result)
         {
@@ -101,125 +104,153 @@ namespace Locks
             targetPawn = new PawnDebug(pawn);
             this.builder = builder;
             this.result = result;
+            doCloseX = true;
+            draggable = true;
+            absorbInputAroundWindow = true;
         }
 
         public override Vector2 InitialSize => new Vector2(UI.screenWidth * 0.5f, UI.screenHeight * 0.7f);
 
+        private bool FinalResult => parent.IsHackable() ? result && parent.IsHacked() : result;
+
         public override void DoWindowContents(Rect inRect)
         {
-            var leftSide = new Rect(0, 0, inRect.width * 0.45f, inRect.height - ButtonHeight);
-            var rightSide = new Rect(inRect.width * 0.5f, 0, inRect.width * 0.45f, inRect.height - ButtonHeight);
-            RenderLeftSide(leftSide);
-            RenderRightSide(rightSide);
+            var height = inRect.height - ButtonHeight - Gap;
+            var half = (inRect.width - Gap) / 2f;
+            DrawScrollingText(new Rect(0f, 0f, half, height), LeftText(), ref leftScroll);
+            DrawScrollingText(new Rect(half + Gap, 0f, half, height), RightText(), ref rightScroll);
             DoButtons(inRect);
         }
 
-        private void RenderLeftSide(Rect leftSide)
+        private static void DrawScrollingText(Rect outRect, string text, ref Vector2 scroll)
         {
-            var listing = new Listing_Standard();
-            listing.Begin(leftSide);
-
-            listing.Label($"Player faction: {Faction.OfPlayer}");
-            listing.GapLine();
-
-            listing.Label($"Pawn Name: {targetPawn.Fullname}");
-            listing.Label($"Pawn KindDef: {targetPawn.KindDef}");
-            listing.Label($"Pawn Faction: {targetPawn.Faction}");
-            listing.Label($"Intelligence: {targetPawn.Intelligence}");
-            listing.Label($"IsColonist: {targetPawn.IsColonist}");
-            listing.Label($"IsPrisoner: {targetPawn.IsPrisoner}");
-            listing.Label($"IsSlave: {targetPawn.IsSlave}");
-            listing.Label($"Pawn Host faction: {targetPawn.HostFaction}");
-            listing.Label($"Pawn size: {targetPawn.Size}");
-            listing.Label($"Pawn bioAge: {targetPawn.BioAge}");
-            listing.Label($"Pawn FenceBlocked: {targetPawn.FenceBlocked}");
-            listing.Label($"Pawn is roped: {targetPawn.IsRoped}");
-            listing.Label($"Pawn LordJob: {targetPawn.LordJob}");
-            listing.Label($"Pawn LordJob can open any door: {targetPawn.LordJobOpenAnyDoor}");
-            if (LockUtility.AnomalyActive)
-            {
-                listing.Label($"IsMutant: {targetPawn.IsMutant}");
-                listing.Label($"Mutant def: {targetPawn.MutantDef}");
-                listing.Label($"Mutant can open anyDoor: {targetPawn.MutantOpenAnyDoor}");
-            }
-
-            listing.GapLine();
-
-            listing.Label($"Door def: {parent.def.defName}");
-            listing.Label($"Door faction: {parent.Faction}");
-
-            listing.GapLine();
-
-            listing.Label($"ChildLock age: {LocksSettings.childLockAge}");
-            listing.Label($"Anomalies ignore doors: {LocksSettings.anomaliesIgnoreLocks}");
-            listing.Label($"Prisoner break respect doors: {LocksSettings.prisonerBreakRespectsLock}");
-            listing.Label($"Revolt respect doors: {LocksSettings.revoltRespectsLocks}");
-
-            listing.End();
+            Widgets.DrawMenuSection(outRect);
+            outRect = outRect.ContractedBy(Gap);
+            var width = outRect.width - 16f;
+            var viewRect = new Rect(0f, 0f, width, Text.CalcHeight(text, width));
+            Widgets.BeginScrollView(outRect, ref scroll, viewRect);
+            Widgets.Label(viewRect, text);
+            Widgets.EndScrollView();
         }
 
-        private void RenderRightSide(Rect rightSide)
+        private string LeftText()
         {
-            var listing = new Listing_Standard();
-            listing.Begin(rightSide);
-            listing.Label("Debug logic flow");
-            listing.Label(builder.ToString());
-            listing.GapLine();
-            listing.Label(parent.IsHackable()
-              ? $"Pawn can use doors: {result && parent.IsHacked()}. Door hacked: {parent.IsHacked()}"
-              : $"Pawn can use doors: {result}");
-            listing.End();
+            var text = new StringBuilder();
+            text.AppendLine($"Player faction: {Faction.OfPlayer}");
+            text.AppendLine();
+            text.AppendLine($"Pawn Name: {targetPawn.Fullname}");
+            text.AppendLine($"Pawn KindDef: {targetPawn.KindDef}");
+            text.AppendLine($"Pawn Faction: {targetPawn.Faction}");
+            text.AppendLine($"Intelligence: {targetPawn.Intelligence}");
+            text.AppendLine($"IsColonist: {targetPawn.IsColonist}");
+            text.AppendLine($"IsPrisoner: {targetPawn.IsPrisoner}");
+            text.AppendLine($"IsSlave: {targetPawn.IsSlave}");
+            text.AppendLine($"Pawn Host faction: {targetPawn.HostFaction}");
+            text.AppendLine($"Pawn size: {targetPawn.Size}");
+            text.AppendLine($"Pawn bioAge: {targetPawn.BioAge}");
+            text.AppendLine($"Pawn FenceBlocked: {targetPawn.FenceBlocked}");
+            text.AppendLine($"Pawn is roped: {targetPawn.IsRoped}");
+            text.AppendLine($"Pawn LordJob: {targetPawn.LordJob}");
+            text.AppendLine($"Pawn LordJob can open any door: {targetPawn.LordJobOpenAnyDoor}");
+            if (LockUtility.AnomalyActive)
+            {
+                text.AppendLine($"IsMutant: {targetPawn.IsMutant}");
+                text.AppendLine($"Mutant def: {targetPawn.MutantDef}");
+                text.AppendLine($"Mutant can open anyDoor: {targetPawn.MutantOpenAnyDoor}");
+            }
+
+            text.AppendLine();
+            text.AppendLine($"Door def: {parent.def.defName}");
+            text.AppendLine($"Door faction: {parent.Faction}");
+            text.AppendLine();
+            text.AppendLine($"ChildLock age: {LocksSettings.childLockAge}");
+            text.AppendLine($"Anomalies ignore doors: {LocksSettings.anomaliesIgnoreLocks}");
+            text.AppendLine($"Prisoner break respect doors: {LocksSettings.prisonerBreakRespectsLock}");
+            text.AppendLine($"Revolt respect doors: {LocksSettings.revoltRespectsLocks}");
+            return text.ToString();
+        }
+
+        private string RightText()
+        {
+            var verdict = parent.IsHackable()
+                ? $"Pawn can use doors: {FinalResult}. Door hacked: {parent.IsHacked()}"
+                : $"Pawn can use doors: {FinalResult}";
+            return verdict + "\n\nDebug logic flow:\n" + builder;
         }
 
         private void DoButtons(Rect inRect)
         {
-            var closeRect = new Rect(inRect.width * 0.5f, inRect.height - ButtonHeight, inRect.width * 0.25f, ButtonHeight);
-            if (Widgets.ButtonText(closeRect, "Locks_Close".Translate()))
+            var width = inRect.width * 0.25f;
+            var y = inRect.height - ButtonHeight;
+            var saveRect = new Rect(inRect.width / 2f - width - Gap / 2f, y, width, ButtonHeight);
+            var closeRect = new Rect(inRect.width / 2f + Gap / 2f, y, width, ButtonHeight);
+            if (Widgets.ButtonText(saveRect, Translations.SaveDebug.Translate()))
+            {
+                Save();
+            }
+
+            if (Widgets.ButtonText(closeRect, Translations.Close.Translate()))
             {
                 Close();
             }
+        }
 
-            var saveRect = new Rect(inRect.width * 0.25f, inRect.height - ButtonHeight, inRect.width * 0.25f, ButtonHeight);
-            if (Widgets.ButtonText(saveRect, "Locks_SaveDebug".Translate()))
+        private void Save()
+        {
+            var name = GenFile.SanitizedFileName($"{parent.def.defName}-vs-{pawn.Name?.ToStringShort ?? pawn.ThingID}");
+            try
             {
-                var filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
-                  $"{parent.def.defName}-vs-{pawn.Name}.md");
-                using (var outputFile = new StreamWriter(filePath, true))
+                var folder = Environment.GetFolderPath(Environment.SpecialFolder.Desktop);
+                if (folder.NullOrEmpty() || !Directory.Exists(folder))
                 {
-                    var mdBuilder = new StringBuilder();
-                    mdBuilder.AppendLine($"# {parent.def.defName}-vs-{pawn.Name}");
-                    mdBuilder.AppendLine("## Player faction");
-                    mdBuilder.AppendLine($"{Faction.OfPlayer}");
-                    mdBuilder.AppendLine("## Pawn");
-                    mdBuilder.Append(targetPawn.ToMarkdown());
-                    mdBuilder.AppendLine("## Door");
-                    mdBuilder.AppendLine("|Name|Value|");
-                    mdBuilder.AppendLine("|----|----|");
-                    mdBuilder.AppendLine($"|Door def|{parent.def.defName}|");
-                    mdBuilder.AppendLine($"|Door faction|{parent.Faction}|");
-                    if (parent.IsHackable())
-                    {
-                        mdBuilder.AppendLine($"|Door hacked|{parent.IsHacked()}|");
-                    }
-
-                    mdBuilder.AppendLine("## Door settings");
-                    mdBuilder.Append(LockUtility.GetRespectedState(parent, pawn).ToMarkdown());
-                    mdBuilder.AppendLine("## Mod settings");
-                    mdBuilder.Append(LocksSettings.ToMarkdown());
-                    mdBuilder.AppendLine($"|Anomaly Active|{LockUtility.AnomalyActive}|");
-                    mdBuilder.Append(parent.IsHackable()
-                      ? $"## Debug logic flow for result {result && parent.IsHacked()}. Doors are hacked: {parent.IsHacked()}"
-                      : $"## Debug logic flow for result {result}"
-                    );
-                    foreach (var line in builder.ToString().Split(Environment.NewLine.ToCharArray()))
-                    {
-                        mdBuilder.AppendLine($"- {line}");
-                    }
-
-                    outputFile.WriteLine(mdBuilder.ToString());
-                    Close();
+                    folder = GenFilePaths.SaveDataFolderPath;
                 }
+
+                var filePath = Path.Combine(folder, name + ".md");
+                File.WriteAllText(filePath, BuildMarkdown(name));
+                Messages.Message(Translations.DebugSaved.Translate(filePath), MessageTypeDefOf.TaskCompletion, false);
+                Close();
             }
+            catch (Exception e)
+            {
+                Log.Error($"Locks: could not save the debug report: {e}");
+                Messages.Message(Translations.DebugSaveFailed.Translate(e.Message), MessageTypeDefOf.RejectInput, false);
+            }
+        }
+
+        private string BuildMarkdown(string title)
+        {
+            var mdBuilder = new StringBuilder();
+            mdBuilder.AppendLine($"# {title}");
+            mdBuilder.AppendLine($"Locks {Initialization.VERSION}");
+            mdBuilder.AppendLine("## Player faction");
+            mdBuilder.AppendLine($"{Faction.OfPlayer}");
+            mdBuilder.AppendLine("## Pawn");
+            mdBuilder.Append(targetPawn.ToMarkdown());
+            mdBuilder.AppendLine("## Door");
+            mdBuilder.AppendLine("|Name|Value|");
+            mdBuilder.AppendLine("|----|----|");
+            mdBuilder.AppendLine($"|Door def|{parent.def.defName}|");
+            mdBuilder.AppendLine($"|Door faction|{parent.Faction}|");
+            if (parent.IsHackable())
+            {
+                mdBuilder.AppendLine($"|Door hacked|{parent.IsHacked()}|");
+            }
+
+            mdBuilder.AppendLine("## Door settings");
+            mdBuilder.Append(LockUtility.GetRespectedState(parent, pawn).ToMarkdown());
+            mdBuilder.AppendLine("## Mod settings");
+            mdBuilder.Append(LocksSettings.ToMarkdown());
+            mdBuilder.AppendLine($"|Anomaly Active|{LockUtility.AnomalyActive}|");
+            mdBuilder.AppendLine(parent.IsHackable()
+                ? $"## Debug logic flow for result {FinalResult}. Doors are hacked: {parent.IsHacked()}"
+                : $"## Debug logic flow for result {FinalResult}");
+            foreach (var line in builder.ToString().Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                mdBuilder.AppendLine($"- {line}");
+            }
+
+            return mdBuilder.ToString();
         }
     }
 }

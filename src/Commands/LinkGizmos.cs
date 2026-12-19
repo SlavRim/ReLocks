@@ -33,8 +33,8 @@ namespace Locks.Commands
         {
             this.parent = parent;
             icon = LinkTextures.Link;
-            defaultLabel = "Locks_LinkSettings".Translate();
-            defaultDesc = "Locks_LinkSettingsDesc".Translate();
+            defaultLabel = Translations.LinkSettings.Translate();
+            defaultDesc = Translations.LinkSettingsDescription.Translate();
             action = Link;
         }
 
@@ -46,14 +46,14 @@ namespace Locks.Commands
             var doors = SelectedDoors(door);
             if (doors.Count < 2)
             {
-                gizmo.Disable("Locks_LinkSelectTwo".Translate());
+                gizmo.Disable(Translations.LinkSelectTwo.Translate());
             }
             else
             {
                 var group = LockLinks.GroupOf(doors[0]);
                 if (group != LockLinks.None && doors.All(d => LockLinks.GroupOf(d) == group))
                 {
-                    gizmo.Disable("Locks_AlreadyLinked".Translate());
+                    gizmo.Disable(Translations.AlreadyLinked.Translate());
                 }
             }
 
@@ -91,7 +91,7 @@ namespace Locks.Commands
             }
 
             SoundDefOf.Tick_High.PlayOneShotOnCamera();
-            Messages.Message("Locks_LinkedMessage".Translate(doors.Count), MessageTypeDefOf.NeutralEvent,
+            Messages.Message(Translations.LinkedMessage.Translate(doors.Count), MessageTypeDefOf.NeutralEvent,
                 false);
         }
     }
@@ -105,8 +105,8 @@ namespace Locks.Commands
         {
             this.parent = parent;
             icon = LinkTextures.Unlink;
-            defaultLabel = "Locks_UnlinkSettings".Translate();
-            defaultDesc = "Locks_UnlinkSettingsDesc".Translate();
+            defaultLabel = Translations.UnlinkSettings.Translate();
+            defaultDesc = Translations.UnlinkSettingsDescription.Translate();
             action = Unlink;
         }
 
@@ -133,8 +133,8 @@ namespace Locks.Commands
         {
             this.parent = parent;
             icon = LinkTextures.SelectLinked;
-            defaultLabel = "Locks_SelectLinked".Translate();
-            defaultDesc = "Locks_SelectLinkedDesc".Translate();
+            defaultLabel = Translations.SelectLinked.Translate();
+            defaultDesc = Translations.SelectLinkedDescription.Translate();
             action = SelectLinked;
         }
 

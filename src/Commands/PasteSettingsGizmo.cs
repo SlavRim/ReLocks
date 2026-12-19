@@ -15,8 +15,8 @@ namespace Locks.Commands
         {
             this.parent = parent;
             icon = PasteIcon;
-            defaultLabel = "CommandPasteZoneSettingsLabel".Translate();
-            defaultDesc = "Locks_PasteDesc".Translate();
+            defaultLabel = Translations.CommandPasteZoneSettingsLabel.Translate();
+            defaultDesc = Translations.PasteDescription.Translate();
             action = ClickAction;
             hotKey = KeyBindingDefOf.Misc5;
         }

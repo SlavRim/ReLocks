@@ -15,8 +15,8 @@ namespace Locks.Commands
         {
             this.parent = parent;
             icon = CopyIcon;
-            defaultLabel = "CommandCopyZoneSettingsLabel".Translate();
-            defaultDesc = "Locks_CopyDesc".Translate();
+            defaultLabel = Translations.CommandCopyZoneSettingsLabel.Translate();
+            defaultDesc = Translations.CopyDescription.Translate();
             action = ClickAction;
             hotKey = KeyBindingDefOf.Misc4;
         }

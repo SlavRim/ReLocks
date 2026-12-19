@@ -42,7 +42,7 @@ namespace Locks
 
             if (!data.CanChangeLocks(pawn))
             {
-                JobFailReason.Is("Locks_FailOnWrongUser".Translate(pawn));
+                JobFailReason.Is(Translations.FailOnWrongUser.Translate(pawn));
                 return false;
             }
 

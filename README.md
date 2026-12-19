@@ -1,1 +1,44 @@
 # Locks
+
+<!-- DESCRIPTION:START -->
+## Description
+
+This addon adds a new locking door system.
+
+- Doors can be unlocked to allow enemies and prisoners to pass by (only races that have intelligence "humanlike" or above).
+  > **Note:** In order to unlock/lock a door, a colonist must "flick" the door. An unflicked door will work as unchanged for enemies and prisoners.
+- Doors can exclude visitors (wanna lock some traders?).
+- Pet doors for small animals can now be added to doors.
+- Doors can be assigned to colonists (you can simply restrict rooms to specific colonists without an allowed area manager).
+- New flicking job: locking/unlocking doors. It has a higher priority than the normal flicking job ("Flicking" doors is needed).
+
+## How to use
+
+1. Select a door and left click the **Lock** command if you want to unlock/lock the door.
+2. Right click it for more options.
+3. Alternatively, you can use the **Lock** inspector tab.
+
+## Performance
+
+This mod has almost zero impact on performance. It's quick and light.
+
+## Why do I need this?
+
+I've created this mod to allow prisoners to walk through doors while keeping the temperature indoors with the Prison Labor mod.
+
+You can use this mod to:
+
+- create heat/cold killboxes,
+- lock traders inside,
+- keep your base safe from animals while preventing pirates from destroying doors,
+- lock bedrooms for specific colonists — when that colonist is in a second camp-like base, nobody will sleep in his bed,
+- lock areas from dirty visitors, or lock them when a horde of manhunter animals is waiting outside.
+
+## Compatibility
+
+- You can enable this mod on old saves.
+- You can disable this mod from saves, but you need to clear all locking/unlocking jobs first (all semi-transparent locks shouldn't be visible).
+- There can be compatibility issues with mods that add custom doors with custom security mechanics.
+- **Lockable Doors** — as long as you **do not** assign any pawns through the lockable door menu ("set unlockable"), doors will follow this mod's mechanics.
+- **Clutter Structure** — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.
+<!-- DESCRIPTION:END -->

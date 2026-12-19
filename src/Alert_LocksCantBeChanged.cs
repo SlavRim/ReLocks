@@ -13,8 +13,8 @@ namespace Locks
 
         public Alert_LocksCantBeChanged()
         {
-            defaultLabel = "Locks_AlertLocksCantBeChanged".Translate();
-            defaultExplanation = "Locks_AlertLocksCantBeChangedDefaultDesc".Translate();
+            defaultLabel = Translations.AlertLocksCantBeChanged.Translate();
+            defaultExplanation = Translations.AlertLocksCantBeChangedDefaultDescription.Translate();
         }
 
         private List<Thing> UnchangeableDoors
@@ -22,17 +22,19 @@ namespace Locks
             get
             {
                 culprits.Clear();
-                var workType = LockUtility.WorkType;
                 foreach (var map in Find.Maps)
                 {
-                    var workers = map.mapPawns.FreeColonistsSpawned
-                        .Where(pawn => pawn.workSettings != null &&
-                                       (workType == null || pawn.workSettings.WorkIsActive(workType)))
-                        .ToList();
+                    List<Pawn> workers = null;
                     foreach (var designation in map.designationManager.SpawnedDesignationsOfDef(LockUtility.DesDef))
                     {
                         var data = LockUtility.GetData(designation.target.Thing as ThingWithComps);
-                        if (data != null && !workers.Any(data.CanChangeLocks))
+                        if (data is null)
+                        {
+                            continue;
+                        }
+
+                        workers = workers ?? LockUtility.LockWorkers(map).ToList();
+                        if (!workers.Any(data.CanChangeLocks))
                         {
                             culprits.Add(designation.target.Thing);
                         }
@@ -51,7 +53,7 @@ namespace Locks
                 stringBuilder.AppendLine("  - " + current.LabelCap);
             }
 
-            return "Locks_AlertLocksCantBeChangedDesc".Translate(stringBuilder.ToString());
+            return Translations.AlertLocksCantBeChangedDescription.Translate(stringBuilder.ToString());
         }
 
         public override AlertReport GetReport()

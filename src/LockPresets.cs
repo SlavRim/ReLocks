@@ -14,18 +14,22 @@ namespace Locks
 
         private readonly Modifier modify;
 
-        public LockPreset(string key, Modifier modify)
+        public LockPreset(string key, string descriptionKey, Modifier modify)
         {
             Key = key;
+            DescriptionKey = descriptionKey;
             this.modify = modify;
         }
 
-        /// <summary>Translation key prefix: <c>{Key}</c> is the label, <c>{Key}Desc</c> the tooltip.</summary>
+        /// <summary>Translation key of the label; also identifies the preset.</summary>
         public string Key { get; }
+
+        /// <summary>Translation key of the tooltip.</summary>
+        public string DescriptionKey { get; }
 
         public string Label => Key.Translate();
 
-        public string Description => (Key + "Desc").Translate();
+        public string Description => DescriptionKey.Translate();
 
         /// <summary>Returns <paramref name="state" /> with the preset applied. The input is not changed.</summary>
         public LockState ApplyTo(LockState state)
@@ -47,14 +51,15 @@ namespace Locks
     {
         public static readonly List<LockPreset> All = new List<LockPreset>
         {
-            new LockPreset("Locks_PresetEveryone", (ref LockState state) =>
+            new LockPreset(Translations.PresetEveryone, Translations.PresetEveryoneDescription, (ref LockState state) =>
             {
                 var pensDoor = state.AnimalDoor.PensDoor;
                 state = LockState.DefaultConfiguration();
                 state.AnimalDoor.PensDoor = pensDoor;
             }),
-            new LockPreset("Locks_PresetUnlocked", (ref LockState state) => state.Locked = false),
-            new LockPreset("Locks_PresetBedroom", (ref LockState state) =>
+            new LockPreset(Translations.PresetUnlocked, Translations.PresetUnlockedDescription,
+                (ref LockState state) => state.Locked = false),
+            new LockPreset(Translations.PresetBedroom, Translations.PresetBedroomDescription, (ref LockState state) =>
             {
                 state.Locked = true;
                 state.Mode = LockMode.Colony;
@@ -63,44 +68,48 @@ namespace Locks
                 state.MechanoidDoor = new MechanoidDoor(false, true, new List<string>());
                 state.AnimalDoor = new AnimalDoor(false, false, false);
             }),
-            new LockPreset("Locks_PresetColonistsOnly", (ref LockState state) =>
+            new LockPreset(Translations.PresetColonistsOnly, Translations.PresetColonistsOnlyDescription,
+                (ref LockState state) =>
+                {
+                    state.Locked = true;
+                    state.Mode = LockMode.Colony;
+                    state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
+                    state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false));
+                    state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false));
+                    state.MechanoidDoor = new MechanoidDoor(false, false, new List<string>());
+                    state.AnimalDoor = new AnimalDoor(false, false, false);
+                }),
+            new LockPreset(Translations.PresetPrisonCell, Translations.PresetPrisonCellDescription,
+                (ref LockState state) =>
+                {
+                    state.Locked = true;
+                    state.Mode = LockMode.Colony;
+                    state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
+                    state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false, roomOwners: true));
+                    state.AnimalDoor = new AnimalDoor(false, false, false);
+                }),
+            new LockPreset(Translations.PresetPrisonersAllowed, Translations.PresetPrisonersAllowedDescription,
+                (ref LockState state) =>
+                {
+                    state.Locked = true;
+                    state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(true));
+                }),
+            new LockPreset(Translations.PresetNoVisitors, Translations.PresetNoVisitorsDescription,
+                (ref LockState state) =>
+                {
+                    state.Locked = true;
+                    state.Mode = LockMode.Colony;
+                }),
+            new LockPreset(Translations.PresetNoSlaves, Translations.PresetNoSlavesDescription, (ref LockState state) =>
             {
                 state.Locked = true;
-                state.Mode = LockMode.Colony;
-                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
                 state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false));
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false));
-                state.MechanoidDoor = new MechanoidDoor(false, false, new List<string>());
-                state.AnimalDoor = new AnimalDoor(false, false, false);
             }),
-            new LockPreset("Locks_PresetPrisonCell", (ref LockState state) =>
-            {
-                state.Locked = true;
-                state.Mode = LockMode.Colony;
-                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false, roomOwners: true));
-                state.AnimalDoor = new AnimalDoor(false, false, false);
-            }),
-            new LockPreset("Locks_PresetPrisonersAllowed", (ref LockState state) =>
-            {
-                state.Locked = true;
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(true));
-            }),
-            new LockPreset("Locks_PresetNoVisitors", (ref LockState state) =>
-            {
-                state.Locked = true;
-                state.Mode = LockMode.Colony;
-            }),
-            new LockPreset("Locks_PresetNoSlaves", (ref LockState state) =>
-            {
-                state.Locked = true;
-                state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false));
-            }),
-            new LockPreset("Locks_PresetNoAnimals",
+            new LockPreset(Translations.PresetNoAnimals, Translations.PresetNoAnimalsDescription,
                 (ref LockState state) => state.AnimalDoor = new AnimalDoor(false, false, false)),
-            new LockPreset("Locks_PresetPetsOnly",
+            new LockPreset(Translations.PresetPetsOnly, Translations.PresetPetsOnlyDescription,
                 (ref LockState state) => state.AnimalDoor = new AnimalDoor(true, true, false)),
-            new LockPreset("Locks_PresetPenGate",
+            new LockPreset(Translations.PresetPenGate, Translations.PresetPenGateDescription,
                 (ref LockState state) => state.AnimalDoor = new AnimalDoor(true, false, true))
         };
 
@@ -113,7 +122,7 @@ namespace Locks
 
         /// <summary>Presets that make sense with the active DLCs.</summary>
         public static IEnumerable<LockPreset> Available =>
-            All.Where(preset => preset.Key != "Locks_PresetNoSlaves" || ModsConfig.IdeologyActive);
+            All.Where(preset => preset.Key != Translations.PresetNoSlaves || ModsConfig.IdeologyActive);
 
         /// <summary>One menu entry per preset; <paramref name="apply" /> gets the chosen one.</summary>
         public static List<FloatMenuOption> MenuOptions(LockState current, System.Action<LockPreset> apply)
@@ -123,7 +132,7 @@ namespace Locks
                 var label = preset.Label;
                 if (preset.Matches(current))
                 {
-                    label += " " + "Locks_PresetActive".Translate();
+                    label += " " + Translations.PresetActive.Translate();
                 }
 
                 return new FloatMenuOption(label, () => apply(preset))
