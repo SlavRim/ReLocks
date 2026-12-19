@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-
-  <Locks_Flick.label>上/解鎖門</Locks_Flick.label>
-  <Locks_Flick.verb>上/解鎖門</Locks_Flick.verb>
-  <Locks_Flick.gerund>上/解鎖門。</Locks_Flick.gerund>
-
-
+  <!-- EN: lock/unlock door -->
+  <Locks_Flick.label>為門上鎖/解鎖</Locks_Flick.label>
+  <!-- EN: lock/unlock -->
+  <Locks_Flick.verb>上鎖/解鎖</Locks_Flick.verb>
+  <!-- EN: locking/unlocking -->
+  <Locks_Flick.gerund>上鎖/解鎖</Locks_Flick.gerund>
 </LanguageData>

@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- EN: Locks -->
+  <Locks_ModName>Locks</Locks_ModName>
+  <!-- EN: Child lock age: {0} -->
+  <Locks_ChildrenLock>Edad del cierre para niños: {0}</Locks_ChildrenLock>
+  <!-- EN: Doors with a child lock keep out children younger than this age. -->
+  <Lock_ChildrenLock_Description>Las puertas con cierre para niños no dejan pasar a los niños menores de esta edad.</Lock_ChildrenLock_Description>
+  <!-- EN: Always pens door -->
+  <Locks_AlwaysPensDoor>Siempre puerta de corral</Locks_AlwaysPensDoor>
+  <!-- EN: When enabled, every newly built door starts as a pens door, so pen animals can't pass it. -->
+  <Locks_AlwaysPensDoor_Description>Si se activa, cada puerta nueva empieza siendo puerta de corral, así que los animales de corral no pueden cruzarla.</Locks_AlwaysPensDoor_Description>
+  <!-- EN: Anomalies ignore locks -->
+  <Locks_AnomaliesIgnoreLocks>Las anomalías ignoran las cerraduras</Locks_AnomaliesIgnoreLocks>
+  <!-- EN: When disabled, anomalies (revenants, mutants that can open any door) respect the lock settings. -->
+  <Locks_AnomaliesIgnoreLocks_Description>Si se desactiva, las anomalías (revenants, mutantes que pueden abrir cualquier puerta) respetan los ajustes de las cerraduras.</Locks_AnomaliesIgnoreLocks_Description>
+  <!-- EN: Debug widget -->
+  <Locks_DebugWidget>Botones de depuración</Locks_DebugWidget>
+  <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
+  <Locks_DebugWidget_Description>Añade botones de depuración a cada puerta del jugador: comprobar por qué un personaje puede o no usar la puerta y restablecer la cerradura.</Locks_DebugWidget_Description>
+
+  <!-- EN: Lock -->
+  <Locks_Label>Cerradura</Locks_Label>
+
+  <!-- EN: Escaping prisoners respecting locks -->
+  <Locks_PrisonBreak>Los prisioneros fugados respetan las cerraduras</Locks_PrisonBreak>
+  <!-- EN: Rebelling slaves respecting locks -->
+  <Locks_SlaveRebel>Los esclavos rebeldes respetan las cerraduras</Locks_SlaveRebel>
+
+  <!-- EN: Door -->
+  <Locks_StatePrefix>Puerta</Locks_StatePrefix>
+  <!-- EN: locked -->
+  <Locks_StateLocked>cerrada con llave</Locks_StateLocked>
+  <!-- EN: unlocked -->
+  <Locks_StateUnlocked>sin llave</Locks_StateUnlocked>
+
+  <!-- EN: Locked -->
+  <Locks_ITabLocked>Cerrada con llave</Locks_ITabLocked>
+  <!-- EN: When unlocked door settings do not apply, therefore all humanoids capable of opening doors can pass. -->
+  <Locks_ITabLockedDesc>Si la puerta no está cerrada con llave, sus ajustes no se aplican y cualquiera que sepa abrir puertas puede pasar.</Locks_ITabLockedDesc>
+  <!-- EN: Let trapped pawns out -->
+  <Locks_LetTrappedOut>Dejar salir a los atrapados</Locks_LetTrappedOut>
+  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting. -->
+  <Locks_LetTrappedOutDesc>Si se activa, quien se cuele mientras la puerta está abierta para otro (una mascota que sigue a su amo, un visitante, un colono) puede usar esta puerta para volver a salir. También puede hacerlo cualquiera que esté atrapado en una habitación de la que no puede salir por ninguna puerta, llegara como llegara; los prisioneros, los esclavos y los animales retenidos por la regla de corral se quedan dentro. Los personajes hostiles tienen su propio ajuste.</Locks_LetTrappedOutDesc>
+  <!-- EN: Pawns that slip in stay trapped -->
+  <Locks_TrappedStayIn>Quien se cuela se queda atrapado</Locks_TrappedStayIn>
+  <!-- EN: Let trapped hostiles out -->
+  <Locks_LetTrappedHostilesOut>Dejar salir a los hostiles atrapados</Locks_LetTrappedHostilesOut>
+  <!-- EN: When enabled, hostile pawns (raiders, manhunters, berserk colonists) that slip through while the door is open may use this door to get back out as well. Keep it disabled to keep them locked in. -->
+  <Locks_LetTrappedHostilesOutDesc>Si se activa, los personajes hostiles (asaltantes, animales cazahombres, colonos enloquecidos) que se cuelen por la puerta abierta también pueden usarla para volver a salir. Déjalo desactivado para mantenerlos encerrados.</Locks_LetTrappedHostilesOutDesc>
+  <!-- EN: Hostiles that slip in can get back out -->
+  <Locks_TrappedHostilesLetOut>Los hostiles que se cuelan pueden salir</Locks_TrappedHostilesLetOut>
+  <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
+  <Locks_ITabPensDoorDesc>Si se activa, los animales de corral no pueden cruzar la puerta. Algunas puertas no detienen a los animales (p. ej., la trampilla animal). Consulta "roamerCanOpen" en las defs.</Locks_ITabPensDoorDesc>
+
+  <!-- EN: Lock does not belong to {0} -->
+  <Locks_FailOnWrongUser>{0} no puede usar esta cerradura</Locks_FailOnWrongUser>
+
+  <!-- EN: Locks can't be changed -->
+  <Locks_AlertLocksCantBeChanged>No se pueden cambiar cerraduras</Locks_AlertLocksCantBeChanged>
+  <!-- EN: These locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock:\n\n{0} -->
+  <Locks_AlertLocksCantBeChangedDesc>Estas cerraduras esperan un cambio que ningún colono puede hacer. Solo puede cambiar una cerradura un personaje al que la puerta deje pasar (con los ajustes antiguos o los nuevos) y que haga trabajo básico:\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
+  <!-- EN: Some locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock. -->
+  <Locks_AlertLocksCantBeChangedDefaultDesc>Algunas cerraduras esperan un cambio que ningún colono puede hacer. Solo puede cambiar una cerradura un personaje al que la puerta deje pasar (con los ajustes antiguos o los nuevos) y que haga trabajo básico.</Locks_AlertLocksCantBeChangedDefaultDesc>
+
+  <!-- EN: Close -->
+  <Locks_Close>Cerrar</Locks_Close>
+  <!-- EN: Copy -->
+  <Locks_Copy>Copiar</Locks_Copy>
+  <!-- EN: Paste -->
+  <Locks_Paste>Pegar</Locks_Paste>
+  <!-- EN: Edit -->
+  <Locks_Edit>Editar</Locks_Edit>
+
+  <!-- EN: Locked -->
+  <Locks_Locked>Cerrada con llave</Locks_Locked>
+  <!-- EN: Unlocked -->
+  <Locks_Unlocked>Sin llave</Locks_Unlocked>
+  <!-- EN: Visitors: any -->
+  <Locks_Allies>Visitantes: todos</Locks_Allies>
+  <!-- EN: Visitors: none (colony only) -->
+  <Locks_ColonyOnly>Visitantes: ninguno (solo la colonia)</Locks_ColonyOnly>
+  <!-- EN: Colonists: any -->
+  <Locks_AnyColonistAllowed>Colonos: todos</Locks_AnyColonistAllowed>
+  <!-- EN: Colonists: none -->
+  <Locks_ColonistNone>Colonos: ninguno</Locks_ColonistNone>
+  <!-- EN: Colonists: {0} allowed -->
+  <Locks_FewColonist>Colonos: {0} permitidos</Locks_FewColonist>
+  <!-- EN: Colonists allowed: \n{0} -->
+  <Locks_AllowedColonist>Colonos permitidos: \n{0}</Locks_AllowedColonist>
+  <!-- EN: Slaves: any -->
+  <Locks_AnySlaveAllowed>Esclavos: todos</Locks_AnySlaveAllowed>
+  <!-- EN: Slaves: none -->
+  <Locks_SlaveNone>Esclavos: ninguno</Locks_SlaveNone>
+  <!-- EN: Slaves: {0} allowed -->
+  <Locks_FewSlave>Esclavos: {0} permitidos</Locks_FewSlave>
+  <!-- EN: Slaves allowed: \n{0} -->
+  <Locks_AllowedSlaves>Esclavos permitidos: \n{0}</Locks_AllowedSlaves>
+  <!-- EN: Mechs: any -->
+  <Locks_AnyMechanoidAllowed>Mecanoides: todos</Locks_AnyMechanoidAllowed>
+  <!-- EN: Mechs: only mechanitors -->
+  <Locks_OnlyMechanitorsMechs>Mecanoides: solo de mecanizadores</Locks_OnlyMechanitorsMechs>
+  <!-- EN: Mechs: {0} types allowed -->
+  <Locks_OnlyAllowedMechs>Mecanoides: {0} tipos permitidos</Locks_OnlyAllowedMechs>
+  <!-- EN: Types allowed: \n{0} -->
+  <Locks_AllowedMechsToolTip>Tipos permitidos: \n{0}</Locks_AllowedMechsToolTip>
+  <!-- EN: Animals: none -->
+  <Locks_NoneAnimalLabel>Animales: ninguno</Locks_NoneAnimalLabel>
+  <!-- EN: Animals: pens -->
+  <Locks_PensDoorLabel>Animales: corral</Locks_PensDoorLabel>
+  <!-- EN: Animals: pets -->
+  <Locks_OnlyPetLabel>Animales: mascotas</Locks_OnlyPetLabel>
+  <!-- EN: Animals: any -->
+  <Locks_AnyAnimalLabel>Animales: todos</Locks_AnyAnimalLabel>
+  <!-- EN: Any -->
+  <Locks_Any>Todos</Locks_Any>
+  <!-- EN: None -->
+  <Locks_None>Ninguno</Locks_None>
+  <!-- EN: Selected -->
+  <Locks_Selected>Seleccionados</Locks_Selected>
+  <!-- EN: Allowed:  -->
+  <Locks_Allowed>Permitidos:</Locks_Allowed>
+  <!-- EN: Mechanitors -->
+  <Locks_MechanitorsOwned>Mecanizadores</Locks_MechanitorsOwned>
+  <!-- EN: Pets door -->
+  <Locks_PetDoor>Puerta para mascotas</Locks_PetDoor>
+  <!-- EN: Pens door -->
+  <Locks_PensDoor>Puerta de corral</Locks_PensDoor>
+
+  <!-- EN: Child lock disabled -->
+  <Locks_ChildrenLockDisabled>Cierre para niños desactivado</Locks_ChildrenLockDisabled>
+  <!-- EN: Child lock: {0} -->
+  <Locks_ChildLockFor>Cierre para niños: {0}</Locks_ChildLockFor>
+  <!-- EN: colonists -->
+  <Locks_GroupColonists>colonos</Locks_GroupColonists>
+  <!-- EN: slaves -->
+  <Locks_GroupSlaves>esclavos</Locks_GroupSlaves>
+  <!-- EN: prisoners -->
+  <Locks_GroupPrisoners>prisioneros</Locks_GroupPrisoners>
+  <!-- EN: Child lock -->
+  <Locks_PrisonerChildLock>Cierre para niños</Locks_PrisonerChildLock>
+  <!-- EN: Prisoner children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_PrisonerChildLockDesc>Los niños prisioneros menores de {0} años no pueden pasar, sea cual sea el ajuste de arriba. La edad se fija en las opciones del mod.</Locks_PrisonerChildLockDesc>
+  <!-- EN: Prisoners -->
+  <Locks_PrisonersRow>Prisioneros</Locks_PrisonersRow>
+  <!-- EN: Prisoners: any -->
+  <Locks_AnyPrisonerAllowed>Prisioneros: todos</Locks_AnyPrisonerAllowed>
+  <!-- EN: Prisoners: none -->
+  <Locks_PrisonerNone>Prisioneros: ninguno</Locks_PrisonerNone>
+  <!-- EN: Prisoners: {0} allowed -->
+  <Locks_FewPrisoner>Prisioneros: {0} permitidos</Locks_FewPrisoner>
+  <!-- EN: Prisoners allowed: \n{0} -->
+  <Locks_AllowedPrisoners>Prisioneros permitidos: \n{0}</Locks_AllowedPrisoners>
+  <!-- EN: Prisoners: cell owners -->
+  <Locks_RoomOwnersPrisoner>Prisioneros: ocupantes de la celda</Locks_RoomOwnersPrisoner>
+  <!-- EN: Prison cell -->
+  <Locks_PresetPrisonCell>Celda</Locks_PresetPrisonCell>
+  <!-- EN: Colonists may pass; of the prisoners, only those assigned to a bed behind this door. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetPrisonCellDesc>Los colonos pueden pasar; de los prisioneros, solo los que tienen una cama asignada tras esta puerta. Sin visitantes ni animales. Sigue las reasignaciones de camas.</Locks_PresetPrisonCellDesc>
+  <!-- EN: Prisoners allowed -->
+  <Locks_PresetPrisonersAllowed>Prisioneros permitidos</Locks_PresetPrisonersAllowed>
+  <!-- EN: Let all prisoners through, e.g. into a prison yard or dining room. Escaping prisoners can use the door too. Other settings stay as they are. -->
+  <Locks_PresetPrisonersAllowedDesc>Deja pasar a todos los prisioneros, p. ej. a un patio de la prisión o a un comedor. Los prisioneros fugados también pueden usar la puerta. Los demás ajustes no cambian.</Locks_PresetPrisonersAllowedDesc>
+  <!-- EN: Child lock -->
+  <Locks_ColonistChildLock>Cierre para niños</Locks_ColonistChildLock>
+  <!-- EN: Colonist children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_ColonistChildLockDesc>Los niños colonos menores de {0} años no pueden pasar, sea cual sea el ajuste de arriba. La edad se fija en las opciones del mod.</Locks_ColonistChildLockDesc>
+  <!-- EN: Child lock -->
+  <Locks_SlaveChildLock>Cierre para niños</Locks_SlaveChildLock>
+  <!-- EN: Slave children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_SlaveChildLockDesc>Los niños esclavos menores de {0} años no pueden pasar, sea cual sea el ajuste de arriba. La edad se fija en las opciones del mod.</Locks_SlaveChildLockDesc>
+
+  <!-- EN: General -->
+  <Locks_GeneralRow>General</Locks_GeneralRow>
+  <!-- EN: Colonists -->
+  <Locks_ColonistRow>Colonos</Locks_ColonistRow>
+  <!-- EN: Slaves -->
+  <Locks_SlavesRow>Esclavos</Locks_SlavesRow>
+  <!-- EN: Mechs -->
+  <Locks_MechsRow>Mecanoides</Locks_MechsRow>
+  <!-- EN: Animals -->
+  <Locks_AnimalsRow>Animales</Locks_AnimalsRow>
+  <!-- EN: Visitors -->
+  <Locks_VisitorsRow>Visitantes</Locks_VisitorsRow>
+  <!-- EN: Guests, traders and allies may pass, along with their animals and mechs. Prisoners and wild people may not. -->
+  <Locks_VisitorsAnyDesc>Los invitados, comerciantes y aliados pueden pasar, junto con sus animales y mecanoides. Los prisioneros y los salvajes no.</Locks_VisitorsAnyDesc>
+  <!-- EN: Only members of your colony may pass. Guests, traders and allies are kept out, and so are their animals and mechs. -->
+  <Locks_VisitorsNoneDesc>Solo pueden pasar los miembros de tu colonia. Los invitados, comerciantes y aliados se quedan fuera, igual que sus animales y mecanoides.</Locks_VisitorsNoneDesc>
+  <!-- EN: Colony and friendly animals may pass. With visitors forbidden, animals of other factions are kept out. -->
+  <Locks_AnimalsAnyDesc>Los animales de la colonia y los amistosos pueden pasar. Si los visitantes están prohibidos, los animales de otras facciones se quedan fuera.</Locks_AnimalsAnyDesc>
+  <!-- EN: No animals may pass. -->
+  <Locks_AnimalsNoneDesc>Ningún animal puede pasar.</Locks_AnimalsNoneDesc>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. -->
+  <Locks_AnimalsPetsDesc>Solo pueden pasar los animales pequeños de la colonia, como perros y gatos.</Locks_AnimalsPetsDesc>
+  <!-- EN: Animal rules apply even when the door is unlocked. An animal led on a rope may always pass with a handler who can use the door. -->
+  <Locks_AnimalsHint>Las reglas de animales se aplican aunque la puerta no esté cerrada con llave. Un animal llevado con cuerda siempre puede pasar con un cuidador que pueda usar la puerta.</Locks_AnimalsHint>
+
+  <!-- EN: Locks: Debug Check -->
+  <Locks_DebugCheck>Locks: comprobación de depuración</Locks_DebugCheck>
+  <!-- EN: Check if selected pawn can use door. Window also contains debug information which should be shared with locks developer. -->
+  <Locks_DebugCheck_Desc>Comprueba si el personaje seleccionado puede usar la puerta. La ventana también contiene información de depuración que conviene compartir con el desarrollador de Locks.</Locks_DebugCheck_Desc>
+  <!-- EN: Save -->
+  <Locks_SaveDebug>Guardar</Locks_SaveDebug>
+  <!-- EN: Locks: Debug Reset -->
+  <Locks_ForceReset>Locks: restablecer (depuración)</Locks_ForceReset>
+  <!-- EN: DEBUG: Force reinitialize locks data to default state -->
+  <Locks_ForceReset_Desc>DEPURACIÓN: forzar que los datos de la cerradura vuelvan al estado por defecto</Locks_ForceReset_Desc>
+  <!-- EN: Select a pawn to check against this door. -->
+  <Locks_DebugNoPawn>Selecciona un personaje para comprobarlo con esta puerta.</Locks_DebugNoPawn>
+
+  <!-- EN: {0} doors -->
+  <Locks_MultipleDoors>{0} puertas</Locks_MultipleDoors>
+  <!-- EN: Only colony mechs whose overseer is allowed to use this door (see the Colonist tab) can pass. -->
+  <Locks_MechanitorsHint>Solo pueden pasar los mecanoides de la colonia cuyo supervisor pueda usar esta puerta (ver la página Colonos).</Locks_MechanitorsHint>
+  <!-- EN: Copy this door's lock settings. -->
+  <Locks_CopyDesc>Copiar los ajustes de cerradura de esta puerta.</Locks_CopyDesc>
+  <!-- EN: Paste the copied lock settings to the selected doors. -->
+  <Locks_PasteDesc>Pegar los ajustes de cerradura copiados en las puertas seleccionadas.</Locks_PasteDesc>
+  <!-- EN: No lock settings copied yet. -->
+  <Locks_ClipboardEmpty>Aún no se han copiado ajustes de cerradura.</Locks_ClipboardEmpty>
+
+  <!-- EN: Link lock settings -->
+  <Locks_LinkSettings>Vincular ajustes de cerradura</Locks_LinkSettings>
+  <!-- EN: Link the selected doors so they share lock settings: locking, editing or pasting on one door changes all of them. A pawn still has to visit each door to apply the change.\n\nDoors joining an existing link take its settings; otherwise the settings of the first selected door are used. -->
+  <Locks_LinkSettingsDesc>Vincula las puertas seleccionadas para que compartan ajustes de cerradura: cerrar con llave, editar o pegar en una puerta las cambia todas. Aun así, un personaje tiene que ir a cada puerta para aplicar el cambio.\n\nLas puertas que se unen a un vínculo existente toman sus ajustes; si no, se usan los ajustes de la primera puerta seleccionada.</Locks_LinkSettingsDesc>
+  <!-- EN: Select at least two doors to link. -->
+  <Locks_LinkSelectTwo>Selecciona al menos dos puertas para vincularlas.</Locks_LinkSelectTwo>
+  <!-- EN: The selected doors are already linked. -->
+  <Locks_AlreadyLinked>Las puertas seleccionadas ya están vinculadas.</Locks_AlreadyLinked>
+  <!-- EN: {0} doors now share lock settings. -->
+  <Locks_LinkedMessage>{0} puertas comparten ahora los ajustes de cerradura.</Locks_LinkedMessage>
+  <!-- EN: Unlink lock settings -->
+  <Locks_UnlinkSettings>Desvincular ajustes de cerradura</Locks_UnlinkSettings>
+  <!-- EN: Stop sharing lock settings with the linked doors. This door keeps its current settings. -->
+  <Locks_UnlinkSettingsDesc>Deja de compartir los ajustes de cerradura con las puertas vinculadas. Esta puerta conserva sus ajustes actuales.</Locks_UnlinkSettingsDesc>
+  <!-- EN: Select linked doors -->
+  <Locks_SelectLinked>Seleccionar puertas vinculadas</Locks_SelectLinked>
+  <!-- EN: Select every door whose lock settings are linked with this one. -->
+  <Locks_SelectLinkedDesc>Selecciona todas las puertas cuyos ajustes de cerradura están vinculados con esta.</Locks_SelectLinkedDesc>
+  <!-- EN: Settings linked with {0} other doors -->
+  <Locks_LinkedWith>Ajustes vinculados con otras {0} puertas</Locks_LinkedWith>
+  <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
+  <Locks_LinkedTabDesc>Los cambios hechos aquí, incluidos cerrar y abrir con llave, también se aplican a las puertas vinculadas. Un personaje los aplica en cada puerta.</Locks_LinkedTabDesc>
+  <!-- EN: (+{0} linked) -->
+  <Locks_PlusLinked>(+{0} vinculadas)</Locks_PlusLinked>
+
+  <!-- EN: Room owners -->
+  <Locks_RoomOwners>Dueños de la habitación</Locks_RoomOwners>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
+  <Locks_RoomOwnersDesc>Solo pueden pasar los dueños de las camas de las habitaciones junto a esta puerta, además de quien esté marcado en la lista. Los dueños se actualizan cuando se reasignan las camas.</Locks_RoomOwnersDesc>
+  <!-- EN: Owners now: {0} -->
+  <Locks_RoomOwnersCurrent>Dueños ahora: {0}</Locks_RoomOwnersCurrent>
+  <!-- EN: No owned bedroom next to this door. -->
+  <Locks_RoomOwnersNone>No hay ningún dormitorio con dueño junto a esta puerta.</Locks_RoomOwnersNone>
+  <!-- EN: Each door uses the owners of its own rooms. -->
+  <Locks_RoomOwnersPerDoor>Cada puerta usa los dueños de sus propias habitaciones.</Locks_RoomOwnersPerDoor>
+  <!-- EN: Also allowed: -->
+  <Locks_RoomOwnersExtra>También permitidos:</Locks_RoomOwnersExtra>
+  <!-- EN: Colonists: room owners -->
+  <Locks_RoomOwnersColonist>Colonos: dueños de la habitación</Locks_RoomOwnersColonist>
+  <!-- EN: Slaves: room owners -->
+  <Locks_RoomOwnersSlave>Esclavos: dueños de la habitación</Locks_RoomOwnersSlave>
+
+  <!-- EN: Presets -->
+  <Locks_Presets>Plantillas</Locks_Presets>
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDesc>Aplicar un conjunto de ajustes de cerradura ya preparado.</Locks_PresetsDesc>
+  <!-- EN: (current) -->
+  <Locks_PresetActive>(actual)</Locks_PresetActive>
+  <!-- EN: Everyone -->
+  <Locks_PresetEveryone>Todos</Locks_PresetEveryone>
+  <!-- EN: Reset to the default: colonists, slaves, visitors, animals and mechs may all pass. Prisoners may not. -->
+  <Locks_PresetEveryoneDesc>Volver a los valores por defecto: colonos, esclavos, visitantes, animales y mecanoides pueden pasar. Los prisioneros no.</Locks_PresetEveryoneDesc>
+  <!-- EN: Unlocked -->
+  <Locks_PresetUnlocked>Sin llave</Locks_PresetUnlocked>
+  <!-- EN: Unlock the door. Only the animal settings still apply. -->
+  <Locks_PresetUnlockedDesc>Quita la llave de la puerta. Solo se siguen aplicando los ajustes de animales.</Locks_PresetUnlockedDesc>
+  <!-- EN: Bedroom: owners only -->
+  <Locks_PresetBedroom>Dormitorio: solo dueños</Locks_PresetBedroom>
+  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>Solo pueden pasar los dueños del dormitorio tras esta puerta (y sus mecanoides). Sin visitantes ni animales. Sigue las reasignaciones de camas.</Locks_PresetBedroomDesc>
+  <!-- EN: Colonists only -->
+  <Locks_PresetColonistsOnly>Solo colonos</Locks_PresetColonistsOnly>
+  <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->
+  <Locks_PresetColonistsOnlyDesc>Solo pueden pasar los colonos libres: ni esclavos, ni prisioneros, ni visitantes, ni animales, ni mecanoides.</Locks_PresetColonistsOnlyDesc>
+  <!-- EN: No visitors -->
+  <Locks_PresetNoVisitors>Sin visitantes</Locks_PresetNoVisitors>
+  <!-- EN: Keep visitors, traders and allies out. Other settings stay as they are. -->
+  <Locks_PresetNoVisitorsDesc>Deja fuera a visitantes, comerciantes y aliados. Los demás ajustes no cambian.</Locks_PresetNoVisitorsDesc>
+  <!-- EN: No slaves -->
+  <Locks_PresetNoSlaves>Sin esclavos</Locks_PresetNoSlaves>
+  <!-- EN: Keep slaves out. Other settings stay as they are. -->
+  <Locks_PresetNoSlavesDesc>Deja fuera a los esclavos. Los demás ajustes no cambian.</Locks_PresetNoSlavesDesc>
+  <!-- EN: No animals -->
+  <Locks_PresetNoAnimals>Sin animales</Locks_PresetNoAnimals>
+  <!-- EN: Keep all animals out. Other settings stay as they are. -->
+  <Locks_PresetNoAnimalsDesc>Deja fuera a todos los animales. Los demás ajustes no cambian.</Locks_PresetNoAnimalsDesc>
+  <!-- EN: Pets only -->
+  <Locks_PresetPetsOnly>Solo mascotas</Locks_PresetPetsOnly>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. Other settings stay as they are. -->
+  <Locks_PresetPetsOnlyDesc>Solo pueden pasar los animales pequeños de la colonia, como perros y gatos. Los demás ajustes no cambian.</Locks_PresetPetsOnlyDesc>
+  <!-- EN: Pen gate -->
+  <Locks_PresetPenGate>Portón del corral</Locks_PresetPenGate>
+  <!-- EN: Pen animals stay in, other animals may pass. Other settings stay as they are. -->
+  <Locks_PresetPenGateDesc>Los animales de corral se quedan dentro y los demás animales pueden pasar. Los demás ajustes no cambian.</Locks_PresetPenGateDesc>
+
+  <!-- Status and pending changes -->
+  <!-- EN: Waiting for a colonist to lock the door -->
+  <Locks_PendingLock>Esperando a que un colono cierre la puerta con llave</Locks_PendingLock>
+  <!-- EN: Waiting for a colonist to unlock the door -->
+  <Locks_PendingUnlock>Esperando a que un colono quite la llave de la puerta</Locks_PendingUnlock>
+  <!-- EN: Waiting for a colonist to apply the new settings -->
+  <Locks_PendingSettings>Esperando a que un colono aplique los nuevos ajustes</Locks_PendingSettings>
+  <!-- EN: Change pending, but no colonist can make it! -->
+  <Locks_PendingBlocked>Cambio pendiente, ¡pero ningún colono puede hacerlo!</Locks_PendingBlocked>
+  <!-- EN: Colonists, slaves, visitors and animals follow the new settings right away. Prisoners, enemies and pawns in a mental state still face the old lock until a colonist who does basic work changes it at the door. -->
+  <Locks_PendingDesc>Los colonos, esclavos, visitantes y animales siguen los nuevos ajustes al instante. Los prisioneros, los enemigos y los personajes con un trastorno mental siguen enfrentándose a la cerradura antigua hasta que un colono que haga trabajo básico la cambie en la puerta.</Locks_PendingDesc>
+  <!-- EN: No colonist on this map who does basic work may change this lock. A pawn can change it when the door lets them through under the old or the new settings. Allow someone through, or enable basic work for a pawn who is allowed. -->
+  <Locks_PendingBlockedDesc>Ningún colono de este mapa que haga trabajo básico puede cambiar esta cerradura. Un personaje puede cambiarla si la puerta le deja pasar con los ajustes antiguos o los nuevos. Deja pasar a alguien o activa el trabajo básico para un personaje que tenga permiso.</Locks_PendingBlockedDesc>
+  <!-- EN: Unlocked: everyone who can open doors may pass. Only the animal settings still apply. -->
+  <Locks_ITabUnlockedDesc>Sin llave: cualquiera que sepa abrir puertas puede pasar. Solo se siguen aplicando los ajustes de animales.</Locks_ITabUnlockedDesc>
+  <!-- EN: Locked: only those allowed on the other pages may pass. -->
+  <Locks_GeneralLockedDesc>Cerrada con llave: solo pueden pasar los permitidos en las otras páginas.</Locks_GeneralLockedDesc>
+
+  <!-- Lock button -->
+  <!-- EN: This door is locked: only those its settings allow may pass.\n\nClick to unlock. -->
+  <Locks_GizmoLockedDesc>Esta puerta está cerrada con llave: solo pueden pasar quienes permitan sus ajustes.\n\nHaz clic para quitar la llave.</Locks_GizmoLockedDesc>
+  <!-- EN: This door is unlocked: everyone who can open doors may pass. Animal settings still apply.\n\nClick to lock. -->
+  <Locks_GizmoUnlockedDesc>Esta puerta no está cerrada con llave: cualquiera que sepa abrir puertas puede pasar. Los ajustes de animales se siguen aplicando.\n\nHaz clic para cerrar con llave.</Locks_GizmoUnlockedDesc>
+  <!-- EN: Right-click for all lock settings. With several doors selected, the settings apply to all of them. -->
+  <Locks_GizmoHint>Clic derecho para todos los ajustes de cerradura. Con varias puertas seleccionadas, los ajustes se aplican a todas.</Locks_GizmoHint>
+
+  <!-- Inspector tab -->
+  <!-- EN: Click to edit. -->
+  <Locks_ClickToEdit>Haz clic para editar.</Locks_ClickToEdit>
+  <!-- EN: Lock settings copied. -->
+  <Locks_CopiedMessage>Ajustes de cerradura copiados.</Locks_CopiedMessage>
+  <!-- EN: Paste the copied lock settings to this door. -->
+  <Locks_PasteTabDesc>Pegar los ajustes de cerradura copiados en esta puerta.</Locks_PasteTabDesc>
+  <!-- EN: Open all lock settings of this door.\n\nTip: right-click the lock button to edit several selected doors at once. -->
+  <Locks_EditDesc>Abrir todos los ajustes de cerradura de esta puerta.\n\nConsejo: haz clic derecho en el botón de cerradura para editar a la vez varias puertas seleccionadas.</Locks_EditDesc>
+  <!-- EN: child lock -->
+  <Locks_ChildLockShort>cierre para niños</Locks_ChildLockShort>
+  <!-- EN: Children younger than {0} in these groups may not pass, whatever the other settings. The age is set in the mod options. -->
+  <Locks_ChildLockSummaryDesc>Los niños de estos grupos menores de {0} años no pueden pasar, sean cuales sean los demás ajustes. La edad se fija en las opciones del mod.</Locks_ChildLockSummaryDesc>
+
+  <!-- Settings dialog -->
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDialogDesc>Aplicar un conjunto de ajustes de cerradura ya preparado.</Locks_PresetsDialogDesc>
+  <!-- EN: Who may pass (click a line to change it): -->
+  <Locks_SummaryHeader>Quién puede pasar (haz clic en una línea para cambiarla):</Locks_SummaryHeader>
+  <!-- EN: Showing the settings of {0}. Any change gives all {1} doors these settings. -->
+  <Locks_MultipleDoorsNote>Se muestran los ajustes de {0}. Cualquier cambio da estos ajustes a las {1} puertas.</Locks_MultipleDoorsNote>
+  <!-- EN: Changes apply right away, but a colonist has to visit the door to change the lock. -->
+  <Locks_ApplyNote>Los cambios se aplican al instante, pero un colono tiene que ir a la puerta para cambiar la cerradura.</Locks_ApplyNote>
+  <!-- EN: {0} selected -->
+  <Locks_SelectedCount>{0} seleccionados</Locks_SelectedCount>
+  <!-- EN: All -->
+  <Locks_SelectAll>Todos</Locks_SelectAll>
+  <!-- EN: Tick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectAllDesc>Marca todas las entradas de la lista. Con una búsqueda, solo las que coinciden.</Locks_SelectAllDesc>
+  <!-- EN: None -->
+  <Locks_SelectNone>Ninguno</Locks_SelectNone>
+  <!-- EN: Untick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectNoneDesc>Desmarca todas las entradas de la lista. Con una búsqueda, solo las que coinciden.</Locks_SelectNoneDesc>
+  <!-- EN: Nobody of this group is on the map. -->
+  <Locks_NoCandidates>No hay nadie de este grupo en el mapa.</Locks_NoCandidates>
+  <!-- EN: (room owner) -->
+  <Locks_RoomOwnerTag>(dueño de la habitación)</Locks_RoomOwnerTag>
+  <!-- EN: (dead) -->
+  <Locks_DeadTag>(muerto)</Locks_DeadTag>
+  <!-- EN: Everyone in this group may pass. -->
+  <Locks_AccessAnyDesc>Todos los de este grupo pueden pasar.</Locks_AccessAnyDesc>
+  <!-- EN: Only the pawns ticked below may pass. -->
+  <Locks_AccessSelectedDesc>Solo pueden pasar los personajes marcados abajo.</Locks_AccessSelectedDesc>
+  <!-- EN: No one in this group may pass. -->
+  <Locks_AccessNoneDesc>Nadie de este grupo puede pasar.</Locks_AccessNoneDesc>
+  <!-- EN: Every friendly mech may pass. With visitors forbidden, mechs of other factions are kept out. -->
+  <Locks_MechsAnyDesc>Cualquier mecanoide amistoso puede pasar. Si los visitantes están prohibidos, los mecanoides de otras facciones se quedan fuera.</Locks_MechsAnyDesc>
+  <!-- EN: Only colony mechs of the types ticked below may pass. -->
+  <Locks_MechsSelectedDesc>Solo pueden pasar los mecanoides de la colonia de los tipos marcados abajo.</Locks_MechsSelectedDesc>
+  <!-- EN: No mechs may pass. -->
+  <Locks_MechsNoneDesc>Ningún mecanoide puede pasar.</Locks_MechsNoneDesc>
+
+  <!-- Mod settings -->
+  <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_PrisonBreak_Description>Si se activa, los prisioneros que se fugan solo pueden usar las puertas que les dejan pasar. Si se desactiva, abren cualquier puerta, como en el juego base.</Locks_PrisonBreak_Description>
+  <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_SlaveRebel_Description>Si se activa, los esclavos rebeldes solo pueden usar las puertas que les dejan pasar. Si se desactiva, abren cualquier puerta, como en el juego base.</Locks_SlaveRebel_Description>
+  <!-- EN: Reset to defaults -->
+  <Locks_ResetSettings>Restablecer valores por defecto</Locks_ResetSettings>
+
+  <!-- Debug -->
+  <!-- EN: Debug report saved to {0} -->
+  <Locks_DebugSaved>Informe de depuración guardado en {0}</Locks_DebugSaved>
+  <!-- EN: Could not save the debug report: {0} -->
+  <Locks_DebugSaveFailed>No se pudo guardar el informe de depuración: {0}</Locks_DebugSaveFailed>
+</LanguageData>

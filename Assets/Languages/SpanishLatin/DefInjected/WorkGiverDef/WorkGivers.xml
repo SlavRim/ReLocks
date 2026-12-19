@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: lock/unlock door -->
+  <Locks_Flick.label>cerrar/abrir con llave una puerta</Locks_Flick.label>
+  <!-- EN: lock/unlock -->
+  <Locks_Flick.verb>cerrar/abrir con llave</Locks_Flick.verb>
+  <!-- EN: locking/unlocking -->
+  <Locks_Flick.gerund>cerrando/abriendo con llave</Locks_Flick.gerund>
+</LanguageData>

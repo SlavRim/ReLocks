@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- EN: Locks -->
+  <Locks_ModName>Locks</Locks_ModName>
+  <!-- EN: Child lock age: {0} -->
+  <Locks_ChildrenLock>チャイルドロックの年齢：{0}</Locks_ChildrenLock>
+  <!-- EN: Doors with a child lock keep out children younger than this age. -->
+  <Lock_ChildrenLock_Description>チャイルドロック付きのドアは,この年齢未満の子供を通しません.</Lock_ChildrenLock_Description>
+  <!-- EN: Always pens door -->
+  <Locks_AlwaysPensDoor>常にペンのドアにする</Locks_AlwaysPensDoor>
+  <!-- EN: When enabled, every newly built door starts as a pens door, so pen animals can't pass it. -->
+  <Locks_AlwaysPensDoor_Description>有効にすると,新しく建てたドアはすべてペンのドアとして始まり,ペンの家畜は通れません.</Locks_AlwaysPensDoor_Description>
+  <!-- EN: Anomalies ignore locks -->
+  <Locks_AnomaliesIgnoreLocks>アノマリーは錠を無視する</Locks_AnomaliesIgnoreLocks>
+  <!-- EN: When disabled, anomalies (revenants, mutants that can open any door) respect the lock settings. -->
+  <Locks_AnomaliesIgnoreLocks_Description>無効にすると,アノマリー(どんなドアも開けられるレヴナントやミュータント)も錠の設定に従います.</Locks_AnomaliesIgnoreLocks_Description>
+  <!-- EN: Debug widget -->
+  <Locks_DebugWidget>デバッグボタン</Locks_DebugWidget>
+  <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
+  <Locks_DebugWidget_Description>プレイヤーのすべてのドアにデバッグボタンを追加します.人物がドアを使える理由や使えない理由を確認したり,錠をリセットしたりできます.</Locks_DebugWidget_Description>
+
+  <!-- EN: Lock -->
+  <Locks_Label>錠</Locks_Label>
+
+  <!-- EN: Escaping prisoners respecting locks -->
+  <Locks_PrisonBreak>脱走する囚人が錠に従う</Locks_PrisonBreak>
+  <!-- EN: Rebelling slaves respecting locks -->
+  <Locks_SlaveRebel>反乱した奴隷が錠に従う</Locks_SlaveRebel>
+
+  <!-- EN: Door -->
+  <Locks_StatePrefix>ドア</Locks_StatePrefix>
+  <!-- EN: locked -->
+  <Locks_StateLocked>施錠中</Locks_StateLocked>
+  <!-- EN: unlocked -->
+  <Locks_StateUnlocked>解錠中</Locks_StateUnlocked>
+
+  <!-- EN: Locked -->
+  <Locks_ITabLocked>施錠</Locks_ITabLocked>
+  <!-- EN: When unlocked door settings do not apply, therefore all humanoids capable of opening doors can pass. -->
+  <Locks_ITabLockedDesc>施錠されていないドアでは設定が適用されず,ドアを開けられる者なら誰でも通れます.</Locks_ITabLockedDesc>
+  <!-- EN: Let trapped pawns out -->
+  <Locks_LetTrappedOut>閉じ込められた人物を出す</Locks_LetTrappedOut>
+  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting. -->
+  <Locks_LetTrappedOutDesc>有効にすると,ほかの誰かのためにドアが開いている間に紛れ込んだ者(主人について来たペット,訪問者,入植者)は,このドアを使って外へ戻れます.どのドアからも出られない部屋に閉じ込められた者も,入り方にかかわらず同様に出られます.ただし囚人,奴隷,ペンのルールで留められた家畜は中に残ります.敵対する人物には別の設定があります.</Locks_LetTrappedOutDesc>
+  <!-- EN: Pawns that slip in stay trapped -->
+  <Locks_TrappedStayIn>紛れ込んだ人物は閉じ込められたまま</Locks_TrappedStayIn>
+  <!-- EN: Let trapped hostiles out -->
+  <Locks_LetTrappedHostilesOut>閉じ込められた敵を出す</Locks_LetTrappedHostilesOut>
+  <!-- EN: When enabled, hostile pawns (raiders, manhunters, berserk colonists) that slip through while the door is open may use this door to get back out as well. Keep it disabled to keep them locked in. -->
+  <Locks_LetTrappedHostilesOutDesc>有効にすると,開いたドアから紛れ込んだ敵対する人物(襲撃者,殺人鬼化した動物,狂暴化した入植者)も,このドアを使って外へ戻れます.閉じ込めておくには無効のままにしてください.</Locks_LetTrappedHostilesOutDesc>
+  <!-- EN: Hostiles that slip in can get back out -->
+  <Locks_TrappedHostilesLetOut>紛れ込んだ敵は外へ戻れる</Locks_TrappedHostilesLetOut>
+  <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
+  <Locks_ITabPensDoorDesc>有効にすると,ペンの家畜はこのドアを通れません.家畜を止められないドアもあります(例：家畜用出入口).defの"roamerCanOpen"を確認してください.</Locks_ITabPensDoorDesc>
+
+  <!-- EN: Lock does not belong to {0} -->
+  <Locks_FailOnWrongUser>{0}はこの錠を使えません</Locks_FailOnWrongUser>
+
+  <!-- EN: Locks can't be changed -->
+  <Locks_AlertLocksCantBeChanged>錠を変更できない</Locks_AlertLocksCantBeChanged>
+  <!-- EN: These locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock:\n\n{0} -->
+  <Locks_AlertLocksCantBeChangedDesc>これらの錠は,どの入植者も行えない変更を待っています.錠を変更できるのは,ドアが(古い設定か新しい設定で)通す人物のうち,雑用を行う者だけです：\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
+  <!-- EN: Some locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock. -->
+  <Locks_AlertLocksCantBeChangedDefaultDesc>いくつかの錠は,どの入植者も行えない変更を待っています.錠を変更できるのは,ドアが(古い設定か新しい設定で)通す人物のうち,雑用を行う者だけです.</Locks_AlertLocksCantBeChangedDefaultDesc>
+
+  <!-- EN: Close -->
+  <Locks_Close>閉じる</Locks_Close>
+  <!-- EN: Copy -->
+  <Locks_Copy>コピー</Locks_Copy>
+  <!-- EN: Paste -->
+  <Locks_Paste>ペースト</Locks_Paste>
+  <!-- EN: Edit -->
+  <Locks_Edit>編集</Locks_Edit>
+
+  <!-- EN: Locked -->
+  <Locks_Locked>施錠中</Locks_Locked>
+  <!-- EN: Unlocked -->
+  <Locks_Unlocked>解錠中</Locks_Unlocked>
+  <!-- EN: Visitors: any -->
+  <Locks_Allies>訪問者：全員</Locks_Allies>
+  <!-- EN: Visitors: none (colony only) -->
+  <Locks_ColonyOnly>訪問者：なし(コロニーのみ)</Locks_ColonyOnly>
+  <!-- EN: Colonists: any -->
+  <Locks_AnyColonistAllowed>入植者：全員</Locks_AnyColonistAllowed>
+  <!-- EN: Colonists: none -->
+  <Locks_ColonistNone>入植者：なし</Locks_ColonistNone>
+  <!-- EN: Colonists: {0} allowed -->
+  <Locks_FewColonist>入植者：{0}人許可</Locks_FewColonist>
+  <!-- EN: Colonists allowed: \n{0} -->
+  <Locks_AllowedColonist>許可された入植者：\n{0}</Locks_AllowedColonist>
+  <!-- EN: Slaves: any -->
+  <Locks_AnySlaveAllowed>奴隷：全員</Locks_AnySlaveAllowed>
+  <!-- EN: Slaves: none -->
+  <Locks_SlaveNone>奴隷：なし</Locks_SlaveNone>
+  <!-- EN: Slaves: {0} allowed -->
+  <Locks_FewSlave>奴隷：{0}人許可</Locks_FewSlave>
+  <!-- EN: Slaves allowed: \n{0} -->
+  <Locks_AllowedSlaves>許可された奴隷：\n{0}</Locks_AllowedSlaves>
+  <!-- EN: Mechs: any -->
+  <Locks_AnyMechanoidAllowed>メカノイド：すべて</Locks_AnyMechanoidAllowed>
+  <!-- EN: Mechs: only mechanitors -->
+  <Locks_OnlyMechanitorsMechs>メカノイド：メカニターのもののみ</Locks_OnlyMechanitorsMechs>
+  <!-- EN: Mechs: {0} types allowed -->
+  <Locks_OnlyAllowedMechs>メカノイド：{0}種類許可</Locks_OnlyAllowedMechs>
+  <!-- EN: Types allowed: \n{0} -->
+  <Locks_AllowedMechsToolTip>許可された種類：\n{0}</Locks_AllowedMechsToolTip>
+  <!-- EN: Animals: none -->
+  <Locks_NoneAnimalLabel>動物：なし</Locks_NoneAnimalLabel>
+  <!-- EN: Animals: pens -->
+  <Locks_PensDoorLabel>動物：ペン</Locks_PensDoorLabel>
+  <!-- EN: Animals: pets -->
+  <Locks_OnlyPetLabel>動物：ペット</Locks_OnlyPetLabel>
+  <!-- EN: Animals: any -->
+  <Locks_AnyAnimalLabel>動物：すべて</Locks_AnyAnimalLabel>
+  <!-- EN: Any -->
+  <Locks_Any>すべて</Locks_Any>
+  <!-- EN: None -->
+  <Locks_None>なし</Locks_None>
+  <!-- EN: Selected -->
+  <Locks_Selected>選択</Locks_Selected>
+  <!-- EN: Allowed:  -->
+  <Locks_Allowed>許可：</Locks_Allowed>
+  <!-- EN: Mechanitors -->
+  <Locks_MechanitorsOwned>メカニター</Locks_MechanitorsOwned>
+  <!-- EN: Pets door -->
+  <Locks_PetDoor>ペット用ドア</Locks_PetDoor>
+  <!-- EN: Pens door -->
+  <Locks_PensDoor>ペンのドア</Locks_PensDoor>
+
+  <!-- EN: Child lock disabled -->
+  <Locks_ChildrenLockDisabled>チャイルドロック無効</Locks_ChildrenLockDisabled>
+  <!-- EN: Child lock: {0} -->
+  <Locks_ChildLockFor>チャイルドロック：{0}</Locks_ChildLockFor>
+  <!-- EN: colonists -->
+  <Locks_GroupColonists>入植者</Locks_GroupColonists>
+  <!-- EN: slaves -->
+  <Locks_GroupSlaves>奴隷</Locks_GroupSlaves>
+  <!-- EN: prisoners -->
+  <Locks_GroupPrisoners>囚人</Locks_GroupPrisoners>
+  <!-- EN: Child lock -->
+  <Locks_PrisonerChildLock>チャイルドロック</Locks_PrisonerChildLock>
+  <!-- EN: Prisoner children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_PrisonerChildLockDesc>上の設定にかかわらず,{0}歳未満の囚人の子供は通れません.年齢はMODの設定で決めます.</Locks_PrisonerChildLockDesc>
+  <!-- EN: Prisoners -->
+  <Locks_PrisonersRow>囚人</Locks_PrisonersRow>
+  <!-- EN: Prisoners: any -->
+  <Locks_AnyPrisonerAllowed>囚人：全員</Locks_AnyPrisonerAllowed>
+  <!-- EN: Prisoners: none -->
+  <Locks_PrisonerNone>囚人：なし</Locks_PrisonerNone>
+  <!-- EN: Prisoners: {0} allowed -->
+  <Locks_FewPrisoner>囚人：{0}人許可</Locks_FewPrisoner>
+  <!-- EN: Prisoners allowed: \n{0} -->
+  <Locks_AllowedPrisoners>許可された囚人：\n{0}</Locks_AllowedPrisoners>
+  <!-- EN: Prisoners: cell owners -->
+  <Locks_RoomOwnersPrisoner>囚人：独居房の所有者</Locks_RoomOwnersPrisoner>
+  <!-- EN: Prison cell -->
+  <Locks_PresetPrisonCell>独居房</Locks_PresetPrisonCell>
+  <!-- EN: Colonists may pass; of the prisoners, only those assigned to a bed behind this door. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetPrisonCellDesc>入植者は通れます.囚人はこのドアの奥にベッドを割り当てられた者だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.</Locks_PresetPrisonCellDesc>
+  <!-- EN: Prisoners allowed -->
+  <Locks_PresetPrisonersAllowed>囚人を許可</Locks_PresetPrisonersAllowed>
+  <!-- EN: Let all prisoners through, e.g. into a prison yard or dining room. Escaping prisoners can use the door too. Other settings stay as they are. -->
+  <Locks_PresetPrisonersAllowedDesc>すべての囚人を通します.例えば監獄の中庭や食堂へ.脱走する囚人もこのドアを使えます.ほかの設定はそのままです.</Locks_PresetPrisonersAllowedDesc>
+  <!-- EN: Child lock -->
+  <Locks_ColonistChildLock>チャイルドロック</Locks_ColonistChildLock>
+  <!-- EN: Colonist children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_ColonistChildLockDesc>上の設定にかかわらず,{0}歳未満の入植者の子供は通れません.年齢はMODの設定で決めます.</Locks_ColonistChildLockDesc>
+  <!-- EN: Child lock -->
+  <Locks_SlaveChildLock>チャイルドロック</Locks_SlaveChildLock>
+  <!-- EN: Slave children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_SlaveChildLockDesc>上の設定にかかわらず,{0}歳未満の奴隷の子供は通れません.年齢はMODの設定で決めます.</Locks_SlaveChildLockDesc>
+
+  <!-- EN: General -->
+  <Locks_GeneralRow>全般</Locks_GeneralRow>
+  <!-- EN: Colonists -->
+  <Locks_ColonistRow>入植者</Locks_ColonistRow>
+  <!-- EN: Slaves -->
+  <Locks_SlavesRow>奴隷</Locks_SlavesRow>
+  <!-- EN: Mechs -->
+  <Locks_MechsRow>メカノイド</Locks_MechsRow>
+  <!-- EN: Animals -->
+  <Locks_AnimalsRow>動物</Locks_AnimalsRow>
+  <!-- EN: Visitors -->
+  <Locks_VisitorsRow>訪問者</Locks_VisitorsRow>
+  <!-- EN: Guests, traders and allies may pass, along with their animals and mechs. Prisoners and wild people may not. -->
+  <Locks_VisitorsAnyDesc>客,商人,同盟者は,連れている動物やメカノイドと一緒に通れます.囚人と野蛮人は通れません.</Locks_VisitorsAnyDesc>
+  <!-- EN: Only members of your colony may pass. Guests, traders and allies are kept out, and so are their animals and mechs. -->
+  <Locks_VisitorsNoneDesc>あなたのコロニーの一員だけが通れます.客,商人,同盟者は締め出され,連れている動物やメカノイドも同様です.</Locks_VisitorsNoneDesc>
+  <!-- EN: Colony and friendly animals may pass. With visitors forbidden, animals of other factions are kept out. -->
+  <Locks_AnimalsAnyDesc>コロニーの動物と友好的な動物は通れます.訪問者を禁止している場合,ほかの勢力の動物は締め出されます.</Locks_AnimalsAnyDesc>
+  <!-- EN: No animals may pass. -->
+  <Locks_AnimalsNoneDesc>動物は通れません.</Locks_AnimalsNoneDesc>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. -->
+  <Locks_AnimalsPetsDesc>犬や猫のような,コロニーの小型動物だけが通れます.</Locks_AnimalsPetsDesc>
+  <!-- EN: Animal rules apply even when the door is unlocked. An animal led on a rope may always pass with a handler who can use the door. -->
+  <Locks_AnimalsHint>動物のルールはドアが施錠されていなくても適用されます.ロープで引かれた動物は,ドアを使える引き手と一緒なら常に通れます.</Locks_AnimalsHint>
+
+  <!-- EN: Locks: Debug Check -->
+  <Locks_DebugCheck>Locks：デバッグチェック</Locks_DebugCheck>
+  <!-- EN: Check if selected pawn can use door. Window also contains debug information which should be shared with locks developer. -->
+  <Locks_DebugCheck_Desc>選択した人物がドアを使えるか確認します.ウィンドウにはLocksの開発者に共有してほしいデバッグ情報も含まれます.</Locks_DebugCheck_Desc>
+  <!-- EN: Save -->
+  <Locks_SaveDebug>保存</Locks_SaveDebug>
+  <!-- EN: Locks: Debug Reset -->
+  <Locks_ForceReset>Locks：デバッグリセット</Locks_ForceReset>
+  <!-- EN: DEBUG: Force reinitialize locks data to default state -->
+  <Locks_ForceReset_Desc>デバッグ：錠のデータを強制的に初期状態に戻します</Locks_ForceReset_Desc>
+  <!-- EN: Select a pawn to check against this door. -->
+  <Locks_DebugNoPawn>このドアで確認する人物を選択してください.</Locks_DebugNoPawn>
+
+  <!-- EN: {0} doors -->
+  <Locks_MultipleDoors>ドア{0}枚</Locks_MultipleDoors>
+  <!-- EN: Only colony mechs whose overseer is allowed to use this door (see the Colonist tab) can pass. -->
+  <Locks_MechanitorsHint>このドアを使える管理者(入植者のページを参照)を持つ,コロニーのメカノイドだけが通れます.</Locks_MechanitorsHint>
+  <!-- EN: Copy this door's lock settings. -->
+  <Locks_CopyDesc>このドアの錠の設定をコピーします.</Locks_CopyDesc>
+  <!-- EN: Paste the copied lock settings to the selected doors. -->
+  <Locks_PasteDesc>コピーした錠の設定を選択中のドアにペーストします.</Locks_PasteDesc>
+  <!-- EN: No lock settings copied yet. -->
+  <Locks_ClipboardEmpty>錠の設定はまだコピーされていません.</Locks_ClipboardEmpty>
+
+  <!-- EN: Link lock settings -->
+  <Locks_LinkSettings>錠の設定をリンク</Locks_LinkSettings>
+  <!-- EN: Link the selected doors so they share lock settings: locking, editing or pasting on one door changes all of them. A pawn still has to visit each door to apply the change.\n\nDoors joining an existing link take its settings; otherwise the settings of the first selected door are used. -->
+  <Locks_LinkSettingsDesc>選択中のドアをリンクして錠の設定を共有させます.1枚のドアで施錠,編集,ペーストを行うと,すべてが変わります.ただし変更を反映するには,人物が各ドアへ行く必要があります.\n\n既存のリンクに加わるドアはそのリンクの設定を受け継ぎます.そうでなければ,最初に選択したドアの設定が使われます.</Locks_LinkSettingsDesc>
+  <!-- EN: Select at least two doors to link. -->
+  <Locks_LinkSelectTwo>リンクするドアを2枚以上選択してください.</Locks_LinkSelectTwo>
+  <!-- EN: The selected doors are already linked. -->
+  <Locks_AlreadyLinked>選択中のドアはすでにリンクされています.</Locks_AlreadyLinked>
+  <!-- EN: {0} doors now share lock settings. -->
+  <Locks_LinkedMessage>ドア{0}枚が錠の設定を共有するようになりました.</Locks_LinkedMessage>
+  <!-- EN: Unlink lock settings -->
+  <Locks_UnlinkSettings>錠の設定のリンクを解除</Locks_UnlinkSettings>
+  <!-- EN: Stop sharing lock settings with the linked doors. This door keeps its current settings. -->
+  <Locks_UnlinkSettingsDesc>リンクされたドアとの錠の設定の共有をやめます.このドアは現在の設定を保ちます.</Locks_UnlinkSettingsDesc>
+  <!-- EN: Select linked doors -->
+  <Locks_SelectLinked>リンクされたドアを選択</Locks_SelectLinked>
+  <!-- EN: Select every door whose lock settings are linked with this one. -->
+  <Locks_SelectLinkedDesc>このドアと錠の設定がリンクされているドアをすべて選択します.</Locks_SelectLinkedDesc>
+  <!-- EN: Settings linked with {0} other doors -->
+  <Locks_LinkedWith>ほかのドア{0}枚と設定をリンク中</Locks_LinkedWith>
+  <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
+  <Locks_LinkedTabDesc>ここでの変更は,施錠と解錠も含め,リンクされたドアにも適用されます.人物が各ドアで反映させます.</Locks_LinkedTabDesc>
+  <!-- EN: (+{0} linked) -->
+  <Locks_PlusLinked>(+{0}枚リンク)</Locks_PlusLinked>
+
+  <!-- EN: Room owners -->
+  <Locks_RoomOwners>部屋の所有者</Locks_RoomOwners>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
+  <Locks_RoomOwnersDesc>このドアに隣接する部屋のベッドの所有者と,リストでチェックした者だけが通れます.所有者はベッドの割り当てが変わると更新されます.</Locks_RoomOwnersDesc>
+  <!-- EN: Owners now: {0} -->
+  <Locks_RoomOwnersCurrent>現在の所有者：{0}</Locks_RoomOwnersCurrent>
+  <!-- EN: No owned bedroom next to this door. -->
+  <Locks_RoomOwnersNone>このドアの隣に所有者のいる寝室はありません.</Locks_RoomOwnersNone>
+  <!-- EN: Each door uses the owners of its own rooms. -->
+  <Locks_RoomOwnersPerDoor>各ドアはそれぞれの部屋の所有者を使います.</Locks_RoomOwnersPerDoor>
+  <!-- EN: Also allowed: -->
+  <Locks_RoomOwnersExtra>ほかに許可：</Locks_RoomOwnersExtra>
+  <!-- EN: Colonists: room owners -->
+  <Locks_RoomOwnersColonist>入植者：部屋の所有者</Locks_RoomOwnersColonist>
+  <!-- EN: Slaves: room owners -->
+  <Locks_RoomOwnersSlave>奴隷：部屋の所有者</Locks_RoomOwnersSlave>
+
+  <!-- EN: Presets -->
+  <Locks_Presets>プリセット</Locks_Presets>
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDesc>用意された錠の設定一式を適用します.</Locks_PresetsDesc>
+  <!-- EN: (current) -->
+  <Locks_PresetActive>(現在)</Locks_PresetActive>
+  <!-- EN: Everyone -->
+  <Locks_PresetEveryone>全員</Locks_PresetEveryone>
+  <!-- EN: Reset to the default: colonists, slaves, visitors, animals and mechs may all pass. Prisoners may not. -->
+  <Locks_PresetEveryoneDesc>初期設定に戻します.入植者,奴隷,訪問者,動物,メカノイドはすべて通れます.囚人は通れません.</Locks_PresetEveryoneDesc>
+  <!-- EN: Unlocked -->
+  <Locks_PresetUnlocked>解錠</Locks_PresetUnlocked>
+  <!-- EN: Unlock the door. Only the animal settings still apply. -->
+  <Locks_PresetUnlockedDesc>ドアの錠を開けます.動物の設定だけは引き続き適用されます.</Locks_PresetUnlockedDesc>
+  <!-- EN: Bedroom: owners only -->
+  <Locks_PresetBedroom>寝室：所有者のみ</Locks_PresetBedroom>
+  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>このドアの奥の寝室の所有者(とそのメカノイド)だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.</Locks_PresetBedroomDesc>
+  <!-- EN: Colonists only -->
+  <Locks_PresetColonistsOnly>入植者のみ</Locks_PresetColonistsOnly>
+  <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->
+  <Locks_PresetColonistsOnlyDesc>自由な入植者だけが通れます.奴隷,囚人,訪問者,動物,メカノイドは通れません.</Locks_PresetColonistsOnlyDesc>
+  <!-- EN: No visitors -->
+  <Locks_PresetNoVisitors>訪問者禁止</Locks_PresetNoVisitors>
+  <!-- EN: Keep visitors, traders and allies out. Other settings stay as they are. -->
+  <Locks_PresetNoVisitorsDesc>訪問者,商人,同盟者を締め出します.ほかの設定はそのままです.</Locks_PresetNoVisitorsDesc>
+  <!-- EN: No slaves -->
+  <Locks_PresetNoSlaves>奴隷禁止</Locks_PresetNoSlaves>
+  <!-- EN: Keep slaves out. Other settings stay as they are. -->
+  <Locks_PresetNoSlavesDesc>奴隷を締め出します.ほかの設定はそのままです.</Locks_PresetNoSlavesDesc>
+  <!-- EN: No animals -->
+  <Locks_PresetNoAnimals>動物禁止</Locks_PresetNoAnimals>
+  <!-- EN: Keep all animals out. Other settings stay as they are. -->
+  <Locks_PresetNoAnimalsDesc>すべての動物を締め出します.ほかの設定はそのままです.</Locks_PresetNoAnimalsDesc>
+  <!-- EN: Pets only -->
+  <Locks_PresetPetsOnly>ペットのみ</Locks_PresetPetsOnly>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. Other settings stay as they are. -->
+  <Locks_PresetPetsOnlyDesc>犬や猫のような,コロニーの小型動物だけが通れます.ほかの設定はそのままです.</Locks_PresetPetsOnlyDesc>
+  <!-- EN: Pen gate -->
+  <Locks_PresetPenGate>ペンの門</Locks_PresetPenGate>
+  <!-- EN: Pen animals stay in, other animals may pass. Other settings stay as they are. -->
+  <Locks_PresetPenGateDesc>ペンの家畜は中に留まり,ほかの動物は通れます.ほかの設定はそのままです.</Locks_PresetPenGateDesc>
+
+  <!-- Status and pending changes -->
+  <!-- EN: Waiting for a colonist to lock the door -->
+  <Locks_PendingLock>入植者がドアを施錠するのを待っています</Locks_PendingLock>
+  <!-- EN: Waiting for a colonist to unlock the door -->
+  <Locks_PendingUnlock>入植者がドアを解錠するのを待っています</Locks_PendingUnlock>
+  <!-- EN: Waiting for a colonist to apply the new settings -->
+  <Locks_PendingSettings>入植者が新しい設定を反映するのを待っています</Locks_PendingSettings>
+  <!-- EN: Change pending, but no colonist can make it! -->
+  <Locks_PendingBlocked>変更待ちですが,変更できる入植者がいません!</Locks_PendingBlocked>
+  <!-- EN: Colonists, slaves, visitors and animals follow the new settings right away. Prisoners, enemies and pawns in a mental state still face the old lock until a colonist who does basic work changes it at the door. -->
+  <Locks_PendingDesc>入植者,奴隷,訪問者,動物はすぐに新しい設定に従います.囚人,敵,精神状態にある人物には,雑用を行う入植者がドアで錠を変更するまで古い錠が適用されたままです.</Locks_PendingDesc>
+  <!-- EN: No colonist on this map who does basic work may change this lock. A pawn can change it when the door lets them through under the old or the new settings. Allow someone through, or enable basic work for a pawn who is allowed. -->
+  <Locks_PendingBlockedDesc>このマップには,この錠を変更できる,雑用を行う入植者がいません.ドアが古い設定か新しい設定で通す人物なら変更できます.誰かを通すか,通行を許可された人物の雑用を有効にしてください.</Locks_PendingBlockedDesc>
+  <!-- EN: Unlocked: everyone who can open doors may pass. Only the animal settings still apply. -->
+  <Locks_ITabUnlockedDesc>解錠中：ドアを開けられる者なら誰でも通れます.動物の設定だけは引き続き適用されます.</Locks_ITabUnlockedDesc>
+  <!-- EN: Locked: only those allowed on the other pages may pass. -->
+  <Locks_GeneralLockedDesc>施錠中：ほかのページで許可された者だけが通れます.</Locks_GeneralLockedDesc>
+
+  <!-- Lock button -->
+  <!-- EN: This door is locked: only those its settings allow may pass.\n\nClick to unlock. -->
+  <Locks_GizmoLockedDesc>このドアは施錠されています.設定で許可された者だけが通れます.\n\nクリックで解錠します.</Locks_GizmoLockedDesc>
+  <!-- EN: This door is unlocked: everyone who can open doors may pass. Animal settings still apply.\n\nClick to lock. -->
+  <Locks_GizmoUnlockedDesc>このドアは施錠されていません.ドアを開けられる者なら誰でも通れます.動物の設定は引き続き適用されます.\n\nクリックで施錠します.</Locks_GizmoUnlockedDesc>
+  <!-- EN: Right-click for all lock settings. With several doors selected, the settings apply to all of them. -->
+  <Locks_GizmoHint>右クリックで錠のすべての設定を開きます.複数のドアを選択している場合,設定はそのすべてに適用されます.</Locks_GizmoHint>
+
+  <!-- Inspector tab -->
+  <!-- EN: Click to edit. -->
+  <Locks_ClickToEdit>クリックで編集します.</Locks_ClickToEdit>
+  <!-- EN: Lock settings copied. -->
+  <Locks_CopiedMessage>錠の設定をコピーしました.</Locks_CopiedMessage>
+  <!-- EN: Paste the copied lock settings to this door. -->
+  <Locks_PasteTabDesc>コピーした錠の設定をこのドアにペーストします.</Locks_PasteTabDesc>
+  <!-- EN: Open all lock settings of this door.\n\nTip: right-click the lock button to edit several selected doors at once. -->
+  <Locks_EditDesc>このドアの錠のすべての設定を開きます.\n\nヒント：錠のボタンを右クリックすると,選択中の複数のドアをまとめて編集できます.</Locks_EditDesc>
+  <!-- EN: child lock -->
+  <Locks_ChildLockShort>チャイルドロック</Locks_ChildLockShort>
+  <!-- EN: Children younger than {0} in these groups may not pass, whatever the other settings. The age is set in the mod options. -->
+  <Locks_ChildLockSummaryDesc>ほかの設定にかかわらず,これらのグループの{0}歳未満の子供は通れません.年齢はMODの設定で決めます.</Locks_ChildLockSummaryDesc>
+
+  <!-- Settings dialog -->
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDialogDesc>用意された錠の設定一式を適用します.</Locks_PresetsDialogDesc>
+  <!-- EN: Who may pass (click a line to change it): -->
+  <Locks_SummaryHeader>通れる者(行をクリックして変更)：</Locks_SummaryHeader>
+  <!-- EN: Showing the settings of {0}. Any change gives all {1} doors these settings. -->
+  <Locks_MultipleDoorsNote>{0}の設定を表示しています.変更するとドア{1}枚すべてにこの設定が適用されます.</Locks_MultipleDoorsNote>
+  <!-- EN: Changes apply right away, but a colonist has to visit the door to change the lock. -->
+  <Locks_ApplyNote>変更はすぐに適用されますが,錠を変えるには入植者がドアへ行く必要があります.</Locks_ApplyNote>
+  <!-- EN: {0} selected -->
+  <Locks_SelectedCount>{0}件選択</Locks_SelectedCount>
+  <!-- EN: All -->
+  <Locks_SelectAll>全選択</Locks_SelectAll>
+  <!-- EN: Tick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectAllDesc>リストの項目をすべてチェックします.検索中は一致する項目だけです.</Locks_SelectAllDesc>
+  <!-- EN: None -->
+  <Locks_SelectNone>全解除</Locks_SelectNone>
+  <!-- EN: Untick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectNoneDesc>リストの項目のチェックをすべて外します.検索中は一致する項目だけです.</Locks_SelectNoneDesc>
+  <!-- EN: Nobody of this group is on the map. -->
+  <Locks_NoCandidates>このグループの者はマップにいません.</Locks_NoCandidates>
+  <!-- EN: (room owner) -->
+  <Locks_RoomOwnerTag>(部屋の所有者)</Locks_RoomOwnerTag>
+  <!-- EN: (dead) -->
+  <Locks_DeadTag>(死亡)</Locks_DeadTag>
+  <!-- EN: Everyone in this group may pass. -->
+  <Locks_AccessAnyDesc>このグループの全員が通れます.</Locks_AccessAnyDesc>
+  <!-- EN: Only the pawns ticked below may pass. -->
+  <Locks_AccessSelectedDesc>下でチェックした人物だけが通れます.</Locks_AccessSelectedDesc>
+  <!-- EN: No one in this group may pass. -->
+  <Locks_AccessNoneDesc>このグループの誰も通れません.</Locks_AccessNoneDesc>
+  <!-- EN: Every friendly mech may pass. With visitors forbidden, mechs of other factions are kept out. -->
+  <Locks_MechsAnyDesc>友好的なメカノイドはすべて通れます.訪問者を禁止している場合,ほかの勢力のメカノイドは締め出されます.</Locks_MechsAnyDesc>
+  <!-- EN: Only colony mechs of the types ticked below may pass. -->
+  <Locks_MechsSelectedDesc>下でチェックした種類の,コロニーのメカノイドだけが通れます.</Locks_MechsSelectedDesc>
+  <!-- EN: No mechs may pass. -->
+  <Locks_MechsNoneDesc>メカノイドは通れません.</Locks_MechsNoneDesc>
+
+  <!-- Mod settings -->
+  <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_PrisonBreak_Description>有効にすると,脱走する囚人は自分を通すドアしか使えません.無効にすると,バニラと同じくどのドアでも開けます.</Locks_PrisonBreak_Description>
+  <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_SlaveRebel_Description>有効にすると,反乱した奴隷は自分を通すドアしか使えません.無効にすると,バニラと同じくどのドアでも開けます.</Locks_SlaveRebel_Description>
+  <!-- EN: Reset to defaults -->
+  <Locks_ResetSettings>初期設定に戻す</Locks_ResetSettings>
+
+  <!-- Debug -->
+  <!-- EN: Debug report saved to {0} -->
+  <Locks_DebugSaved>デバッグレポートを{0}に保存しました</Locks_DebugSaved>
+  <!-- EN: Could not save the debug report: {0} -->
+  <Locks_DebugSaveFailed>デバッグレポートを保存できませんでした：{0}</Locks_DebugSaveFailed>
+</LanguageData>

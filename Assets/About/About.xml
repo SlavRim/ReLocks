@@ -31,7 +31,9 @@
 		</li>
 	</modDependencies>
 	<modVersion>4.0.0</modVersion>
-	<description><![CDATA[<b>Description</b>
+	<description><![CDATA[REincarnation of the iconic Locks mod!
+
+<b>Description</b>
 This addon adds a new locking door system.
 
 • Doors can be unlocked to allow enemies and prisoners to pass by (only races that have intelligence "humanlike" or above).
@@ -66,5 +68,31 @@ You can use this mod to:
 • You can disable this mod from saves, but you need to clear all locking/unlocking jobs first (all semi-transparent locks shouldn't be visible).
 • There can be compatibility issues with mods that add custom doors with custom security mechanics.
 • <b>Lockable Doors</b> — as long as you <b>do not</b> assign any pawns through the lockable door menu ("set unlockable"), doors will follow this mod's mechanics.
-• <b>Clutter Structure</b> — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.]]></description>
+• <b>Clutter Structure</b> — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.
+
+<b>Translations</b>
+Locks is fully translated into:
+
+• English
+• Chinese, Simplified (简体中文)
+• Chinese, Traditional (繁體中文)
+• French (Français)
+• German (Deutsch)
+• Italian (Italiano)
+• Japanese (日本語)
+• Russian (Русский)
+• Spanish, Spain (Español (Castellano))
+• Spanish, Latin America (Español (Latinoamérica))
+
+The mod follows the game's language setting. With any other language, it shows English.
+
+Spotted a mistake or want to add a language? Each translated line in Languages/<Language>/Keyed/Keys.xml has the English text it was translated from right above it. Corrections and new languages are welcome as issues or pull requests on GitHub (https://github.com/SlavRim/ReLock).
+
+<b>Credits</b>
+Original authors: Avius, Hazzer
+
+Original translations: Erazil (French), Dango (Chinese), StoneNimRod (Italian)
+
+• Original mod (https://steamcommunity.com/sharedfiles/filedetails/?id=1157085076)
+• Source code (https://github.com/SlavRim/ReLock)]]></description>
 </ModMetaData>

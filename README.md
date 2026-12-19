@@ -45,9 +45,30 @@ You can use this mod to:
 - **Lockable Doors** — as long as you **do not** assign any pawns through the lockable door menu ("set unlockable"), doors will follow this mod's mechanics.
 - **Clutter Structure** — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.
 
+## Translations
+
+Locks is fully translated into:
+
+- English
+- Chinese, Simplified (简体中文)
+- Chinese, Traditional (繁體中文)
+- French (Français)
+- German (Deutsch)
+- Italian (Italiano)
+- Japanese (日本語)
+- Russian (Русский)
+- Spanish, Spain (Español (Castellano))
+- Spanish, Latin America (Español (Latinoamérica))
+
+The mod follows the game's language setting. With any other language, it shows English.
+
+Spotted a mistake or want to add a language? Each translated line in `Languages/<Language>/Keyed/Keys.xml` has the English text it was translated from right above it. Corrections and new languages are welcome as issues or pull requests on [GitHub](https://github.com/SlavRim/ReLock).
+
 ## Credits
 
 Original authors: Avius, Hazzer
+
+Original translations: Erazil (French), Dango (Chinese), StoneNimRod (Italian)
 
 - [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1157085076)
 - [Source code](https://github.com/SlavRim/ReLock)

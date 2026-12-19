@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: lock/unlock door -->
+  <Locks_Flick.label>запереть/отпереть дверь</Locks_Flick.label>
+  <!-- EN: lock/unlock -->
+  <Locks_Flick.verb>запереть/отпереть</Locks_Flick.verb>
+  <!-- EN: locking/unlocking -->
+  <Locks_Flick.gerund>запирание/отпирание</Locks_Flick.gerund>
+</LanguageData>

@@ -158,10 +158,6 @@ internal static class Translations
     public const string MultipleDoorsNote = "Locks_MultipleDoorsNote";
     public const string ApplyNote = "Locks_ApplyNote";
     public const string PresetsDialogDescription = "Locks_PresetsDialogDesc";
-    public const string CancelButton = "Locks_CancelButton";
-    public const string UpdateButton = "Locks_UpdateButton";
-    public const string UpdateButtonDescription = "Locks_UpdateButtonDesc";
-    public const string NoChanges = "Locks_NoChanges";
     public const string AccessAnyDescription = "Locks_AccessAnyDesc";
     public const string AccessSelectedDescription = "Locks_AccessSelectedDesc";
     public const string AccessNoneDescription = "Locks_AccessNoneDesc";
