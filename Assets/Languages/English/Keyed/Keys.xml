@@ -36,7 +36,7 @@
   <Locks_DraftedIgnoreLockDesc>When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included.</Locks_DraftedIgnoreLockDesc>
   <Locks_DraftedFollowLock>Drafted pawns follow the lock</Locks_DraftedFollowLock>
   <Locks_AllowDesignatedWork>Open for ordered work</Locks_AllowDesignatedWork>
-  <Locks_AllowDesignatedWorkDesc>When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies.</Locks_AllowDesignatedWorkDesc>
+  <Locks_AllowDesignatedWorkDesc>When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in. A worker you give a direct order (right-click) may also pass to carry it out. The child lock still applies.</Locks_AllowDesignatedWorkDesc>
   <Locks_NoDesignatedWork>Stays locked for ordered work</Locks_NoDesignatedWork>
   <Locks_PathPreference>Path preference</Locks_PathPreference>
   <Locks_PathPreferenceDesc>How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this.</Locks_PathPreferenceDesc>

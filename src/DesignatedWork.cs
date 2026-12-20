@@ -6,7 +6,8 @@ namespace Locks;
 ///   Opens a locked door to the colony's workers while a room next to it has work the colony ordered: repairs,
 ///   broken-down machines, construction, and designations such as deconstruct, mine or cut. Only pawns that do that
 ///   kind of work get in, so a cook doesn't get into a bedroom because its door was ordered to be repaired. A patient
-///   who needs tending, feeding or surgery counts as work for doctors. Each door has a setting for it,
+///   who needs tending, feeding or surgery counts as work for doctors. Direct orders from the player count too, see
+///   <see cref="PlayerOrders" />. Each door has a setting for it,
 ///   <see cref="LockState.AllowDesignatedWork" /> (on by default).
 ///   The work is worked out in door ticks on the main thread, so every Multiplayer client gets the same result.
 ///   Path finding reads it, possibly off the main thread, so every change swaps in a new list.

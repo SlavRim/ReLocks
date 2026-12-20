@@ -68,8 +68,8 @@
   <Locks_DraftedFollowLock>徵召的角色遵守門鎖</Locks_DraftedFollowLock>
   <!-- EN: Open for ordered work -->
   <Locks_AllowDesignatedWork>為指派的工作開放</Locks_AllowDesignatedWork>
-  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
-  <Locks_AllowDesignatedWorkDesc>啟用後，殖民地的工作者（殖民者、奴隸、機械體）可以通過，去門後的房間完成指派的工作：修理損壞或故障的物品、建造、拆除、採礦、砍伐植物以及其他指令，還有照料需要治療、餵食或手術的病人。只有被分配了該類工作的角色才能進入，兒童鎖仍然有效。</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in. A worker you give a direct order (right-click) may also pass to carry it out. The child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>啟用後，殖民地的工作者（殖民者、奴隸、機械體）可以通過，去門後的房間完成指派的工作：修理損壞或故障的物品、建造、拆除、採礦、砍伐植物以及其他指令，還有照料需要治療、餵食或手術的病人。只有被分配了該類工作的角色才能進入。你直接下令（右鍵）的工作者也可以通過去執行命令。兒童鎖仍然有效。</Locks_AllowDesignatedWorkDesc>
   <!-- EN: Stays locked for ordered work -->
   <Locks_NoDesignatedWork>指派的工作也保持上鎖</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->

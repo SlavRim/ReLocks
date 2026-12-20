@@ -82,7 +82,7 @@ public static class LockUtility
 
     // Note: this runs from path finding jobs too, which may be off the main thread. It must only read state.
     // useExitPasses: false ignores the exit passes of ExitPasses, which are worked out from this very check.
-    // useTemporaryAccess: false ignores access that ends on its own (drafted, emergency, ordered work), so ExitPasses
+    // useTemporaryAccess: false ignores access that ends on its own (drafted, emergency, ordered work, player orders), so ExitPasses
     // can tell who only got in thanks to it.
     internal static bool PawnCanOpen(ThingWithComps? door, Pawn? pawn, LockData data, StringBuilder? builder,
         bool useExitPasses = true, bool useTemporaryAccess = true)
@@ -199,6 +199,14 @@ public static class LockUtility
             DesignatedWork.IsWorker(door, pawn, respectedState, builder) && comp.DesignatedWork.WantsWorker(pawn))
         {
             builder?.AppendLine("Ordered work in a room next to the door, pawn does that work");
+            return true;
+        }
+
+        // A direct order from the player is ordered work too.
+        if (useTemporaryAccess && respectedState.AllowDesignatedWork && PlayerOrders.IsOrdered(pawn) &&
+            DesignatedWork.IsWorker(door, pawn, respectedState, builder))
+        {
+            builder?.AppendLine("Pawn is following a direct order from the player");
             return true;
         }
 
