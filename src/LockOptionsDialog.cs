@@ -81,7 +81,8 @@ public class LockOptionsDialog : Window
         Any,
         None,
         Selected,
-        RoomOwners
+        RoomOwners,
+        Wardens
     }
 
     private enum MechMode
@@ -431,18 +432,33 @@ public class LockOptionsDialog : Window
         var mode = ModeFor(pawnPage);
         DrawDropdown(new Rect(body.x, body.y, body.width, RowHeight), Translations.Allowed.Translate(),
             LabelOf(mode), () =>
-            [
-                new(Translations.Any.Translate(), () => SetAccessMode(pawnPage, AccessMode.Any)),
-                new(Translations.None.Translate(), () => SetAccessMode(pawnPage, AccessMode.None)),
-                new(Translations.Selected.Translate(),
-                    () => SetAccessMode(pawnPage, AccessMode.Selected)),
+            {
+                List<FloatMenuOption> options =
+                [
+                    new(Translations.Any.Translate(), () => SetAccessMode(pawnPage, AccessMode.Any)),
+                    new(Translations.None.Translate(), () => SetAccessMode(pawnPage, AccessMode.None)),
+                    new(Translations.Selected.Translate(),
+                        () => SetAccessMode(pawnPage, AccessMode.Selected)),
 
-                new(Translations.RoomOwners.Translate(),
-                    () => SetAccessMode(pawnPage, AccessMode.RoomOwners))
+                    new(Translations.RoomOwners.Translate(),
+                        () => SetAccessMode(pawnPage, AccessMode.RoomOwners))
+                    {
+                        tooltip = Translations.RoomOwnersDescription.Translate()
+                    }
+                ];
+
+                // Wardens look after prisoners and slaves, so only colonists get the choice.
+                if (pawnPage == LockPage.Colonists)
                 {
-                    tooltip = Translations.RoomOwnersDescription.Translate()
+                    options.Add(new FloatMenuOption(Translations.Wardens.Translate(),
+                        () => SetAccessMode(pawnPage, AccessMode.Wardens))
+                    {
+                        tooltip = Translations.WardensDescription.Translate()
+                    });
                 }
-            ]);
+
+                return options;
+            });
 
         var childRect = new Rect(body.x, body.y + RowHeight + Gap / 2f, body.width, RowHeight);
         string childLockDescriptionKey;
@@ -472,12 +488,16 @@ public class LockOptionsDialog : Window
         {
             top = DrawText(body.x, top, body.width, RoomOwnersHint(), LockColors.Muted) + Gap / 2f;
         }
+        else if (mode == AccessMode.Wardens)
+        {
+            top = DrawText(body.x, top, body.width, WardensHint(), LockColors.Muted) + Gap / 2f;
+        }
         else
         {
             top = DrawText(body.x, top, body.width, AccessModeDescription(mode), LockColors.Muted) + Gap / 2f;
         }
 
-        if (mode != AccessMode.Selected && mode != AccessMode.RoomOwners)
+        if (!UsesList(mode))
         {
             return;
         }
@@ -521,6 +541,11 @@ public class LockOptionsDialog : Window
             if (owners is not null && owners.Contains(pawn))
             {
                 label += " " + Translations.RoomOwnerTag.Translate().Colorize(LockColors.Muted);
+            }
+
+            if (mode == AccessMode.Wardens && DoorAllowed.IsWarden(pawn))
+            {
+                label += " " + Translations.WardenTag.Translate().Colorize(LockColors.Muted);
             }
 
             if (pawn.Dead)
@@ -576,9 +601,9 @@ public class LockOptionsDialog : Window
     {
         allowed.Any = mode == AccessMode.Any;
         allowed.RoomOwners = mode == AccessMode.RoomOwners;
+        allowed.Wardens = mode == AccessMode.Wardens;
         var pawns = allowed.AllowedPawns ??= [];
-        var usesList = mode == AccessMode.Selected || mode == AccessMode.RoomOwners;
-        if (!usesList)
+        if (!UsesList(mode))
         {
             // "Any" ignores the list and "none" means an empty one. Keep the picks in case the player switches back.
             if (pawns.Count > 0)
@@ -859,6 +884,8 @@ public class LockOptionsDialog : Window
             return AccessMode.Any;
         if (allowed.RoomOwners)
             return AccessMode.RoomOwners;
+        if (allowed.Wardens)
+            return AccessMode.Wardens;
         return allowed.AllowedPawns?.Count > 0 ? AccessMode.Selected : AccessMode.None;
     }
 
@@ -881,6 +908,8 @@ public class LockOptionsDialog : Window
                 return Translations.Selected.Translate();
             case AccessMode.RoomOwners:
                 return Translations.RoomOwners.Translate();
+            case AccessMode.Wardens:
+                return Translations.Wardens.Translate();
             default:
                 return Translations.None.Translate();
         }
@@ -912,6 +941,26 @@ public class LockOptionsDialog : Window
             default:
                 return Translations.MechsNoneDescription.Translate();
         }
+    }
+
+    /// <summary>Modes that also let in the pawns ticked in the list.</summary>
+    private static bool UsesList(AccessMode mode)
+    {
+        return mode is AccessMode.Selected or AccessMode.RoomOwners or AccessMode.Wardens;
+    }
+
+    private string WardensHint()
+    {
+        var map = door.MapHeld;
+        var wardens = map is not null
+            ? map.mapPawns.FreeColonists.Where(pawn => pawn.IsFreeNonSlaveColonist && DoorAllowed.IsWarden(pawn))
+                .Select(pawn => pawn.LabelShort).ToList()
+            : [];
+        var hint = wardens.Count == 0
+            ? Translations.WardensNone.Translate().ToString()
+            : Translations.WardensCurrent.Translate(string.Join(", ", wardens)).ToString();
+        return Translations.WardensDescription.Translate() + "\n" + hint + "\n" +
+               Translations.RoomOwnersExtra.Translate();
     }
 
     private string RoomOwnersHint()

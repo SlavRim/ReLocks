@@ -38,6 +38,7 @@ public static class MultiplayerCompatibility
         sync.Bind(ref allowed.Any);
         sync.Bind(ref allowed.RoomOwners);
         sync.Bind(ref allowed.ChildLock);
+        sync.Bind(ref allowed.Wardens);
         sync.Bind(ref allowed.AllowedPawns);
         if (!sync.isWriting)
         {

@@ -159,7 +159,12 @@
   <Locks_RoomOwnersNone>No owned bedroom next to this door.</Locks_RoomOwnersNone>
   <Locks_RoomOwnersPerDoor>Each door uses the owners of its own rooms.</Locks_RoomOwnersPerDoor>
   <Locks_RoomOwnersExtra>Also allowed:</Locks_RoomOwnersExtra>
+  <Locks_Wardens>Wardens</Locks_Wardens>
+  <Locks_WardensDesc>Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in.</Locks_WardensDesc>
+  <Locks_WardensCurrent>Wardens now: {0}</Locks_WardensCurrent>
+  <Locks_WardensNone>No colonist on this map does warden work.</Locks_WardensNone>
   <Locks_RoomOwnersColonist>Colonists: room owners</Locks_RoomOwnersColonist>
+  <Locks_WardensColonist>Colonists: wardens</Locks_WardensColonist>
   <Locks_RoomOwnersSlave>Slaves: room owners</Locks_RoomOwnersSlave>
 
   <Locks_Presets>Presets</Locks_Presets>
@@ -221,6 +226,7 @@
   <Locks_SelectNoneDesc>Untick every entry in the list. With a search, only the matching ones.</Locks_SelectNoneDesc>
   <Locks_NoCandidates>Nobody of this group is on the map.</Locks_NoCandidates>
   <Locks_RoomOwnerTag>(room owner)</Locks_RoomOwnerTag>
+  <Locks_WardenTag>(warden)</Locks_WardenTag>
   <Locks_DeadTag>(dead)</Locks_DeadTag>
   <Locks_AccessAnyDesc>Everyone in this group may pass.</Locks_AccessAnyDesc>
   <Locks_AccessSelectedDesc>Only the pawns ticked below may pass.</Locks_AccessSelectedDesc>

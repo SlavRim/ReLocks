@@ -304,8 +304,18 @@
   <Locks_RoomOwnersPerDoor>Chaque porte utilise les propriétaires de ses propres pièces.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
   <Locks_RoomOwnersExtra>Également autorisés :</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>Geôliers</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>Seuls les colons affectés au travail de geôlier peuvent passer, ainsi que ceux cochés dans la liste. Cela suit l'onglet Travail : affecter ou retirer le travail de geôlier change qui peut entrer.</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>Geôliers actuels : {0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>Aucun colon de cette carte ne fait le travail de geôlier.</Locks_WardensNone>
   <!-- EN: Colonists: room owners -->
   <Locks_RoomOwnersColonist>Colons : propriétaires de la pièce</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>Colons : geôliers</Locks_WardensColonist>
   <!-- EN: Slaves: room owners -->
   <Locks_RoomOwnersSlave>Esclaves : propriétaires de la pièce</Locks_RoomOwnersSlave>
 
@@ -419,6 +429,8 @@
   <Locks_NoCandidates>Personne de ce groupe sur la carte.</Locks_NoCandidates>
   <!-- EN: (room owner) -->
   <Locks_RoomOwnerTag>(propriétaire de la pièce)</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>(geôlier)</Locks_WardenTag>
   <!-- EN: (dead) -->
   <Locks_DeadTag>(mort)</Locks_DeadTag>
   <!-- EN: Everyone in this group may pass. -->

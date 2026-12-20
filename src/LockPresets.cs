@@ -74,10 +74,10 @@ public static class LockPresets
         {
             state.Locked = true;
             state.Mode = LockMode.Colony;
-            state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(false, roomOwners: true));
-            state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false, roomOwners: true));
-            state.MechanoidDoor = new MechanoidDoor(false, true, []);
-            state.AnimalDoor = new AnimalDoor(false, false, false);
+            state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed { Any = false, RoomOwners = true });
+            state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed { Any = false, RoomOwners = true });
+            state.MechanoidDoor = new MechanoidDoor { Any = false, OnlyMechanitorsMechs = true };
+            state.AnimalDoor = new AnimalDoor { Allowed = false };
         }),
 
         new LockPreset(Translations.PresetColonistsOnly, Translations.PresetColonistsOnlyDescription,
@@ -85,11 +85,11 @@ public static class LockPresets
             {
                 state.Locked = true;
                 state.Mode = LockMode.Colony;
-                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
-                state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false));
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false));
-                state.MechanoidDoor = new MechanoidDoor(false, false, []);
-                state.AnimalDoor = new AnimalDoor(false, false, false);
+                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed { Any = true });
+                state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed { Any = false });
+                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed { Any = false });
+                state.MechanoidDoor = new MechanoidDoor { Any = false };
+                state.AnimalDoor = new AnimalDoor { Allowed = false };
             }),
 
         new LockPreset(Translations.PresetPrisonCell, Translations.PresetPrisonCellDescription,
@@ -97,16 +97,16 @@ public static class LockPresets
             {
                 state.Locked = true;
                 state.Mode = LockMode.Colony;
-                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed(true));
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(false, roomOwners: true));
-                state.AnimalDoor = new AnimalDoor(false, false, false);
+                state.ColonistDoor = KeepChildLock(state.ColonistDoor, new DoorAllowed { Any = true });
+                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed { Any = false, RoomOwners = true });
+                state.AnimalDoor = new AnimalDoor { Allowed = false };
             }),
 
         new LockPreset(Translations.PresetPrisonersAllowed, Translations.PresetPrisonersAllowedDescription,
             (ref LockState state) =>
             {
                 state.Locked = true;
-                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed(true));
+                state.PrisonerDoor = KeepChildLock(state.PrisonerDoor, new DoorAllowed { Any = true });
             }),
 
         new LockPreset(Translations.PresetNoVisitors, Translations.PresetNoVisitorsDescription,
@@ -119,17 +119,17 @@ public static class LockPresets
         new LockPreset(Translations.PresetNoSlaves, Translations.PresetNoSlavesDescription, (ref LockState state) =>
         {
             state.Locked = true;
-            state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed(false));
+            state.SlaveAllowed = KeepChildLock(state.SlaveAllowed, new DoorAllowed { Any = false });
         }),
 
         new LockPreset(Translations.PresetNoAnimals, Translations.PresetNoAnimalsDescription,
-            (ref LockState state) => state.AnimalDoor = new AnimalDoor(false, false, false)),
+            (ref LockState state) => state.AnimalDoor = new AnimalDoor { Allowed = false }),
 
         new LockPreset(Translations.PresetPetsOnly, Translations.PresetPetsOnlyDescription,
-            (ref LockState state) => state.AnimalDoor = new AnimalDoor(true, true, false)),
+            (ref LockState state) => state.AnimalDoor = new AnimalDoor { Allowed = true, OnlyPets = true }),
 
         new LockPreset(Translations.PresetPenGate, Translations.PresetPenGateDescription,
-            (ref LockState state) => state.AnimalDoor = new AnimalDoor(true, false, true))
+            (ref LockState state) => state.AnimalDoor = new AnimalDoor { Allowed = true, PensDoor = true })
     ];
 
     /// <summary>Presets choose who may pass; the child lock is a separate choice they leave alone.</summary>

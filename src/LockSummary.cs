@@ -113,6 +113,10 @@ public static class LockSummary
         {
             status = Translations.RoomOwners.Translate();
         }
+        else if (allowed.Wardens)
+        {
+            status = Translations.Wardens.Translate();
+        }
         else
         {
             var count = allowed.LivingAllowedPawns.Count();
@@ -248,6 +252,19 @@ public static class LockSummary
                 ? string.Join("\n", everyone.Select(pawn => pawn.LabelShort))
                 : Translations.RoomOwnersNone.Translate().ToString();
             return new SummaryLine(page, roomOwnersKey.Translate(), tooltipKey.Translate(ownerNames));
+        }
+
+        if (allowed.Wardens)
+        {
+            // Only colonists get this choice.
+            var tooltip = Translations.WardensDescription.Translate().ToString();
+            if (pawns.Count > 0)
+            {
+                tooltip += "\n\n" + Translations.RoomOwnersExtra.Translate() + "\n" +
+                           string.Join("\n", pawns.Select(pawn => pawn.LabelShort));
+            }
+
+            return new SummaryLine(page, Translations.WardensColonist.Translate(), tooltip);
         }
 
         if (pawns.Count == 0)

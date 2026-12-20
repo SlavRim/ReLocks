@@ -304,8 +304,18 @@
   <Locks_RoomOwnersPerDoor>Каждая дверь берёт владельцев своих комнат.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
   <Locks_RoomOwnersExtra>Также допущены:</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>Надзиратели</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>Проходить могут только поселенцы, которым назначена работа надзирателя, а также все отмеченные в списке. Учитывается вкладка работ: если назначить или снять работу надзирателя, изменится и то, кто может войти.</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>Надзиратели сейчас: {0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>Никто из поселенцев на этой карте не работает надзирателем.</Locks_WardensNone>
   <!-- EN: Colonists: room owners -->
   <Locks_RoomOwnersColonist>Поселенцы: владельцы комнат</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>Поселенцы: надзиратели</Locks_WardensColonist>
   <!-- EN: Slaves: room owners -->
   <Locks_RoomOwnersSlave>Рабы: владельцы комнат</Locks_RoomOwnersSlave>
 
@@ -419,6 +429,8 @@
   <Locks_NoCandidates>На карте нет никого из этой группы.</Locks_NoCandidates>
   <!-- EN: (room owner) -->
   <Locks_RoomOwnerTag>(владелец комнаты)</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>(надзиратель)</Locks_WardenTag>
   <!-- EN: (dead) -->
   <Locks_DeadTag>(нет в живых)</Locks_DeadTag>
   <!-- EN: Everyone in this group may pass. -->

@@ -304,8 +304,18 @@
   <Locks_RoomOwnersPerDoor>Cada puerta usa los dueños de sus propias habitaciones.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
   <Locks_RoomOwnersExtra>También permitidos:</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>Vigilantes</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>Solo pueden pasar los colonos asignados al trabajo de vigilante, además de quienes estén marcados en la lista. Sigue la pestaña de trabajo: asignar o quitar el trabajo de vigilante cambia quién puede entrar.</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>Vigilantes ahora: {0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>Ningún colono de este mapa hace trabajo de vigilante.</Locks_WardensNone>
   <!-- EN: Colonists: room owners -->
   <Locks_RoomOwnersColonist>Colonos: dueños de la habitación</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>Colonos: vigilantes</Locks_WardensColonist>
   <!-- EN: Slaves: room owners -->
   <Locks_RoomOwnersSlave>Esclavos: dueños de la habitación</Locks_RoomOwnersSlave>
 
@@ -419,6 +429,8 @@
   <Locks_NoCandidates>No hay nadie de este grupo en el mapa.</Locks_NoCandidates>
   <!-- EN: (room owner) -->
   <Locks_RoomOwnerTag>(dueño de la habitación)</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>(vigilante)</Locks_WardenTag>
   <!-- EN: (dead) -->
   <Locks_DeadTag>(muerto)</Locks_DeadTag>
   <!-- EN: Everyone in this group may pass. -->

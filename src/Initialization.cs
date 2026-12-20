@@ -12,6 +12,7 @@ public static class Initialization
     {
         HarmonyPatcher.Init();
         Run(LockDefsSetup.Run, "def setup");
+        Run(ForcedCallPatches.Init, "player orders from forced calls");
         Run(ClutterStructure.Init, "Clutter Structure compatibility");
         Run(DoorsExpanded.Init, "Doors Expanded compatibility");
         Run(SoS2.Init, "SoS2 compatibility");

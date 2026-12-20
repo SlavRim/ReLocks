@@ -207,6 +207,12 @@ internal static class Translations
     public const string SelectNoneDescription = "Locks_SelectNoneDesc";
     public const string NoCandidates = "Locks_NoCandidates";
     public const string RoomOwnerTag = "Locks_RoomOwnerTag";
+    public const string WardenTag = "Locks_WardenTag";
+    public const string Wardens = "Locks_Wardens";
+    public const string WardensDescription = "Locks_WardensDesc";
+    public const string WardensCurrent = "Locks_WardensCurrent";
+    public const string WardensNone = "Locks_WardensNone";
+    public const string WardensColonist = "Locks_WardensColonist";
     public const string DeadTag = "Locks_DeadTag";
     #endregion
 

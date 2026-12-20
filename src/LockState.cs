@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Text;
 using Locks.Debug;
@@ -13,9 +14,15 @@ public enum LockMode
     Colony
 }
 
+/// <summary>
+///   Who of a group (colonists, slaves, prisoners) may pass. Built with an object initializer:
+///   <c>new DoorAllowed { Any = false, RoomOwners = true }</c>. The members are fields, not properties, because
+///   saving, Multiplayer sync and the dialog's checkboxes pass them by <c>ref</c>.
+/// </summary>
 public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
 {
-    public bool Any;
+    /// <summary>Everyone of the group may pass.</summary>
+    public required bool Any;
 
     /// <summary>
     ///   Owners of the beds in the rooms next to the door may pass, see <see cref="LockData.RoomOwners" />.
@@ -26,27 +33,35 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
     /// <summary>Children of this group (younger than the child lock age setting) may not pass.</summary>
     public bool ChildLock;
 
-    public List<Pawn>? AllowedPawns;
+    /// <summary>
+    ///   Pawns assigned to warden work may pass, see <see cref="IsWarden" />. Pawns in <see cref="AllowedPawns" /> may
+    ///   pass too. Offered for colonists only.
+    /// </summary>
+    public bool Wardens;
 
-    public DoorAllowed(bool any, List<Pawn>? allowedPawns = null, bool roomOwners = false, bool childLock = false)
+    /// <summary>Pawns that may pass whatever the other settings say.</summary>
+    public List<Pawn>? AllowedPawns = [];
+
+    public DoorAllowed()
     {
-        Any = any;
-        RoomOwners = roomOwners;
-        ChildLock = childLock;
-        AllowedPawns = allowedPawns ?? [];
     }
 
-    public DoorAllowed(DoorAllowed copy) : this(copy.Any,
-        copy.AllowedPawns is not null ? [.. copy.AllowedPawns] : [], copy.RoomOwners,
-        copy.ChildLock)
+    /// <summary>A copy with its own <see cref="AllowedPawns" /> list.</summary>
+    [SetsRequiredMembers]
+    public DoorAllowed(DoorAllowed copy)
     {
+        Any = copy.Any;
+        RoomOwners = copy.RoomOwners;
+        ChildLock = copy.ChildLock;
+        Wardens = copy.Wardens;
+        AllowedPawns = copy.AllowedPawns is not null ? [.. copy.AllowedPawns] : [];
     }
 
     /// <param name="pawn">The pawn that wants to pass.</param>
     /// <param name="roomOwners">Owners of the rooms next to the door, used when <see cref="RoomOwners" /> is set.</param>
     public bool IsAllowed(Pawn pawn, IReadOnlyList<Pawn>? roomOwners)
     {
-        if (Any || (AllowedPawns?.Contains(pawn) ?? false))
+        if (Any || (AllowedPawns?.Contains(pawn) ?? false) || (Wardens && IsWarden(pawn)))
         {
             return true;
         }
@@ -65,6 +80,17 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///   Whether <paramref name="pawn" /> does warden work: it is turned on in the work tab, as for
+    ///   <see cref="DesignatedWork" />. Changing work priorities clears the pawn's cached reachability.
+    /// </summary>
+    public static bool IsWarden(Pawn pawn)
+    {
+        var settings = pawn.workSettings;
+        return settings is not null && settings.EverWork && WorkTypeDefOf.Warden is { } warden &&
+               settings.WorkIsActive(warden);
     }
 
     /// <summary>
@@ -91,7 +117,7 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
     public bool Equals(DoorAllowed other)
     {
         return Any == other.Any && RoomOwners == other.RoomOwners && ChildLock == other.ChildLock &&
-               LockUtility.Equals(AllowedPawns, other.AllowedPawns);
+               Wardens == other.Wardens && LockUtility.Equals(AllowedPawns, other.AllowedPawns);
     }
 
     public override bool Equals(object? obj)
@@ -106,6 +132,7 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
             var hashCode = Any.GetHashCode();
             hashCode = (hashCode * 397) ^ RoomOwners.GetHashCode();
             hashCode = (hashCode * 397) ^ ChildLock.GetHashCode();
+            hashCode = (hashCode * 397) ^ Wardens.GetHashCode();
             hashCode = (hashCode * 397) ^ (AllowedPawns?.Count ?? 0);
             return hashCode;
         }
@@ -119,6 +146,7 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
         builder.AppendLine($"|Any|{Any}|");
         builder.AppendLine($"|RoomOwners|{RoomOwners}|");
         builder.AppendLine($"|ChildLock|{ChildLock}|");
+        builder.AppendLine($"|Wardens|{Wardens}|");
         builder.AppendLine();
         builder.AppendLine("Allowed pawns:");
         AllowedPawns?.ForEach(pawn => builder.AppendLine($"- {pawn?.Name}({pawn})"));
@@ -126,22 +154,33 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
     }
 }
 
+/// <summary>
+///   Which mechanoids may pass. Built with an object initializer, e.g.
+///   <c>new MechanoidDoor { Any = false, OnlyMechanitorsMechs = true }</c>. Fields, not properties: they are passed by
+///   <c>ref</c>, as in <see cref="DoorAllowed" />.
+/// </summary>
 public struct MechanoidDoor : IEquatable<MechanoidDoor>, IMarkdown
 {
-    public bool Any;
-    public bool OnlyMechanitorsMechs;
-    public List<string>? AllowedMechanoids;
+    /// <summary>Every mechanoid may pass.</summary>
+    public required bool Any;
 
-    public MechanoidDoor(bool any, bool onlyMechanitorsMechs, List<string>? allowedMechanoids)
+    /// <summary>Mechanoids whose overseer may pass as a colonist.</summary>
+    public bool OnlyMechanitorsMechs;
+
+    /// <summary>Mechanoid kinds (<see cref="PawnKindDef" /> names) that may pass.</summary>
+    public List<string>? AllowedMechanoids = [];
+
+    public MechanoidDoor()
     {
-        Any = any;
-        OnlyMechanitorsMechs = onlyMechanitorsMechs;
-        AllowedMechanoids = allowedMechanoids ?? [];
     }
 
-    public MechanoidDoor(MechanoidDoor copy) : this(copy.Any, copy.OnlyMechanitorsMechs,
-        copy.AllowedMechanoids is not null ? [.. copy.AllowedMechanoids] : [])
+    /// <summary>A copy with its own <see cref="AllowedMechanoids" /> list.</summary>
+    [SetsRequiredMembers]
+    public MechanoidDoor(MechanoidDoor copy)
     {
+        Any = copy.Any;
+        OnlyMechanitorsMechs = copy.OnlyMechanitorsMechs;
+        AllowedMechanoids = copy.AllowedMechanoids is not null ? [.. copy.AllowedMechanoids] : [];
     }
 
     public void EnsureInitialized()
@@ -192,21 +231,31 @@ public struct MechanoidDoor : IEquatable<MechanoidDoor>, IMarkdown
     }
 }
 
+/// <summary>
+///   Which animals may pass. Built with an object initializer, e.g. <c>new AnimalDoor { Allowed = true, OnlyPets = true }</c>.
+///   Fields, not properties: they are passed by <c>ref</c>, as in <see cref="DoorAllowed" />.
+/// </summary>
 public struct AnimalDoor : IEquatable<AnimalDoor>, IMarkdown
 {
-    public bool Allowed;
+    /// <summary>Animals may pass at all.</summary>
+    public required bool Allowed;
+
+    /// <summary>A pet door: only the door faction's small animals may pass (<c>LockUtility.MaxPetSize</c>).</summary>
     public bool OnlyPets;
+
+    /// <summary>A pen gate: animals that stay in pens (roamers) may not pass, as with vanilla fence gates.</summary>
     public bool PensDoor;
 
-    public AnimalDoor(bool allowed, bool onlyPets, bool pensDoor)
+    public AnimalDoor()
     {
-        Allowed = allowed;
-        OnlyPets = onlyPets;
-        PensDoor = pensDoor;
     }
 
-    public AnimalDoor(AnimalDoor copy) : this(copy.Allowed, copy.OnlyPets, copy.PensDoor)
+    [SetsRequiredMembers]
+    public AnimalDoor(AnimalDoor copy)
     {
+        Allowed = copy.Allowed;
+        OnlyPets = copy.OnlyPets;
+        PensDoor = copy.PensDoor;
     }
 
     public bool Equals(AnimalDoor other)
@@ -281,29 +330,25 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     /// <summary>How much pawns avoid this door on their way somewhere. See <see cref="DoorPreferenceUtility" />.</summary>
     public DoorPreference Preference;
 
+    /// <summary>The settings of a new door: locked, but open to everyone of the colony and its allies.</summary>
     public static LockState DefaultConfiguration()
     {
-        return new LockState(LockMode.Allies, true, new AnimalDoor(true, false, false),
-            new DoorAllowed(true, []), new DoorAllowed(true, []),
-            new DoorAllowed(false, []), new MechanoidDoor(true, false, []));
-    }
-
-    public LockState(LockMode mode, bool locked, AnimalDoor animalDoor, DoorAllowed colonistDoor,
-        DoorAllowed slaveAllowed, DoorAllowed prisonerDoor, MechanoidDoor mechanoidDoor, bool letTrappedOut = true,
-        bool letTrappedHostilesOut = false, bool emergencyAccess = true, bool draftedIgnoreLock = true, bool allowDesignatedWork = true)
-    {
-        AllowDesignatedWork = allowDesignatedWork;
-        EmergencyAccess = emergencyAccess;
-        DraftedIgnoreLock = draftedIgnoreLock;
-        LetTrappedOut = letTrappedOut;
-        LetTrappedHostilesOut = letTrappedHostilesOut;
-        Mode = mode;
-        Locked = locked;
-        AnimalDoor = animalDoor;
-        ColonistDoor = colonistDoor;
-        SlaveAllowed = slaveAllowed;
-        PrisonerDoor = prisonerDoor;
-        MechanoidDoor = mechanoidDoor;
+        return new LockState
+        {
+            Mode = LockMode.Allies,
+            Locked = true,
+            AnimalDoor = new AnimalDoor { Allowed = true },
+            ColonistDoor = new DoorAllowed { Any = true },
+            SlaveAllowed = new DoorAllowed { Any = true },
+            PrisonerDoor = new DoorAllowed { Any = false },
+            MechanoidDoor = new MechanoidDoor { Any = true },
+            LetTrappedOut = true,
+            LetTrappedHostilesOut = false,
+            EmergencyAccess = true,
+            DraftedIgnoreLock = true,
+            AllowDesignatedWork = true,
+            Preference = default
+        };
     }
 
     public bool Private => !ColonistDoor.Any;
@@ -488,6 +533,7 @@ public struct LockState : IEquatable<LockState>, IMarkdown
 
         Scribe_Values.Look(ref ColonistDoor.Any, $"{ScribePrefix.LockData}AnyColonist_{postfix}", true);
         Scribe_Values.Look(ref ColonistDoor.RoomOwners, $"{ScribePrefix.LockData}ColonistRoomOwners_{postfix}");
+        Scribe_Values.Look(ref ColonistDoor.Wardens, $"{ScribePrefix.LockData}ColonistWardens_{postfix}");
         LookPawns(ref ColonistDoor.AllowedPawns, $"{ScribePrefix.LockData}Owners_{postfix}");
 
         Scribe_Values.Look(ref MechanoidDoor.Any, $"{ScribePrefix.LockData}AnyMech_{postfix}", true);

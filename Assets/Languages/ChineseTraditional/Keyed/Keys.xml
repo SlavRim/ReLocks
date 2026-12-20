@@ -304,8 +304,18 @@
   <Locks_RoomOwnersPerDoor>每扇門使用各自房間的擁有者。</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
   <Locks_RoomOwnersExtra>另外允許：</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>獄卒</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>只有被分配了監管工作的殖民者可以通行，另加列表中勾選的人。以工作分頁為準：分配或取消監管工作會改變誰能進入。</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>目前獄卒: {0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>此地圖上沒有殖民者從事監管工作。</Locks_WardensNone>
   <!-- EN: Colonists: room owners -->
   <Locks_RoomOwnersColonist>殖民者：房間擁有者</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>殖民者: 獄卒</Locks_WardensColonist>
   <!-- EN: Slaves: room owners -->
   <Locks_RoomOwnersSlave>奴隸：房間擁有者</Locks_RoomOwnersSlave>
 
@@ -419,6 +429,8 @@
   <Locks_NoCandidates>地圖上沒有此群體的成員。</Locks_NoCandidates>
   <!-- EN: (room owner) -->
   <Locks_RoomOwnerTag>（房間擁有者）</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>（獄卒）</Locks_WardenTag>
   <!-- EN: (dead) -->
   <Locks_DeadTag>（已死亡）</Locks_DeadTag>
   <!-- EN: Everyone in this group may pass. -->

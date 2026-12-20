@@ -6,7 +6,8 @@ namespace Locks;
 ///   Opens a locked door to the colony's workers while a room next to it has work the colony ordered: repairs,
 ///   broken-down machines, construction, and designations such as deconstruct, mine or cut. Only pawns that do that
 ///   kind of work get in, so a cook doesn't get into a bedroom because its door was ordered to be repaired. A patient
-///   who needs tending, feeding or surgery counts as work for doctors. Direct orders from the player count too, see
+///   who needs tending, feeding or surgery counts as work for doctors, and a slave marked for imprisonment as work for
+///   wardens (where the slave is, and rooms with a prison bed). Direct orders from the player count too, see
 ///   <see cref="PlayerOrders" />. Each door has a setting for it,
 ///   <see cref="LockState.AllowDesignatedWork" /> (on by default).
 ///   The work is worked out in door ticks on the main thread, so every Multiplayer client gets the same result.
@@ -219,6 +220,34 @@ public class DesignatedWork
             {
                 Add(doctor);
                 break;
+            }
+        }
+
+        // A slave the player marked for imprisonment: wardens fetch them and take them to a prison bed.
+        var warden = WorkTypeDefOf.Warden;
+        if (!types.Contains(warden) && ModsConfig.IdeologyActive)
+        {
+            var anyToImprison = false;
+            foreach (var slave in map.mapPawns.SlavesOfColonySpawned)
+            {
+                if (slave.guest?.slaveInteractionMode != SlaveInteractionModeDefOf.Imprison)
+                {
+                    continue;
+                }
+
+                anyToImprison = true;
+                if (InRooms(slave))
+                {
+                    Add(warden);
+                    break;
+                }
+            }
+
+            if (anyToImprison && !types.Contains(warden) &&
+                map.listerBuildings.AllBuildingsColonistOfClass<Building_Bed>()
+                    .Any(bed => bed.ForPrisoners && bed.Faction == faction && InRooms(bed)))
+            {
+                Add(warden);
             }
         }
 

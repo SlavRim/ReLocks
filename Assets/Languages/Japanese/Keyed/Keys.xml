@@ -304,8 +304,18 @@
   <Locks_RoomOwnersPerDoor>各ドアはそれぞれの部屋の所有者を使います.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
   <Locks_RoomOwnersExtra>ほかに許可：</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>看守</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>看守の作業を割り当てられた入植者と,リストでチェックした者だけが通れます.作業タブに従うので,看守の作業の割り当てを変えると通れる人も変わります.</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>現在の看守：{0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>このマップに看守の作業をする入植者はいません.</Locks_WardensNone>
   <!-- EN: Colonists: room owners -->
   <Locks_RoomOwnersColonist>入植者：部屋の所有者</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>入植者：看守</Locks_WardensColonist>
   <!-- EN: Slaves: room owners -->
   <Locks_RoomOwnersSlave>奴隷：部屋の所有者</Locks_RoomOwnersSlave>
 
@@ -419,6 +429,8 @@
   <Locks_NoCandidates>このグループの者はマップにいません.</Locks_NoCandidates>
   <!-- EN: (room owner) -->
   <Locks_RoomOwnerTag>(部屋の所有者)</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>(看守)</Locks_WardenTag>
   <!-- EN: (dead) -->
   <Locks_DeadTag>(死亡)</Locks_DeadTag>
   <!-- EN: Everyone in this group may pass. -->
