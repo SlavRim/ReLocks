@@ -77,5 +77,5 @@ Original authors: Avius, Hazzer
 Original translations: Erazil (French), Dango (Chinese), StoneNimRod (Italian)
 
 - [Original mod](https://steamcommunity.com/sharedfiles/filedetails/?id=1157085076)
-- [Source code](https://github.com/SlavRim/ReLock)
+- [Source code](https://github.com/SlavRim/ReLocks)
 <!-- DESCRIPTION:END -->
