@@ -68,7 +68,7 @@ Locks is fully translated into:
 
 The mod follows the game's language setting. With any other language, it shows English.
 
-Spotted a mistake or want to add a language? Each translated line in `Languages/<Language>/Keyed/Keys.xml` has the English text it was translated from right above it. Corrections and new languages are welcome as issues or pull requests on [GitHub](https://github.com/SlavRim/ReLock).
+Spotted a mistake or want to add a language? Each translated line in `Languages/<Language>/Keyed/Keys.xml` has the English text it was translated from right above it. Corrections and new languages are welcome as issues or pull requests on [GitHub](https://github.com/SlavRim/ReLocks).
 
 ## Credits
 
