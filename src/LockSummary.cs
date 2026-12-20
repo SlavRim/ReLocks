@@ -203,6 +203,24 @@ public static class LockSummary
                 Translations.LetTrappedHostilesOutDescription.Translate()));
         }
 
+        if (state.Locked && !state.EmergencyAccess)
+        {
+            lines.Add(new SummaryLine(LockPage.General, Translations.NoEmergencyAccess.Translate(),
+                Translations.EmergencyAccessDescription.Translate()));
+        }
+
+        if (state.Locked && !state.DraftedIgnoreLock)
+        {
+            lines.Add(new SummaryLine(LockPage.General, Translations.DraftedFollowLock.Translate(),
+                Translations.DraftedIgnoreLockDescription.Translate()));
+        }
+
+        if (state.Locked && !state.AllowDesignatedWork)
+        {
+            lines.Add(new SummaryLine(LockPage.General, Translations.NoDesignatedWork.Translate(),
+                Translations.AllowDesignatedWorkDescription.Translate()));
+        }
+
         if (state.Preference != DoorPreference.Normal)
         {
             lines.Add(new SummaryLine(LockPage.General,

@@ -41,6 +41,9 @@ This addon adds a new locking door system.
 • Doors can exclude visitors (wanna lock some traders?).
 • Pet doors for small animals can now be added to doors.
 • Pawns that slip through a door held open for someone else (pets, visitors, colonists...) can walk back out, and anyone stuck in a room they can't leave by any door is let out (prisoners, slaves and penned animals stay in). On by default, switchable per door ("Let trapped pawns out"). Hostiles have their own per-door setting ("Let trapped hostiles out"), off by default so they stay locked in.
+• Doors open to colonists and slaves in an emergency: a fire behind the door, or someone downed outside a bed who needs to be rescued. On by default, switchable per door ("Open in emergencies").
+• Drafted pawns of the colony (colonists, slaves, mechs) ignore the lock. On by default, switchable per door ("Drafted pawns ignore the lock").
+• Workers get through to do ordered work in a room behind the door: repairs, broken-down machines, construction and designations such as deconstruct, mine or cut. Only pawns assigned to that kind of work get in. On by default, switchable per door ("Open for ordered work").
 • Doors can be made less preferable for passing by ("Path preference": Normal, Avoid, Strongly avoid, Last resort). Pawns walk around an avoided door when the other way is not much longer (about 10 cells for Avoid, 40 for Strongly avoid), and use a "Last resort" door only when there is no other way or it is a very long detour. The door still opens as usual, and hostile pawns ignore the setting. It takes effect at once, no colonist has to visit the door; set it from the selector next to the title of the <b>Lock</b> tab or in the door's settings.
 • Doors can be assigned to colonists (you can simply restrict rooms to specific colonists without an allowed area manager).
 • New flicking job: locking/unlocking doors. It has a higher priority than the normal flicking job ("Flicking" doors is needed).

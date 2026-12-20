@@ -1,0 +1,241 @@
+using System.Text;
+
+namespace Locks;
+
+/// <summary>
+///   Opens a locked door to the colony's workers while a room next to it has work the colony ordered: repairs,
+///   broken-down machines, construction, and designations such as deconstruct, mine or cut. Only pawns that do that
+///   kind of work get in, so a cook doesn't get into a bedroom because its door was ordered to be repaired. Each door
+///   has a setting for it, <see cref="LockState.AllowDesignatedWork" /> (on by default).
+///   The work is worked out in door ticks on the main thread, so every Multiplayer client gets the same result.
+///   Path finding reads it, possibly off the main thread, so every change swaps in a new list.
+/// </summary>
+public class DesignatedWork
+{
+    private const int RefreshInterval = 250;
+
+    private static readonly List<WorkTypeDef> NoWork = [];
+
+    /// <summary>Designations that are no work, only a note for the player.</summary>
+    private static readonly HashSet<string> NotWork = ["Plan"];
+
+    /// <summary>The work type of each known designation. For any other one, every worker may go in.</summary>
+    private static readonly Dictionary<string, string> WorkTypeOfDesignation = new()
+    {
+        ["Deconstruct"] = "Construction",
+        ["Uninstall"] = "Construction",
+        ["SmoothFloor"] = "Construction",
+        ["SmoothWall"] = "Construction",
+        ["RemoveFloor"] = "Construction",
+        ["RemoveBridge"] = "Construction",
+        ["RemoveFoundation"] = "Construction",
+        ["FillIn"] = "Construction",
+        ["RemovePaintFloor"] = "Construction",
+        ["RemovePaintBuilding"] = "Construction",
+        ["PaintFloor"] = "Construction",
+        ["PaintBuilding"] = "Construction",
+        ["Mine"] = "Mining",
+        ["MineVein"] = "Mining",
+        ["CutPlant"] = "PlantCutting",
+        ["HarvestPlant"] = "PlantCutting",
+        ["ExtractTree"] = "PlantCutting",
+        ["Haul"] = "Hauling",
+        ["Strip"] = "Hauling",
+        ["Hunt"] = "Hunting",
+        ["Tame"] = "Handling",
+        ["Slaughter"] = "Handling",
+        ["ReleaseAnimalToWild"] = "Handling",
+        ["Flick"] = "BasicWorker",
+        ["Open"] = "BasicWorker",
+        ["EjectFuel"] = "BasicWorker",
+        ["ExtractSkull"] = "Doctor"
+    };
+
+    private List<WorkTypeDef> workTypes = NoWork;
+    private bool anyWorker;
+
+    /// <summary>Whether a room next to the door has ordered work, as of the last refresh.</summary>
+    public bool Active => anyWorker || workTypes.Count > 0;
+
+    /// <summary>Whether <paramref name="pawn" /> does any of the work waiting behind the door.</summary>
+    public bool WantsWorker(Pawn pawn)
+    {
+        if (anyWorker)
+        {
+            return true;
+        }
+
+        var settings = pawn.workSettings;
+        if (settings is null || !settings.EverWork)
+        {
+            return false;
+        }
+
+        var types = workTypes;
+        for (var i = 0; i < types.Count; i++)
+        {
+            if (settings.WorkIsActive(types[i]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    ///   Whether <paramref name="pawn" /> is one of the colony's workers: a colonist, slave or mechanoid of the
+    ///   door's faction that is in control of itself. The child lock of its group still applies.
+    /// </summary>
+    internal static bool IsWorker(ThingWithComps door, Pawn pawn, LockState respectedState, StringBuilder? builder)
+    {
+        if (EmergencyAccess.IsResponder(door, pawn, respectedState, builder))
+        {
+            return true;
+        }
+
+#if RW_1_4_OR_GREATER
+        return pawn.IsColonyMech && pawn.Faction == door.Faction && !pawn.InMentalState;
+#else
+        return false;
+#endif
+    }
+
+    internal void Tick(ThingWithComps door)
+    {
+        if (!door.Spawned || door.Map is not { } map)
+        {
+            return;
+        }
+
+        var data = LockUtility.GetData(door);
+        var enabled = data is not null &&
+                      (data.WantedState.AllowDesignatedWork || data.CurrentState.AllowDesignatedWork);
+
+        // Switching the setting off ends it right away; anything else waits for the next refresh.
+        if (enabled && !door.IsHashIntervalTick(RefreshInterval))
+        {
+            return;
+        }
+
+        var types = new List<WorkTypeDef>();
+        var any = false;
+        if (enabled)
+        {
+            Collect(door, map, types, ref any);
+        }
+
+        if (any == anyWorker && LockUtility.Equals(types, workTypes))
+        {
+            return;
+        }
+
+        workTypes = types.Count == 0 ? NoWork : types;
+        anyWorker = any;
+
+        // Who may pass changed, so cached paths through the door are stale.
+        map.reachability.ClearCache();
+    }
+
+    private static void Collect(ThingWithComps door, Map map, List<WorkTypeDef> types, ref bool any)
+    {
+        var rooms = EmergencyAccess.AdjacentRooms(door, map);
+        if (rooms.Count == 0)
+        {
+            return;
+        }
+
+        bool InRooms(Thing thing)
+        {
+            return thing.Spawned && thing.Position.GetRoom(map) is { } room && rooms.Contains(room);
+        }
+
+        void Add(WorkTypeDef? type)
+        {
+            if (type is not null && !types.Contains(type))
+            {
+                types.Add(type);
+            }
+        }
+
+        var construction = WorkTypeDefOf.Construction;
+        var faction = door.Faction;
+
+        // Repairs: the colony only repairs in its home area.
+        if (!types.Contains(construction))
+        {
+            var home = map.areaManager.Home;
+            foreach (var building in map.listerBuildingsRepairable.RepairableBuildings(faction))
+            {
+                if (home[building.Position] && InRooms(building))
+                {
+                    Add(construction);
+                    break;
+                }
+            }
+        }
+
+        if (!types.Contains(construction) && map.GetComponent<BreakdownManager>() is { } breakdowns)
+        {
+            if (breakdowns.brokenDownThings.Any(thing => thing.Faction == faction && InRooms(thing)))
+            {
+                Add(construction);
+            }
+        }
+
+        if (!types.Contains(construction) &&
+            (map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Any(thing =>
+                 thing.Faction == faction && InRooms(thing)) ||
+             map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame).Any(thing =>
+                 thing.Faction == faction && InRooms(thing))))
+        {
+            Add(construction);
+        }
+
+#if RW_1_4_OR_GREATER
+        var designations = map.designationManager.AllDesignations;
+#else
+        var designations = map.designationManager.allDesignations;
+#endif
+        foreach (var designation in designations)
+        {
+            var target = designation.target;
+            var cell = target.HasThing ? target.Thing is { Spawned: true } thing ? thing.Position : IntVec3.Invalid
+                : target.Cell;
+            if (!cell.IsValid || !cell.InBounds(map) || cell.GetRoom(map) is not { } room || !rooms.Contains(room))
+            {
+                continue;
+            }
+
+            if (NotWork.Contains(designation.def.defName))
+            {
+                continue;
+            }
+
+            if (designation.def == LockUtility.DesDef)
+            {
+                if (LockUtility.WorkType is { } lockWork)
+                {
+                    Add(lockWork);
+                }
+                else
+                {
+                    any = true;
+                }
+
+                continue;
+            }
+
+            if (WorkTypeOfDesignation.TryGetValue(designation.def.defName, out var workTypeName) &&
+                DefDatabase<WorkTypeDef>.GetNamedSilentFail(workTypeName) is { } workType)
+            {
+                Add(workType);
+            }
+            else
+            {
+                // A designation from another mod: whoever does it may go in.
+                any = true;
+            }
+        }
+    }
+}

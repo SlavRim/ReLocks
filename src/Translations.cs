@@ -43,6 +43,8 @@ internal static class Translations
     public const string StateLocked = "Locks_StateLocked";
     public const string StateUnlocked = "Locks_StateUnlocked";
     public const string LinkedWith = "Locks_LinkedWith";
+    public const string EmergencyActive = "Locks_EmergencyActive";
+    public const string DesignatedWorkActive = "Locks_DesignatedWorkActive";
     #endregion
 
     #region Pending changes
@@ -93,6 +95,15 @@ internal static class Translations
     public const string LetTrappedHostilesOut = "Locks_LetTrappedHostilesOut";
     public const string LetTrappedHostilesOutDescription = "Locks_LetTrappedHostilesOutDesc";
     public const string TrappedHostilesLetOut = "Locks_TrappedHostilesLetOut";
+    public const string EmergencyAccess = "Locks_EmergencyAccess";
+    public const string EmergencyAccessDescription = "Locks_EmergencyAccessDesc";
+    public const string NoEmergencyAccess = "Locks_NoEmergencyAccess";
+    public const string DraftedIgnoreLock = "Locks_DraftedIgnoreLock";
+    public const string DraftedIgnoreLockDescription = "Locks_DraftedIgnoreLockDesc";
+    public const string DraftedFollowLock = "Locks_DraftedFollowLock";
+    public const string AllowDesignatedWork = "Locks_AllowDesignatedWork";
+    public const string AllowDesignatedWorkDescription = "Locks_AllowDesignatedWorkDesc";
+    public const string NoDesignatedWork = "Locks_NoDesignatedWork";
     public const string Preference = "Locks_PathPreference";
     public const string PreferenceDescription = "Locks_PathPreferenceDesc";
     public const string PreferenceSummary = "Locks_PathPreferenceSummary";

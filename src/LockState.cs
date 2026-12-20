@@ -263,6 +263,21 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     /// <summary>The same as <see cref="LetTrappedOut" />, for pawns hostile to the door. Off by default.</summary>
     public bool LetTrappedHostilesOut;
 
+    /// <summary>
+    ///   Colonists and slaves may pass while a room next to the door has a fire or someone downed to rescue. See
+    ///   <see cref="Locks.EmergencyAccess" />. On by default.
+    /// </summary>
+    public bool EmergencyAccess;
+
+    /// <summary>Drafted pawns of the door's faction pass whatever the other settings. On by default.</summary>
+    public bool DraftedIgnoreLock;
+
+    /// <summary>
+    ///   The colony's workers may pass to do ordered work (repairs, designations...) in a room next to the door. See
+    ///   <see cref="DesignatedWork" />. On by default.
+    /// </summary>
+    public bool AllowDesignatedWork;
+
     /// <summary>How much pawns avoid this door on their way somewhere. See <see cref="DoorPreferenceUtility" />.</summary>
     public DoorPreference Preference;
 
@@ -275,8 +290,11 @@ public struct LockState : IEquatable<LockState>, IMarkdown
 
     public LockState(LockMode mode, bool locked, AnimalDoor animalDoor, DoorAllowed colonistDoor,
         DoorAllowed slaveAllowed, DoorAllowed prisonerDoor, MechanoidDoor mechanoidDoor, bool letTrappedOut = true,
-        bool letTrappedHostilesOut = false)
+        bool letTrappedHostilesOut = false, bool emergencyAccess = true, bool draftedIgnoreLock = true, bool allowDesignatedWork = true)
     {
+        AllowDesignatedWork = allowDesignatedWork;
+        EmergencyAccess = emergencyAccess;
+        DraftedIgnoreLock = draftedIgnoreLock;
         LetTrappedOut = letTrappedOut;
         LetTrappedHostilesOut = letTrappedHostilesOut;
         Mode = mode;
@@ -315,6 +333,9 @@ public struct LockState : IEquatable<LockState>, IMarkdown
         Locked = copy.Locked;
         LetTrappedOut = copy.LetTrappedOut;
         LetTrappedHostilesOut = copy.LetTrappedHostilesOut;
+        EmergencyAccess = copy.EmergencyAccess;
+        DraftedIgnoreLock = copy.DraftedIgnoreLock;
+        AllowDesignatedWork = copy.AllowDesignatedWork;
         Preference = copy.Preference;
 
         ColonistDoor = new DoorAllowed(copy.ColonistDoor);
@@ -335,7 +356,9 @@ public struct LockState : IEquatable<LockState>, IMarkdown
     public bool Equals(LockState other)
     {
         return Mode == other.Mode && Locked == other.Locked && LetTrappedOut == other.LetTrappedOut &&
-               LetTrappedHostilesOut == other.LetTrappedHostilesOut && Preference == other.Preference &&
+               LetTrappedHostilesOut == other.LetTrappedHostilesOut && EmergencyAccess == other.EmergencyAccess &&
+               DraftedIgnoreLock == other.DraftedIgnoreLock && AllowDesignatedWork == other.AllowDesignatedWork &&
+               Preference == other.Preference &&
                AnimalDoor.Equals(other.AnimalDoor) && MechanoidDoor.Equals(other.MechanoidDoor) &&
                ColonistDoor.Equals(other.ColonistDoor) && SlaveAllowed.Equals(other.SlaveAllowed) &&
                PrisonerDoor.Equals(other.PrisonerDoor);
@@ -354,6 +377,9 @@ public struct LockState : IEquatable<LockState>, IMarkdown
             hashCode = (hashCode * 397) ^ Locked.GetHashCode();
             hashCode = (hashCode * 397) ^ LetTrappedOut.GetHashCode();
             hashCode = (hashCode * 397) ^ LetTrappedHostilesOut.GetHashCode();
+            hashCode = (hashCode * 397) ^ EmergencyAccess.GetHashCode();
+            hashCode = (hashCode * 397) ^ DraftedIgnoreLock.GetHashCode();
+            hashCode = (hashCode * 397) ^ AllowDesignatedWork.GetHashCode();
             hashCode = (hashCode * 397) ^ (int)Preference;
             hashCode = (hashCode * 397) ^ AnimalDoor.GetHashCode();
             hashCode = (hashCode * 397) ^ MechanoidDoor.GetHashCode();
@@ -383,6 +409,9 @@ public struct LockState : IEquatable<LockState>, IMarkdown
         builder.AppendLine($"|Locked|{Locked}|");
         builder.AppendLine($"|LetTrappedOut|{LetTrappedOut}|");
         builder.AppendLine($"|LetTrappedHostilesOut|{LetTrappedHostilesOut}|");
+        builder.AppendLine($"|EmergencyAccess|{EmergencyAccess}|");
+        builder.AppendLine($"|DraftedIgnoreLock|{DraftedIgnoreLock}|");
+        builder.AppendLine($"|AllowDesignatedWork|{AllowDesignatedWork}|");
         builder.AppendLine($"|Preference|{Preference}|");
         builder.AppendLine("### AnimalDoor");
         builder.Append(AnimalDoor.ToMarkdown());
@@ -422,6 +451,12 @@ public struct LockState : IEquatable<LockState>, IMarkdown
         Scribe_Values.Look(ref LetTrappedOut, $"{ScribePrefix.LockData}{nameof(LetTrappedOut)}_{postfix}", true);
         Scribe_Values.Look(ref LetTrappedHostilesOut,
             $"{ScribePrefix.LockData}{nameof(LetTrappedHostilesOut)}_{postfix}");
+        Scribe_Values.Look(ref EmergencyAccess, $"{ScribePrefix.LockData}{nameof(EmergencyAccess)}_{postfix}",
+            true);
+        Scribe_Values.Look(ref DraftedIgnoreLock, $"{ScribePrefix.LockData}{nameof(DraftedIgnoreLock)}_{postfix}",
+            true);
+        Scribe_Values.Look(ref AllowDesignatedWork,
+            $"{ScribePrefix.LockData}{nameof(AllowDesignatedWork)}_{postfix}", true);
         Scribe_Values.Look(ref Preference, $"{ScribePrefix.LockData}{nameof(Preference)}_{postfix}");
 
         // Saves before the split had one child lock for everyone; it becomes the default of both groups.

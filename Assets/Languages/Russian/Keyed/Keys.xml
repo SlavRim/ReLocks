@@ -54,6 +54,24 @@
   <Locks_LetTrappedHostilesOutDesc>Если включено, враждебные персонажи (налётчики, агрессивные животные, поселенцы в ярости), проскочившие в открытую дверь, тоже могут выйти через неё обратно. Оставьте выключенным, чтобы держать их взаперти.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Проскочившие внутрь враги могут выйти</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>Открывать при ЧП</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>Если включено, поселенцы и рабы могут проходить, пока в комнате за дверью пожар или там вне кровати лежит обездвиженный, которого нужно спасти, независимо от остальных настроек. Дети, которых не пускает защита от детей, остаются снаружи, как и пленники, гости и животные.</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>Остаётся запертой при ЧП</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>В боевом режиме замок не действует</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>Если включено, персонажи колонии в боевом режиме (поселенцы, рабы, механоиды) могут проходить независимо от остальных настроек, включая защиту от детей.</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>В боевом режиме замок действует</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>Открывать для назначенных работ</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Если включено, работники колонии (поселенцы, рабы, механоиды) могут проходить, чтобы выполнить работу, назначенную в комнате за дверью: чинить повреждённые и сломанные вещи, строить, разбирать сооружения, добывать, рубить растения и выполнять другие пометки. Внутрь попадут только те, кому назначен такой вид работы; защита от детей продолжает действовать.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>Остаётся запертой для назначенных работ</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
   <Locks_PathPreference>Предпочтение маршрута</Locks_PathPreference>
   <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
@@ -265,6 +283,10 @@
   <Locks_SelectLinkedDesc>Выбрать все двери, чьи настройки замка связаны с этой.</Locks_SelectLinkedDesc>
   <!-- EN: Settings linked with {0} other doors -->
   <Locks_LinkedWith>Настройки связаны с другими дверями: {0}</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>ЧП за дверью: открыта для поселенцев</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>За дверью есть работа: открыта для работников</Locks_DesignatedWorkActive>
   <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
   <Locks_LinkedTabDesc>Изменения здесь, включая запирание и отпирание, применяются и к связанным дверям. Персонаж применяет их у каждой двери.</Locks_LinkedTabDesc>
   <!-- EN: (+{0} linked) -->

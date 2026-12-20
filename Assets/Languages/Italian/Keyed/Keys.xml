@@ -54,6 +54,24 @@
   <Locks_LetTrappedHostilesOutDesc>Se attivo, anche i personaggi ostili (predoni, animali assetati di sangue, coloni in preda alla furia) che passano di nascosto dalla porta aperta possono usarla per tornare fuori. Lascialo disattivo per tenerli chiusi dentro.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Gli ostili entrati di nascosto possono uscire</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>Apri in caso di emergenza</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>Se attivo, coloni e schiavi possono passare finché una stanza dietro la porta è in fiamme o c'è qualcuno inabile fuori da un letto da soccorrere, qualunque siano le altre impostazioni. I bambini tenuti fuori dalla sicura per bambini restano fuori, come anche prigionieri, visitatori e animali.</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>Resta chiusa nelle emergenze</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>I personaggi mobilitati ignorano la serratura</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>Se attivo, i personaggi mobilitati della colonia (coloni, schiavi, mechanoidi) possono passare qualunque siano le altre impostazioni, sicura per bambini compresa.</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>I personaggi mobilitati rispettano la serratura</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>Apri per i lavori ordinati</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Se attivo, i lavoratori della colonia (coloni, schiavi, mechanoidi) possono passare per svolgere i lavori ordinati in una stanza dietro la porta: riparare oggetti danneggiati o guasti, costruire, smantellare, scavare, tagliare piante e altre designazioni. Entrano solo i personaggi assegnati a quel tipo di lavoro, e la sicura per bambini vale comunque.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>Resta chiusa per i lavori ordinati</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
   <Locks_PathPreference>Preferenza di percorso</Locks_PathPreference>
   <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
@@ -265,6 +283,10 @@
   <Locks_SelectLinkedDesc>Seleziona tutte le porte le cui impostazioni della serratura sono collegate a questa.</Locks_SelectLinkedDesc>
   <!-- EN: Settings linked with {0} other doors -->
   <Locks_LinkedWith>Impostazioni collegate con altre {0} porte</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>Emergenza dietro la porta: aperta ai coloni</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>Lavoro da fare dietro la porta: aperta ai lavoratori</Locks_DesignatedWorkActive>
   <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
   <Locks_LinkedTabDesc>Le modifiche fatte qui, compresi chiusura e apertura, valgono anche per le porte collegate. Un personaggio le applica a ogni porta.</Locks_LinkedTabDesc>
   <!-- EN: (+{0} linked) -->

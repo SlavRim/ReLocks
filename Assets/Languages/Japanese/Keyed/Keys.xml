@@ -54,6 +54,24 @@
   <Locks_LetTrappedHostilesOutDesc>有効にすると,開いたドアから紛れ込んだ敵対する人物(襲撃者,殺人鬼化した動物,狂暴化した入植者)も,このドアを使って外へ戻れます.閉じ込めておくには無効のままにしてください.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>紛れ込んだ敵は外へ戻れる</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>緊急時に開放</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>有効にすると,ドアの向こうの部屋で火災が起きているか,ベッドの外で意識不明になり救助が必要な人がいる間,ほかの設定にかかわらず入植者と奴隷が通れます.チャイルドロックで止められた子供は入れず,囚人,訪問者,動物も入れません.</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>緊急時も施錠したまま</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>徴兵中の人物は鍵を無視</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>有効にすると,コロニーの徴兵中の人物(入植者,奴隷,メカノイド)は,チャイルドロックを含むほかの設定にかかわらず通れます.</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>徴兵中の人物も鍵に従う</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>指示された作業のために開放</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>有効にすると,コロニーの作業者(入植者,奴隷,メカノイド)は,ドアの向こうの部屋で指示された作業のために通れます:壊れた物や故障した物の修理,建築,解体,採掘,植物の伐採,その他の指示.その作業を割り当てられた人物だけが入れ,チャイルドロックは引き続き有効です.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>指示された作業でも施錠したまま</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
   <Locks_PathPreference>経路の優先度</Locks_PathPreference>
   <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
@@ -265,6 +283,10 @@
   <Locks_SelectLinkedDesc>このドアと錠の設定がリンクされているドアをすべて選択します.</Locks_SelectLinkedDesc>
   <!-- EN: Settings linked with {0} other doors -->
   <Locks_LinkedWith>ほかのドア{0}枚と設定をリンク中</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>ドアの向こうで緊急事態:入植者に開放中</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>ドアの向こうに作業あり:作業者に開放中</Locks_DesignatedWorkActive>
   <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
   <Locks_LinkedTabDesc>ここでの変更は,施錠と解錠も含め,リンクされたドアにも適用されます.人物が各ドアで反映させます.</Locks_LinkedTabDesc>
   <!-- EN: (+{0} linked) -->

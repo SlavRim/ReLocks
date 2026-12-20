@@ -151,13 +151,35 @@ public static class LockUtility
         var respectedState = GetRespectedState(door, pawn, data);
 
         // Got in while the door stood open for someone else (or an animal sent out of a room it can't leave).
-        var exitPass = useExitPasses
-            ? door.GetComp<CompLock>()?.ExitPasses.PassFor(pawn) ?? ExitPassKind.None
-            : ExitPassKind.None;
+        var comp = door.GetComp<CompLock>();
+        var exitPass = useExitPasses ? comp?.ExitPasses.PassFor(pawn) ?? ExitPassKind.None : ExitPassKind.None;
         if ((exitPass == ExitPassKind.Friendly && respectedState.LetTrappedOut) ||
             (exitPass == ExitPassKind.Hostile && respectedState.LetTrappedHostilesOut))
         {
             builder?.AppendLine($"Pawn has an exit pass for this door ({exitPass})");
+            return true;
+        }
+
+        if (respectedState.DraftedIgnoreLock && pawn.Drafted && pawn.Faction is not null &&
+            pawn.Faction == door.Faction)
+        {
+            builder?.AppendLine("Drafted pawn of the door's faction ignores the lock");
+            return true;
+        }
+
+        // A fire or someone to rescue behind the door: the colony's own people may go in.
+        if (respectedState.EmergencyAccess && (comp?.Emergency.Active ?? false) &&
+            EmergencyAccess.IsResponder(door, pawn, respectedState, builder))
+        {
+            builder?.AppendLine("Emergency in a room next to the door, pawn may respond");
+            return true;
+        }
+
+        // Ordered work behind the door: the workers who do it may go in.
+        if (respectedState.AllowDesignatedWork && comp is not null && comp.DesignatedWork.Active &&
+            DesignatedWork.IsWorker(door, pawn, respectedState, builder) && comp.DesignatedWork.WantsWorker(pawn))
+        {
+            builder?.AppendLine("Ordered work in a room next to the door, pawn does that work");
             return true;
         }
 

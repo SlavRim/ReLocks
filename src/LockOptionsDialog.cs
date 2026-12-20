@@ -41,6 +41,8 @@ public class LockOptionsDialog : Window
     private MechMode mechMode;
     private List<PawnKindDef>? mechKinds;
     private Vector2 scrollPosition;
+    private Vector2 generalScrollPosition;
+    private float generalHeight;
 
     private List<Pawn>? cachedRoomOwners;
     private float roomOwnersCachedAt = float.MinValue;
@@ -269,7 +271,20 @@ public class LockOptionsDialog : Window
         }
     }
 
+    /// <summary>The General page in a scroll view: it has more rows than fit once the summary gets long.</summary>
     private void DrawGeneral(Rect body)
+    {
+        // The height is known only after drawing, so the last frame's height sizes the view.
+        var scrolls = generalHeight > body.height + 1f;
+        var viewRect = new Rect(0f, 0f, scrolls ? body.width - 16f : body.width,
+            Mathf.Max(generalHeight, body.height));
+        Widgets.BeginScrollView(body, ref generalScrollPosition, viewRect);
+        generalHeight = DrawGeneralContent(viewRect, body.height);
+        Widgets.EndScrollView();
+    }
+
+    /// <returns>The height of the content.</returns>
+    private float DrawGeneralContent(Rect body, float visibleHeight)
     {
         var y = body.y;
         var lockedRect = new Rect(body.x, y, body.width, RowHeight);
@@ -296,6 +311,23 @@ public class LockOptionsDialog : Window
         Widgets.CheckboxLabeled(letHostilesOutRect, Translations.LetTrappedHostilesOut.Translate(),
             ref lockData.LetTrappedHostilesOut);
         TooltipHandler.TipRegion(letHostilesOutRect, Translations.LetTrappedHostilesOutDescription.Translate());
+        y += RowHeight;
+
+        var emergencyRect = new Rect(body.x, y, body.width, RowHeight);
+        Widgets.CheckboxLabeled(emergencyRect, Translations.EmergencyAccess.Translate(), ref lockData.EmergencyAccess);
+        TooltipHandler.TipRegion(emergencyRect, Translations.EmergencyAccessDescription.Translate());
+        y += RowHeight;
+
+        var draftedRect = new Rect(body.x, y, body.width, RowHeight);
+        Widgets.CheckboxLabeled(draftedRect, Translations.DraftedIgnoreLock.Translate(),
+            ref lockData.DraftedIgnoreLock);
+        TooltipHandler.TipRegion(draftedRect, Translations.DraftedIgnoreLockDescription.Translate());
+        y += RowHeight;
+
+        var workRect = new Rect(body.x, y, body.width, RowHeight);
+        Widgets.CheckboxLabeled(workRect, Translations.AllowDesignatedWork.Translate(),
+            ref lockData.AllowDesignatedWork);
+        TooltipHandler.TipRegion(workRect, Translations.AllowDesignatedWorkDescription.Translate());
         y += RowHeight;
 
         var preferenceRect = new Rect(body.x, y, body.width, RowHeight);
@@ -352,12 +384,15 @@ public class LockOptionsDialog : Window
 
         notes.Add(new KeyValuePair<string, Color>(Translations.ApplyNote.Translate(), LockColors.Muted));
 
+        // Pinned to the bottom while everything fits, right after the summary once the page scrolls.
         var notesHeight = notes.Sum(note => Text.CalcHeight(note.Key, body.width) + 4f);
-        var notesY = Mathf.Max(y + Gap, body.yMax - notesHeight);
+        var notesY = Mathf.Max(y + Gap, body.y + visibleHeight - notesHeight);
         foreach (var note in notes)
         {
             notesY = DrawText(body.x, notesY, body.width, note.Key, note.Value) + 4f;
         }
+
+        return notesY - body.y;
     }
 
     private void DrawVisitorPage(Rect body)

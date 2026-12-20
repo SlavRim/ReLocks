@@ -54,6 +54,24 @@
   <Locks_LetTrappedHostilesOutDesc>Si activé, les pions hostiles (pillards, animaux en chasse à l'homme, colons en folie furieuse) qui se faufilent par la porte ouverte peuvent eux aussi l'utiliser pour ressortir. Laissez désactivé pour les garder enfermés.</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>Les hostiles qui se faufilent peuvent ressortir</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>Ouvrir en cas d'urgence</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>Si activé, les colons et les esclaves peuvent passer tant qu'une pièce derrière la porte est en feu ou qu'une personne à terre hors d'un lit doit y être secourue, quels que soient les autres réglages. Les enfants bloqués par la sécurité enfant restent dehors, tout comme les prisonniers, les visiteurs et les animaux.</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>Reste verrouillée en cas d'urgence</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>Les pions mobilisés ignorent le verrou</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>Si activé, les pions mobilisés de la colonie (colons, esclaves, mécanoïdes) peuvent passer quels que soient les autres réglages, sécurité enfant comprise.</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>Les pions mobilisés respectent le verrou</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>Ouvrir pour les travaux ordonnés</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Si activé, les travailleurs de la colonie (colons, esclaves, mécanoïdes) peuvent passer pour effectuer les travaux ordonnés dans une pièce derrière la porte : réparer les objets endommagés ou en panne, construire, démanteler, miner, couper des plantes et autres désignations. Seuls les pions affectés à ce type de travail entrent, et la sécurité enfant s'applique toujours.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>Reste verrouillée pour les travaux ordonnés</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
   <Locks_PathPreference>Préférence de passage</Locks_PathPreference>
   <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
@@ -265,6 +283,10 @@
   <Locks_SelectLinkedDesc>Sélectionner toutes les portes dont les réglages de serrure sont liés à celle-ci.</Locks_SelectLinkedDesc>
   <!-- EN: Settings linked with {0} other doors -->
   <Locks_LinkedWith>Réglages liés à {0} autres portes</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>Urgence derrière la porte : ouverte aux colons</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>Travail à faire derrière la porte : ouverte aux travailleurs</Locks_DesignatedWorkActive>
   <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
   <Locks_LinkedTabDesc>Les changements faits ici, verrouillage et déverrouillage compris, s'appliquent aussi aux portes liées. Un pion les applique à chaque porte.</Locks_LinkedTabDesc>
   <!-- EN: (+{0} linked) -->

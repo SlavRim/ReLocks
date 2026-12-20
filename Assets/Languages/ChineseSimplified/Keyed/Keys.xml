@@ -54,6 +54,24 @@
   <Locks_LetTrappedHostilesOutDesc>启用后，趁门打开时溜进来的敌对角色（袭击者、猎杀人类的动物、狂暴的殖民者）也可以通过此门再出去。保持禁用可以把他们关在里面。</Locks_LetTrappedHostilesOutDesc>
   <!-- EN: Hostiles that slip in can get back out -->
   <Locks_TrappedHostilesLetOut>溜进来的敌人可以出去</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>紧急情况时开放</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>启用后，当门后的房间起火，或有已倒地、不在床上且需要救援的人时，殖民者和奴隶可以通过，无论其他设置如何。被儿童锁拦住的儿童仍无法进入，囚犯、访客和动物也一样。</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>紧急情况时保持上锁</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>征召的角色无视门锁</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>启用后，殖民地被征召的角色（殖民者、奴隶、机械体）无论其他设置如何都可以通过，包括儿童锁。</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>征召的角色遵守门锁</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>为指派的工作开放</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>启用后，殖民地的工作者（殖民者、奴隶、机械体）可以通过，去门后的房间完成指派的工作：修理受损或故障的物品、建造、拆除、采矿、砍伐植物以及其他指令。只有被分配了该类工作的角色才能进入，儿童锁仍然有效。</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>指派的工作也保持上锁</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
   <Locks_PathPreference>路径偏好</Locks_PathPreference>
   <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
@@ -265,6 +283,10 @@
   <Locks_SelectLinkedDesc>选择所有与此门关联门锁设置的门。</Locks_SelectLinkedDesc>
   <!-- EN: Settings linked with {0} other doors -->
   <Locks_LinkedWith>设置已与另外{0}扇门关联</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>门后发生紧急情况：对殖民者开放</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>门后有工作：对工作者开放</Locks_DesignatedWorkActive>
   <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
   <Locks_LinkedTabDesc>在此处的修改（包括上锁和解锁）也会应用到关联的门。角色会到每扇门前执行变更。</Locks_LinkedTabDesc>
   <!-- EN: (+{0} linked) -->

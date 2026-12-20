@@ -22,6 +22,9 @@ public static class MultiplayerCompatibility
         sync.Bind(ref state.Locked);
         sync.Bind(ref state.LetTrappedOut);
         sync.Bind(ref state.LetTrappedHostilesOut);
+        sync.Bind(ref state.EmergencyAccess);
+        sync.Bind(ref state.DraftedIgnoreLock);
+        sync.Bind(ref state.AllowDesignatedWork);
         sync.Bind(ref state.Preference);
 
         sync.Bind(ref state.ColonistDoor);

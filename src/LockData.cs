@@ -50,11 +50,15 @@ public class LockData : IExposable
 
     /// <summary>
     ///   Gives the current state the wanted settings that take effect without a pawn: the path preference only
-    ///   tells pawns which way to walk, it locks nothing. Call it after every change to <see cref="WantedState" />.
+    ///   tells pawns which way to walk, it locks nothing, and emergency access, the drafted bypass and designated
+    ///   work only concern the colony's own pawns, who follow the wanted state anyway. Call it after every change to <see cref="WantedState" />.
     /// </summary>
     internal void ApplyInstantSettings()
     {
         CurrentState.Preference = WantedState.Preference;
+        CurrentState.EmergencyAccess = WantedState.EmergencyAccess;
+        CurrentState.DraftedIgnoreLock = WantedState.DraftedIgnoreLock;
+        CurrentState.AllowDesignatedWork = WantedState.AllowDesignatedWork;
     }
 
     /// <summary>

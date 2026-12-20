@@ -29,6 +29,15 @@
   <Locks_LetTrappedHostilesOut>Let trapped hostiles out</Locks_LetTrappedHostilesOut>
   <Locks_LetTrappedHostilesOutDesc>When enabled, hostile pawns (raiders, manhunters, berserk colonists) that slip through while the door is open may use this door to get back out as well. Keep it disabled to keep them locked in.</Locks_LetTrappedHostilesOutDesc>
   <Locks_TrappedHostilesLetOut>Hostiles that slip in can get back out</Locks_TrappedHostilesLetOut>
+  <Locks_EmergencyAccess>Open in emergencies</Locks_EmergencyAccess>
+  <Locks_EmergencyAccessDesc>When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals.</Locks_EmergencyAccessDesc>
+  <Locks_NoEmergencyAccess>Stays locked in emergencies</Locks_NoEmergencyAccess>
+  <Locks_DraftedIgnoreLock>Drafted pawns ignore the lock</Locks_DraftedIgnoreLock>
+  <Locks_DraftedIgnoreLockDesc>When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included.</Locks_DraftedIgnoreLockDesc>
+  <Locks_DraftedFollowLock>Drafted pawns follow the lock</Locks_DraftedFollowLock>
+  <Locks_AllowDesignatedWork>Open for ordered work</Locks_AllowDesignatedWork>
+  <Locks_AllowDesignatedWorkDesc>When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies.</Locks_AllowDesignatedWorkDesc>
+  <Locks_NoDesignatedWork>Stays locked for ordered work</Locks_NoDesignatedWork>
   <Locks_PathPreference>Path preference</Locks_PathPreference>
   <Locks_PathPreferenceDesc>How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this.</Locks_PathPreferenceDesc>
   <Locks_PathPreferenceSummary>Path preference: {0}</Locks_PathPreferenceSummary>
@@ -139,6 +148,8 @@
   <Locks_SelectLinked>Select linked doors</Locks_SelectLinked>
   <Locks_SelectLinkedDesc>Select every door whose lock settings are linked with this one.</Locks_SelectLinkedDesc>
   <Locks_LinkedWith>Settings linked with {0} other doors</Locks_LinkedWith>
+  <Locks_EmergencyActive>Emergency behind the door: open to colonists</Locks_EmergencyActive>
+  <Locks_DesignatedWorkActive>Work to do behind the door: open to workers</Locks_DesignatedWorkActive>
   <Locks_LinkedTabDesc>Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door.</Locks_LinkedTabDesc>
   <Locks_PlusLinked>(+{0} linked)</Locks_PlusLinked>
 

@@ -32,6 +32,12 @@ public class CompLock : ThingComp
     /// <summary>Pawns this door lets out of a room the lock would keep them in. See <see cref="Locks.ExitPasses" />.</summary>
     public ExitPasses ExitPasses { get; } = new();
 
+    /// <summary>Whether a room next to the door has a fire or someone to rescue. See <see cref="EmergencyAccess" />.</summary>
+    public EmergencyAccess Emergency { get; } = new();
+
+    /// <summary>Ordered work in a room next to the door. See <see cref="Locks.DesignatedWork" />.</summary>
+    public DesignatedWork DesignatedWork { get; } = new();
+
     public LockData LockData
     {
         get => field ??= new LockData();
@@ -60,6 +66,15 @@ public class CompLock : ThingComp
             text += "\n" + Translations.LinkedWith.Translate(linked);
         }
 
+        if (Emergency.Active && LockData.WantedState is { Locked: true, EmergencyAccess: true })
+        {
+            text += "\n" + Translations.EmergencyActive.Translate();
+        }
+        else if (DesignatedWork.Active && LockData.WantedState is { Locked: true, AllowDesignatedWork: true })
+        {
+            text += "\n" + Translations.DesignatedWorkActive.Translate();
+        }
+
         return text;
     }
 
@@ -80,6 +95,8 @@ public class CompLock : ThingComp
         }
 
         ExitPasses.Tick(parent);
+        Emergency.Tick(parent);
+        DesignatedWork.Tick(parent);
     }
 
     public override void PostExposeData()

@@ -53,11 +53,17 @@ public static class LockPresets
             var pensDoor = state.AnimalDoor.PensDoor;
             var letTrappedOut = state.LetTrappedOut;
             var letTrappedHostilesOut = state.LetTrappedHostilesOut;
+            var emergencyAccess = state.EmergencyAccess;
+            var draftedIgnoreLock = state.DraftedIgnoreLock;
+            var allowDesignatedWork = state.AllowDesignatedWork;
             var preference = state.Preference;
             state = LockState.DefaultConfiguration();
             state.AnimalDoor.PensDoor = pensDoor;
             state.LetTrappedOut = letTrappedOut;
             state.LetTrappedHostilesOut = letTrappedHostilesOut;
+            state.EmergencyAccess = emergencyAccess;
+            state.DraftedIgnoreLock = draftedIgnoreLock;
+            state.AllowDesignatedWork = allowDesignatedWork;
             state.Preference = preference;
         }),
 
