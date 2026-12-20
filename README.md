@@ -49,6 +49,7 @@ You can use this mod to:
 - There can be compatibility issues with mods that add custom doors with custom security mechanics.
 - **Lockable Doors** — as long as you **do not** assign any pawns through the lockable door menu ("set unlockable"), doors will follow this mod's mechanics.
 - **Clutter Structure** — this mod leaves management to Clutter Structure, except you can now "unlock" doors with Locks.
+- **Giddy-up 2** — a ridden animal can pass any door its rider can. Mounted colonists can lead animals into pens without the gate counting as left open and the animal being let go outside.
 
 ## Translations
 

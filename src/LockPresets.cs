@@ -155,7 +155,10 @@ public static class LockPresets
             return [ByKey(Translations.PresetBedroom)];
         }
 
-        return LockUtility.LeadsToPen(door) ? [ByKey(Translations.PresetNoAnimals)] : [];
+        // A pens door (a fence gate) already keeps the pen animals in and lets pets through; "No animals" would
+        // switch its pens rule off.
+        var pensDoor = LockUtility.GetData(door as ThingWithComps)?.WantedState.AnimalDoor.PensDoor ?? false;
+        return !pensDoor && LockUtility.LeadsToPen(door) ? [ByKey(Translations.PresetNoAnimals)] : [];
     }
 
     /// <summary>Returns <paramref name="state" /> with every preset in <paramref name="presets" /> applied.</summary>

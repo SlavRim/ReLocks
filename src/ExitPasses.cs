@@ -20,7 +20,9 @@ public enum ExitPassKind
 ///     <item>
 ///       Trapped: a pawn is in a room it cannot leave by any door, however it got there (before this was tracked,
 ///       or the lock changed while it was inside). It may use the locked doors of that room. Confinement that is
-///       usually on purpose is left alone: prisoners, slaves, and roamer animals kept in by the pens rule.
+///       usually on purpose is left alone: prisoners, slaves, and roamer animals kept in by the door's animal rules.
+///       Those roamers don't get a pass for slipping through either, as vanilla gates never open for them: one that
+///       followed someone through the open gate stays where it got to.
 ///     </item>
 ///   </list>
 ///   Each door has a setting per category: <see cref="LockState.LetTrappedOut" /> for everyone else (on by default)
@@ -152,7 +154,8 @@ public class ExitPasses
             {
                 if (thing is not Pawn pawn || !CanHoldPass(pawn) || !IsEntering(pawn, rect) ||
                     slips.Any(slip => slip.Pawn == pawn) ||
-                    LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false))
+                    LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false) ||
+                    LockUtility.KeepsRoamerIn(door, pawn, LockUtility.GetRespectedState(door, pawn, data)))
                 {
                     continue;
                 }
@@ -299,11 +302,10 @@ public class ExitPasses
         return true;
     }
 
-    /// <summary>A roamer that this door's pens rule keeps in, the way a fence gate would.</summary>
+    /// <summary>A roamer that this door's animal rules keep in, the way a fence gate would.</summary>
     private static bool IsPennedOnPurpose(ThingWithComps door, Pawn pawn)
     {
-        return pawn.RaceProps.Animal && LockUtility.IsFenceBlocked(pawn) &&
-               LockUtility.GetRespectedState(door, pawn).AnimalDoor.PensDoor;
+        return LockUtility.KeepsRoamerIn(door, pawn, LockUtility.GetRespectedState(door, pawn));
     }
 
     /// <summary>The rooms next to the door a pawn can be trapped in. Outdoors always has another way out.</summary>

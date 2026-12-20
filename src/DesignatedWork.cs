@@ -109,7 +109,8 @@ public class DesignatedWork
         }
 
         var data = LockUtility.GetData(door);
-        var enabled = data is not null &&
+        // A door without a faction (an unclaimed ruin) has no workers, and its access ignores the lock anyway.
+        var enabled = data is not null && door.Faction is not null &&
                       (data.WantedState.AllowDesignatedWork || data.CurrentState.AllowDesignatedWork);
 
         // Switching the setting off ends it right away; anything else waits for the next refresh.

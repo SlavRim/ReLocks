@@ -153,6 +153,16 @@ public static class LockUtility
         // Got in while the door stood open for someone else (or an animal sent out of a room it can't leave).
         var comp = door.GetComp<CompLock>();
         var exitPass = useExitPasses ? comp?.ExitPasses.PassFor(pawn) ?? ExitPassKind.None : ExitPassKind.None;
+
+        // Pen animals stay on the side of the pen they are on, as with vanilla gates. A pass would let a roamer that
+        // followed someone through the open gate (a Giddy-up mount waiting for its rider) open it again, and every
+        // penned animal could walk out while it stands open.
+        if (exitPass != ExitPassKind.None && KeepsRoamerIn(door, pawn, respectedState))
+        {
+            builder?.AppendLine($"Exit pass ({exitPass}) ignored: the door's animal rules keep this roamer in");
+            exitPass = ExitPassKind.None;
+        }
+
         if ((exitPass == ExitPassKind.Friendly && respectedState.LetTrappedOut) ||
             (exitPass == ExitPassKind.Hostile && respectedState.LetTrappedHostilesOut))
         {
@@ -243,7 +253,7 @@ public static class LockUtility
     ///   Members and friends of the door's faction already follow the new (wanted) rules. Prisoners, enemies and
     ///   pawns in a mental state only care about the physical lock, which changes once a colonist flicks it.
     /// </summary>
-    private static LockState GetRespectedState(ThingWithComps door, Pawn p, LockData data)
+    internal static LockState GetRespectedState(ThingWithComps door, Pawn p, LockData data)
     {
         if (p.IsPrisoner || door.Faction.HostileTo(p.Faction) || p.InMentalState)
             return data.CurrentState;
@@ -318,6 +328,15 @@ public static class LockUtility
         if (roper is not null && roper != pawn && PawnCanOpen(door, roper, data, null))
         {
             builder?.AppendLine($"Animal is roped by {roper.LabelShort}, who can use the door");
+            return true;
+        }
+
+        // So does a ridden animal (Giddy-up). It is carried along a step behind its rider, so it is often the only
+        // one standing in the doorway. If it couldn't open the door, a pen gate would count as left open while it
+        // stands there: the pen counts as open, and an animal led in is let go outside the gate.
+        if (GiddyUp.RiderOf(pawn) is { } rider && PawnCanOpen(door, rider, data, null))
+        {
+            builder?.AppendLine($"Animal is ridden by {rider.LabelShort}, who can use the door");
             return true;
         }
 
@@ -410,6 +429,22 @@ public static class LockUtility
         }
 
         return false;
+    }
+
+    /// <summary>
+    ///   Whether the animal rules of <paramref name="state" /> keep <paramref name="pawn" />, a roamer, from opening
+    ///   the door: the pens rule, or no animals at all. Vanilla doors never open for an unroped roamer, so such a door
+    ///   keeps it in (or out) on purpose and no exit pass may undo that. Pets and other animals are not affected.
+    /// </summary>
+    internal static bool KeepsRoamerIn(ThingWithComps door, Pawn pawn, LockState state)
+    {
+        if (!(pawn.RaceProps?.Animal ?? false) || !IsFenceBlocked(pawn))
+        {
+            return false;
+        }
+
+        return !state.AnimalDoor.Allowed ||
+               (state.AnimalDoor.PensDoor && !(door.def.building?.roamerCanOpen ?? false));
     }
 
     internal static bool IsFenceBlocked(Pawn pawn)
