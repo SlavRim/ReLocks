@@ -291,6 +291,10 @@
   <Locks_Presets>预设</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>应用一套现成的门锁设置。</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>应用推荐: {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>应用适合这扇门所通往之处的预设: 通往卧室的门用“卧室: 仅限主人”，通往动物围栏的门用“禁止动物”。</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>（当前）</Locks_PresetActive>
   <!-- EN: Everyone -->

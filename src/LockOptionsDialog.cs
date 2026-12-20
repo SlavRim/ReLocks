@@ -142,12 +142,26 @@ public class LockOptionsDialog : Window
 
         var presetsRect = new Rect(inRect.width - 30f - PresetsButtonWidth, (HeaderHeight - RowHeight) / 2f,
             PresetsButtonWidth, RowHeight);
+        // Suggestions depend on where one door leads, so several doors at once get none.
+        var suggested = doors.Count == 1 ? LockPresets.SuggestedFor(door) : [];
+        if (suggested.Count > 0 && LockPresets.ApplyAll(suggested, lockData).Equals(lockData))
+        {
+            suggested = [];
+        }
+
+        var label = suggested.Count > 0
+            ? Translations.ApplySuggested.Translate(LockPresets.Labels(suggested)).ToString()
+            : "";
+        Text.Font = GameFont.Small;
+        var suggestedWidth = Mathf.Clamp(Text.CalcSize(label).x + 20f, PresetsButtonWidth, 2 * PresetsButtonWidth);
+        var suggestedRect = new Rect(presetsRect.x - Gap - suggestedWidth, presetsRect.y, suggestedWidth, RowHeight);
+        var titleRight = suggested.Count > 0 ? suggestedRect.x : presetsRect.x;
         var iconRect = new Rect(0f, (HeaderHeight - 28f) / 2f, 28f, 28f);
         GUI.DrawTexture(iconRect, LockTextures.For(lockData.Locked));
 
         Text.Font = GameFont.Medium;
         Text.Anchor = TextAnchor.MiddleLeft;
-        var titleRect = new Rect(iconRect.xMax + 8f, 0f, presetsRect.x - iconRect.xMax - 8f - Gap, HeaderHeight);
+        var titleRect = new Rect(iconRect.xMax + 8f, 0f, titleRight - iconRect.xMax - 8f - Gap, HeaderHeight);
         Widgets.Label(titleRect, title.Truncate(titleRect.width));
         Text.Font = GameFont.Small;
         Text.Anchor = TextAnchor.UpperLeft;
@@ -158,6 +172,21 @@ public class LockOptionsDialog : Window
         }
 
         TooltipHandler.TipRegion(presetsRect, Translations.PresetsDialogDescription.Translate());
+
+        if (suggested.Count == 0)
+        {
+            return;
+        }
+
+        if (Widgets.ButtonText(suggestedRect, label.Truncate(suggestedRect.width - 12f)))
+        {
+            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            lockData = LockPresets.ApplyAll(suggested, lockData);
+            SyncModes();
+            SetPage(page);
+        }
+
+        TooltipHandler.TipRegion(suggestedRect, label + "\n\n" + Translations.ApplySuggestedDescription.Translate());
     }
 
     private void DrawMenu(Rect rect, List<LockPage> pages)

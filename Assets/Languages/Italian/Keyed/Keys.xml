@@ -291,6 +291,10 @@
   <Locks_Presets>Preimpostazioni</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>Applica un insieme già pronto di impostazioni della serratura.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>Applica suggerito: {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Applica le preimpostazioni adatte al luogo in cui conduce questa porta: "Camera: solo proprietari" per una porta che dà su una camera, "Niente animali" per una porta che dà su un recinto.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(attuale)</Locks_PresetActive>
   <!-- EN: Everyone -->

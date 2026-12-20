@@ -291,6 +291,10 @@
   <Locks_Presets>Préréglages</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>Appliquer un ensemble de réglages de serrure tout prêt.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>Appliquer la suggestion : {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Applique les préréglages adaptés à l'endroit où mène cette porte : « Chambre : propriétaires seulement » pour une porte qui mène à une chambre, « Pas d'animaux » pour une porte qui mène à un enclos.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(actuel)</Locks_PresetActive>
   <!-- EN: Everyone -->

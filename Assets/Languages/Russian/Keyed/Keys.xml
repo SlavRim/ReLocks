@@ -291,6 +291,10 @@
   <Locks_Presets>Шаблоны</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>Применить готовый набор настроек замка.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>Применить рекомендуемое: {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Применяет шаблоны, подходящие к тому, куда ведёт эта дверь: «Спальня: только владельцы» для двери в спальню, «Без животных» для двери в загон.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(текущий)</Locks_PresetActive>
   <!-- EN: Everyone -->

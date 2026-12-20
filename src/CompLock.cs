@@ -16,6 +16,12 @@ public class CompLock : ThingComp
     private bool initialized;
     private int linkGroup;
 
+    /// <summary>
+    ///   Set for a newly built door until its first tick, when the map's regions include the door and
+    ///   <see cref="ApplySurroundingsDefaults" /> can tell whether it leads to a pen or a bedroom. Not saved.
+    /// </summary>
+    private bool checkSurroundings;
+
     /// <summary>Link group shared with other doors, or <see cref="LockLinks.None" />. See <see cref="LockLinks" />.</summary>
     public int LinkGroup
     {
@@ -60,6 +66,12 @@ public class CompLock : ThingComp
     public override void CompTick()
     {
         base.CompTick();
+        if (checkSurroundings)
+        {
+            checkSurroundings = false;
+            ApplySurroundingsDefaults();
+        }
+
         var data = LockData;
         if (data.UsesRoomOwners || data.RoomOwners.Count > 0)
         {
@@ -171,5 +183,33 @@ public class CompLock : ThingComp
             LockData.CurrentState.AnimalDoor.PensDoor = true;
             LockData.WantedState.AnimalDoor.PensDoor = true;
         }
+
+        checkSurroundings = parent.Faction == Faction.OfPlayer && linkGroup == LockLinks.None;
+    }
+
+    /// <summary>
+    ///   Defaults that depend on where a newly built door leads: the presets of
+    ///   <see cref="LockPresets.SuggestedFor" />.
+    /// </summary>
+    private void ApplySurroundingsDefaults()
+    {
+        if (!parent.Spawned)
+        {
+            return;
+        }
+
+        var suggested = LockPresets.SuggestedFor(parent);
+        if (suggested.Count == 0)
+        {
+            return;
+        }
+
+        var data = LockData;
+        data.CurrentState = LockPresets.ApplyAll(suggested, data.CurrentState);
+        data.WantedState = LockPresets.ApplyAll(suggested, data.WantedState);
+        LockUtility.RefreshRoomOwners(parent, force: true);
+
+        // Who may pass changed, so cached paths through the door are stale.
+        parent.Map.reachability.ClearCache();
     }
 }

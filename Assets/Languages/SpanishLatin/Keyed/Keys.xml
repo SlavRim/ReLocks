@@ -291,6 +291,10 @@
   <Locks_Presets>Plantillas</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>Aplicar un conjunto de ajustes de cerradura ya preparado.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>Aplicar sugerencia: {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Aplica las plantillas adecuadas al lugar al que lleva esta puerta: "Dormitorio: solo dueños" para una puerta a un dormitorio, "Sin animales" para una puerta a un corral.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(actual)</Locks_PresetActive>
   <!-- EN: Everyone -->

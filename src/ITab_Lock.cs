@@ -73,6 +73,7 @@ public class ITab_Lock : ITab
         }
 
         y += Spacing * 2;
+        y = DrawSuggested(door, state, width, y);
         DrawButtons(door, state, new Rect(0f, y, width, ButtonsHeight));
         y += ButtonsHeight;
 
@@ -166,6 +167,28 @@ public class ITab_Lock : ITab
         }
 
         return labelRect.yMax;
+    }
+
+    /// <summary>A button that applies the presets suggested for where the door leads, when they change anything.</summary>
+    private static float DrawSuggested(ThingWithComps door, LockState state, float width, float y)
+    {
+        var suggested = LockPresets.SuggestedFor(door);
+        if (suggested.Count == 0 || LockPresets.ApplyAll(suggested, state).Equals(state))
+        {
+            return y;
+        }
+
+        var rect = new Rect(0f, y, width, ButtonsHeight);
+        var label = Translations.ApplySuggested.Translate(LockPresets.Labels(suggested)).ToString();
+        if (Widgets.ButtonText(rect, label.Truncate(rect.width - 12f)))
+        {
+            SoundDefOf.Tick_High.PlayOneShotOnCamera();
+            var current = LockUtility.GetData(door)?.WantedState ?? state;
+            CopyUtils.SetWantedStateData(door, LockPresets.ApplyAll(suggested, current));
+        }
+
+        TooltipHandler.TipRegion(rect, label + "\n\n" + Translations.ApplySuggestedDescription.Translate());
+        return rect.yMax + Spacing;
     }
 
     private static void DrawButtons(ThingWithComps door, LockState state, Rect rect)

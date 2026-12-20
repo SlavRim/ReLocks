@@ -133,6 +133,42 @@ public static class LockPresets
         return replacement;
     }
 
+    /// <summary>
+    ///   Presets that fit where <paramref name="door" /> leads, in the order they apply: "Bedroom" for a door into a
+    ///   bedroom, otherwise "No animals" for a door into an animal pen. Reads regions and rooms, so main thread only.
+    /// </summary>
+    public static List<LockPreset> SuggestedFor(Thing door)
+    {
+        if (!door.Spawned)
+        {
+            return [];
+        }
+
+        if (LockUtility.LeadsToBedroom(door))
+        {
+            return [ByKey(Translations.PresetBedroom)];
+        }
+
+        return LockUtility.LeadsToPen(door) ? [ByKey(Translations.PresetNoAnimals)] : [];
+    }
+
+    /// <summary>Returns <paramref name="state" /> with every preset in <paramref name="presets" /> applied.</summary>
+    public static LockState ApplyAll(IEnumerable<LockPreset> presets, LockState state)
+    {
+        return presets.Aggregate(state, (current, preset) => preset.ApplyTo(current));
+    }
+
+    /// <summary>Label for a list of presets, such as the suggested ones.</summary>
+    public static string Labels(IEnumerable<LockPreset> presets)
+    {
+        return string.Join(", ", presets.Select(preset => preset.Label));
+    }
+
+    private static LockPreset ByKey(string key)
+    {
+        return All.First(preset => preset.Key == key);
+    }
+
     /// <summary>Presets that make sense with the active DLCs.</summary>
     public static IEnumerable<LockPreset> Available =>
         All.Where(preset => preset.Key != Translations.PresetNoSlaves || ModsConfig.IdeologyActive);

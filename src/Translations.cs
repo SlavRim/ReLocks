@@ -111,6 +111,8 @@ internal static class Translations
     public const string EditDescription = "Locks_EditDesc";
     public const string Presets = "Locks_Presets";
     public const string PresetsDescription = "Locks_PresetsDesc";
+    public const string ApplySuggested = "Locks_ApplySuggested";
+    public const string ApplySuggestedDescription = "Locks_ApplySuggestedDesc";
     public const string ClickToEdit = "Locks_ClickToEdit";
     #endregion
 

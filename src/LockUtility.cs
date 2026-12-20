@@ -335,6 +335,61 @@ public static class LockUtility
         return true;
     }
 
+    /// <summary>
+    ///   Whether a cell next to <paramref name="door" /> lies in an enclosed animal pen. A door that pen animals can't
+    ///   open is not part of the pen itself, so the cells beside it are checked.
+    /// </summary>
+    internal static bool LeadsToPen(Thing door)
+    {
+        var map = door.Map;
+        if (map is null || map.listerBuildings.allBuildingsAnimalPenMarkers.Count == 0)
+        {
+            return false;
+        }
+
+        var pens = map.listerBuildings.allBuildingsAnimalPenMarkers
+            .Select(marker => marker.TryGetComp<CompAnimalPenMarker>()?.PenState)
+            .Where(state => state is { Enclosed: true })
+            .ToList();
+        if (pens.Count == 0)
+        {
+            return false;
+        }
+
+        foreach (var cell in GenAdj.CellsAdjacentCardinal(door))
+        {
+            var region = cell.InBounds(map) ? cell.GetRegion(map) : null;
+            if (region is not null && pens.Any(state => state!.ContainsConnectedRegion(region)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>Whether a room next to <paramref name="door" /> is a bedroom.</summary>
+    internal static bool LeadsToBedroom(Thing door)
+    {
+        var map = door.Map;
+        if (map is null)
+        {
+            return false;
+        }
+
+        var doorRoom = door.GetRoom();
+        foreach (var cell in GenAdj.CellsAdjacentCardinal(door))
+        {
+            var room = cell.InBounds(map) ? cell.GetRoom(map) : null;
+            if (room is not null && room != doorRoom && !room.TouchesMapEdge && room.Role == RoomRoleDefOf.Bedroom)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     internal static bool IsFenceBlocked(Pawn pawn)
     {
 #if RW_1_6_OR_GREATER

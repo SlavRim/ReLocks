@@ -291,6 +291,10 @@
   <Locks_Presets>プリセット</Locks_Presets>
   <!-- EN: Apply a ready-made set of lock settings. -->
   <Locks_PresetsDesc>用意された錠の設定一式を適用します.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>おすすめを適用：{0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>このドアの行き先に合ったプリセットを適用します。寝室へのドアには「寝室：所有者のみ」、動物の囲いへのドアには「動物禁止」。</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(現在)</Locks_PresetActive>
   <!-- EN: Everyone -->
