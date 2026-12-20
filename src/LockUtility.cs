@@ -82,8 +82,10 @@ public static class LockUtility
 
     // Note: this runs from path finding jobs too, which may be off the main thread. It must only read state.
     // useExitPasses: false ignores the exit passes of ExitPasses, which are worked out from this very check.
+    // useTemporaryAccess: false ignores access that ends on its own (drafted, emergency, ordered work), so ExitPasses
+    // can tell who only got in thanks to it.
     internal static bool PawnCanOpen(ThingWithComps? door, Pawn? pawn, LockData data, StringBuilder? builder,
-        bool useExitPasses = true)
+        bool useExitPasses = true, bool useTemporaryAccess = true)
     {
         if (door is null || pawn is null)
         {
@@ -163,6 +165,13 @@ public static class LockUtility
             exitPass = ExitPassKind.None;
         }
 
+        // Let in by temporary access that has since ended: the way back out stays open, whatever the settings.
+        if (exitPass == ExitPassKind.Granted)
+        {
+            builder?.AppendLine("Pawn was let in by temporary access and may go back out");
+            return true;
+        }
+
         if ((exitPass == ExitPassKind.Friendly && respectedState.LetTrappedOut) ||
             (exitPass == ExitPassKind.Hostile && respectedState.LetTrappedHostilesOut))
         {
@@ -170,7 +179,7 @@ public static class LockUtility
             return true;
         }
 
-        if (respectedState.DraftedIgnoreLock && pawn.Drafted && pawn.Faction is not null &&
+        if (useTemporaryAccess && respectedState.DraftedIgnoreLock && pawn.Drafted && pawn.Faction is not null &&
             pawn.Faction == door.Faction)
         {
             builder?.AppendLine("Drafted pawn of the door's faction ignores the lock");
@@ -178,7 +187,7 @@ public static class LockUtility
         }
 
         // A fire or someone to rescue behind the door: the colony's own people may go in.
-        if (respectedState.EmergencyAccess && (comp?.Emergency.Active ?? false) &&
+        if (useTemporaryAccess && respectedState.EmergencyAccess && (comp?.Emergency.Active ?? false) &&
             EmergencyAccess.IsResponder(door, pawn, respectedState, builder))
         {
             builder?.AppendLine("Emergency in a room next to the door, pawn may respond");
@@ -186,7 +195,7 @@ public static class LockUtility
         }
 
         // Ordered work behind the door: the workers who do it may go in.
-        if (respectedState.AllowDesignatedWork && comp is not null && comp.DesignatedWork.Active &&
+        if (useTemporaryAccess && respectedState.AllowDesignatedWork && comp is not null && comp.DesignatedWork.Active &&
             DesignatedWork.IsWorker(door, pawn, respectedState, builder) && comp.DesignatedWork.WantsWorker(pawn))
         {
             builder?.AppendLine("Ordered work in a room next to the door, pawn does that work");

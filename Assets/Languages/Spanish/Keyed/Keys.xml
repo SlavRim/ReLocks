@@ -68,8 +68,8 @@
   <Locks_DraftedFollowLock>Los reclutados respetan la cerradura</Locks_DraftedFollowLock>
   <!-- EN: Open for ordered work -->
   <Locks_AllowDesignatedWork>Abrir para trabajos ordenados</Locks_AllowDesignatedWork>
-  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
-  <Locks_AllowDesignatedWorkDesc>Si se activa, los trabajadores de la colonia (colonos, esclavos, mecanoides) pueden pasar para hacer trabajos ordenados en una habitación tras la puerta: reparar objetos dañados o averiados, construir, desarmar estructuras, minar, cortar plantas y otras designaciones. Solo entran los personajes asignados a ese tipo de trabajo, y el bloqueo infantil sigue aplicándose.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Si se activa, los trabajadores de la colonia (colonos, esclavos, mecanoides) pueden pasar para hacer trabajos ordenados en una habitación tras la puerta: reparar objetos dañados o averiados, construir, desarmar estructuras, minar, cortar plantas y otras designaciones, además de atender a pacientes que necesiten cuidados médicos, alimentación o cirugía. Solo entran los personajes asignados a ese tipo de trabajo, y el bloqueo infantil sigue aplicándose.</Locks_AllowDesignatedWorkDesc>
   <!-- EN: Stays locked for ordered work -->
   <Locks_NoDesignatedWork>Sigue cerrada para trabajos ordenados</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->

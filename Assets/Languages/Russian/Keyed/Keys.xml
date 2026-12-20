@@ -68,8 +68,8 @@
   <Locks_DraftedFollowLock>В боевом режиме замок действует</Locks_DraftedFollowLock>
   <!-- EN: Open for ordered work -->
   <Locks_AllowDesignatedWork>Открывать для назначенных работ</Locks_AllowDesignatedWork>
-  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
-  <Locks_AllowDesignatedWorkDesc>Если включено, работники колонии (поселенцы, рабы, механоиды) могут проходить, чтобы выполнить работу, назначенную в комнате за дверью: чинить повреждённые и сломанные вещи, строить, разбирать сооружения, добывать, рубить растения и выполнять другие пометки. Внутрь попадут только те, кому назначен такой вид работы; защита от детей продолжает действовать.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Если включено, работники колонии (поселенцы, рабы, механоиды) могут проходить, чтобы выполнить работу, назначенную в комнате за дверью: чинить повреждённые и сломанные вещи, строить, разбирать сооружения, добывать, рубить растения и выполнять другие пометки, а также ухаживать за пациентами, которых нужно лечить, кормить или оперировать. Внутрь попадут только те, кому назначен такой вид работы; защита от детей продолжает действовать.</Locks_AllowDesignatedWorkDesc>
   <!-- EN: Stays locked for ordered work -->
   <Locks_NoDesignatedWork>Остаётся запертой для назначенных работ</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->

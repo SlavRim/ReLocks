@@ -68,8 +68,8 @@
   <Locks_DraftedFollowLock>徴兵中の人物も鍵に従う</Locks_DraftedFollowLock>
   <!-- EN: Open for ordered work -->
   <Locks_AllowDesignatedWork>指示された作業のために開放</Locks_AllowDesignatedWork>
-  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
-  <Locks_AllowDesignatedWorkDesc>有効にすると,コロニーの作業者(入植者,奴隷,メカノイド)は,ドアの向こうの部屋で指示された作業のために通れます:壊れた物や故障した物の修理,建築,解体,採掘,植物の伐採,その他の指示.その作業を割り当てられた人物だけが入れ,チャイルドロックは引き続き有効です.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>有効にすると,コロニーの作業者(入植者,奴隷,メカノイド)は,ドアの向こうの部屋で指示された作業のために通れます:壊れた物や故障した物の修理,建築,解体,採掘,植物の伐採,その他の指示,そして治療,食事の介助,手術が必要な患者の世話.その作業を割り当てられた人物だけが入れ,チャイルドロックは引き続き有効です.</Locks_AllowDesignatedWorkDesc>
   <!-- EN: Stays locked for ordered work -->
   <Locks_NoDesignatedWork>指示された作業でも施錠したまま</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->

@@ -1,11 +1,20 @@
 namespace Locks;
 
-/// <summary>Which of the door's "let trapped out" settings decides whether a pass is honoured.</summary>
+/// <summary>
+///   Which of the door's "let trapped out" settings decides whether a pass is honoured. A
+///   <see cref="Granted" /> pass is always honoured.
+/// </summary>
 public enum ExitPassKind
 {
     None,
     Friendly,
-    Hostile
+    Hostile,
+
+    /// <summary>
+    ///   Let in by access that ends on its own (drafted, an emergency, ordered work). The door let the pawn in, so it
+    ///   lets it back out once that access is over, say a doctor who fed the patient behind it.
+    /// </summary>
+    Granted
 }
 
 /// <summary>
@@ -25,6 +34,10 @@ public enum ExitPassKind
 ///       followed someone through the open gate stays where it got to.
 ///     </item>
 ///   </list>
+///   A pawn the door only let in for a while (drafted, an emergency, ordered work, see
+///   <see cref="LockUtility.PawnCanOpen(ThingWithComps, Pawn, LockData, System.Text.StringBuilder, bool, bool)" />)
+///   is tracked the same way as one that slipped in. Its pass is always honoured, whatever the settings below: the
+///   access ends on its own and would otherwise leave it shut in.
 ///   Each door has a setting per category: <see cref="LockState.LetTrappedOut" /> for everyone else (on by default)
 ///   and <see cref="LockState.LetTrappedHostilesOut" /> for pawns hostile to the door (off by default, so locked-in
 ///   raiders and manhunters stay locked in). Every pawn that slips in is tracked; its category is worked out again
@@ -43,12 +56,18 @@ public class ExitPasses
     private List<Pawn> trapped = NoPasses;
     private List<Pawn> friendlyPasses = NoPasses;
     private List<Pawn> hostilePasses = NoPasses;
+    private List<Pawn> grantedPasses = NoPasses;
 
     /// <summary>Set after loading, so the first tick sorts the loaded passes into their categories.</summary>
     private bool dirty;
 
     public ExitPassKind PassFor(Pawn pawn)
     {
+        if (grantedPasses.Contains(pawn))
+        {
+            return ExitPassKind.Granted;
+        }
+
         if (friendlyPasses.Contains(pawn))
         {
             return ExitPassKind.Friendly;
@@ -65,20 +84,33 @@ public class ExitPasses
         }
 
         var data = LockUtility.GetData(door);
-        if (data is null || (!AnyLetOut(data.CurrentState) && !AnyLetOut(data.WantedState)))
+        if (data is null)
         {
             Clear(map);
             return;
         }
 
+        // Pawns let in for a while are tracked either way; the rest only when the door lets trapped pawns out.
+        var letOut = AnyLetOut(data.CurrentState) || AnyLetOut(data.WantedState);
         var changed = dirty;
+        if (!letOut)
+        {
+            changed |= slips.Any(slip => slip is { Granted: false, Crossed: true });
+            slips.RemoveAll(slip => !slip.Granted);
+            if (trapped.Count > 0)
+            {
+                trapped = NoPasses;
+                changed = true;
+            }
+        }
+
         if (slips.Count > 0 || door is not Building_Door { Open: false })
         {
-            changed |= TrackSlips(door, data, map);
+            changed |= TrackSlips(door, data, map, letOut);
         }
 
         // Also right after loading, so pawns stuck in an older save get out without waiting.
-        if (dirty || door.IsHashIntervalTick(TrappedRefreshInterval))
+        if (letOut && (dirty || door.IsHashIntervalTick(TrappedRefreshInterval)))
         {
             changed |= RefreshTrapped(door, data, map);
         }
@@ -86,26 +118,40 @@ public class ExitPasses
         dirty = false;
 
         // With passes out, sort them again every tick: hostility changes without telling the door.
-        if (!changed && friendlyPasses.Count == 0 && hostilePasses.Count == 0)
+        if (!changed && friendlyPasses.Count == 0 && hostilePasses.Count == 0 && grantedPasses.Count == 0)
         {
             return;
         }
 
-        var friendly = new List<Pawn>();
-        var hostile = new List<Pawn>();
-        foreach (var pawn in slips.Where(slip => slip.Crossed && slip.Pawn is not null).Select(slip => slip.Pawn!)
-                     .Concat(trapped).Distinct())
+        var granted = new List<Pawn>();
+        foreach (var slip in slips)
         {
-            (pawn.HostileTo(door) ? hostile : friendly).Add(pawn);
+            if (slip is { Crossed: true, Granted: true, Pawn: { } pawn } && !granted.Contains(pawn))
+            {
+                granted.Add(pawn);
+            }
         }
 
-        if (LockUtility.Equals(friendlyPasses, friendly) && LockUtility.Equals(hostilePasses, hostile))
+        var friendly = new List<Pawn>();
+        var hostile = new List<Pawn>();
+        foreach (var pawn in slips.Where(slip => slip is { Crossed: true, Granted: false, Pawn: not null })
+                     .Select(slip => slip.Pawn!).Concat(trapped).Distinct())
+        {
+            if (!granted.Contains(pawn))
+            {
+                (pawn.HostileTo(door) ? hostile : friendly).Add(pawn);
+            }
+        }
+
+        if (LockUtility.Equals(friendlyPasses, friendly) && LockUtility.Equals(hostilePasses, hostile) &&
+            LockUtility.Equals(grantedPasses, granted))
         {
             return;
         }
 
         friendlyPasses = friendly.Count == 0 ? NoPasses : friendly;
         hostilePasses = hostile.Count == 0 ? NoPasses : hostile;
+        grantedPasses = granted.Count == 0 ? NoPasses : granted;
         map.reachability.ClearCache();
     }
 
@@ -114,10 +160,11 @@ public class ExitPasses
         return state.LetTrappedOut || state.LetTrappedHostilesOut;
     }
 
-    /// <summary>Forgets every pass, for a door that has the feature switched off.</summary>
+    /// <summary>Forgets every pass, for a door that lost its lock data.</summary>
     private void Clear(Map map)
     {
-        if (slips.Count == 0 && trapped.Count == 0 && friendlyPasses.Count == 0 && hostilePasses.Count == 0)
+        if (slips.Count == 0 && trapped.Count == 0 && friendlyPasses.Count == 0 && hostilePasses.Count == 0 &&
+            grantedPasses.Count == 0)
         {
             return;
         }
@@ -126,6 +173,7 @@ public class ExitPasses
         trapped = NoPasses;
         friendlyPasses = NoPasses;
         hostilePasses = NoPasses;
+        grantedPasses = NoPasses;
         map.reachability.ClearCache();
     }
 
@@ -136,7 +184,7 @@ public class ExitPasses
     ///   pass from the moment it stands in the doorway for as long as it stays in the room it got into: it loses the
     ///   pass once it is back where it came from, or has left that room another way.
     /// </summary>
-    private bool TrackSlips(ThingWithComps door, LockData data, Map map)
+    private bool TrackSlips(ThingWithComps door, LockData data, Map map, bool letOut)
     {
         var changed = false;
         var rect = door.OccupiedRect();
@@ -154,13 +202,23 @@ public class ExitPasses
             {
                 if (thing is not Pawn pawn || !CanHoldPass(pawn) || !IsEntering(pawn, rect) ||
                     slips.Any(slip => slip.Pawn == pawn) ||
-                    LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false) ||
+                    LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false, useTemporaryAccess: false) ||
                     LockUtility.KeepsRoamerIn(door, pawn, LockUtility.GetRespectedState(door, pawn, data)))
                 {
                     continue;
                 }
 
-                slips.Add(new Slip { Pawn = pawn, Origin = RoomCellBehind(pawn.Position, pawn.pather.nextCell, map) });
+                // Let in for a while, or slipping through while the door stands open for someone else.
+                var granted = LockUtility.PawnCanOpen(door, pawn, data, null, useExitPasses: false);
+                if (!granted && !letOut)
+                {
+                    continue;
+                }
+
+                slips.Add(new Slip
+                {
+                    Pawn = pawn, Origin = RoomCellBehind(pawn.Position, pawn.pather.nextCell, map), Granted = granted
+                });
             }
         }
 
@@ -390,12 +448,16 @@ public class ExitPasses
         /// <summary>A cell of the room the pawn got into, set on its first step past the door.</summary>
         public IntVec3 Inside = IntVec3.Invalid;
 
+        /// <summary>Let in by access that ends on its own; see <see cref="ExitPassKind.Granted" />.</summary>
+        public bool Granted;
+
         public void ExposeData()
         {
             Scribe_References.Look(ref Pawn, "pawn");
             Scribe_Values.Look(ref Origin, "origin");
             Scribe_Values.Look(ref Crossed, "crossed");
             Scribe_Values.Look(ref Inside, "inside", IntVec3.Invalid);
+            Scribe_Values.Look(ref Granted, "granted");
         }
     }
 }

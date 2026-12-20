@@ -5,8 +5,9 @@ namespace Locks;
 /// <summary>
 ///   Opens a locked door to the colony's workers while a room next to it has work the colony ordered: repairs,
 ///   broken-down machines, construction, and designations such as deconstruct, mine or cut. Only pawns that do that
-///   kind of work get in, so a cook doesn't get into a bedroom because its door was ordered to be repaired. Each door
-///   has a setting for it, <see cref="LockState.AllowDesignatedWork" /> (on by default).
+///   kind of work get in, so a cook doesn't get into a bedroom because its door was ordered to be repaired. A patient
+///   who needs tending, feeding or surgery counts as work for doctors. Each door has a setting for it,
+///   <see cref="LockState.AllowDesignatedWork" /> (on by default).
 ///   The work is worked out in door ticks on the main thread, so every Multiplayer client gets the same result.
 ///   Path finding reads it, possibly off the main thread, so every change swaps in a new list.
 /// </summary>
@@ -138,6 +139,22 @@ public class DesignatedWork
         map.reachability.ClearCache();
     }
 
+    /// <summary>
+    ///   Whether a doctor has work on <paramref name="pawn" />, by the same checks the vanilla work givers use: tending
+    ///   (which a doctor can also be ordered to do), feeding a patient who can't eat alone, and surgery.
+    /// </summary>
+    private static bool NeedsDoctor(Pawn pawn)
+    {
+        if (pawn.Dead || pawn.health is null)
+        {
+            return false;
+        }
+
+        return HealthAIUtility.ShouldBeTendedNowByPlayer(pawn) ||
+               (FeedPatientUtility.ShouldBeFed(pawn) && FeedPatientUtility.IsHungry(pawn)) ||
+               (pawn.health.surgeryBills?.AnyShouldDoNow ?? false);
+    }
+
     private static void Collect(ThingWithComps door, Map map, List<WorkTypeDef> types, ref bool any)
     {
         var rooms = EmergencyAccess.AdjacentRooms(door, map);
@@ -191,6 +208,17 @@ public class DesignatedWork
                  thing.Faction == faction && InRooms(thing))))
         {
             Add(construction);
+        }
+
+        // Patients: someone behind the door to tend, feed or operate on. Only doctors are let in.
+        var doctor = WorkTypeDefOf.Doctor;
+        foreach (var pawn in map.mapPawns.AllPawnsSpawned)
+        {
+            if (NeedsDoctor(pawn) && InRooms(pawn))
+            {
+                Add(doctor);
+                break;
+            }
         }
 
 #if RW_1_4_OR_GREATER

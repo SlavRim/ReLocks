@@ -68,8 +68,8 @@
   <Locks_DraftedFollowLock>I personaggi mobilitati rispettano la serratura</Locks_DraftedFollowLock>
   <!-- EN: Open for ordered work -->
   <Locks_AllowDesignatedWork>Apri per i lavori ordinati</Locks_AllowDesignatedWork>
-  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
-  <Locks_AllowDesignatedWorkDesc>Se attivo, i lavoratori della colonia (coloni, schiavi, mechanoidi) possono passare per svolgere i lavori ordinati in una stanza dietro la porta: riparare oggetti danneggiati o guasti, costruire, smantellare, scavare, tagliare piante e altre designazioni. Entrano solo i personaggi assegnati a quel tipo di lavoro, e la sicura per bambini vale comunque.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in, and the child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>Se attivo, i lavoratori della colonia (coloni, schiavi, mechanoidi) possono passare per svolgere i lavori ordinati in una stanza dietro la porta: riparare oggetti danneggiati o guasti, costruire, smantellare, scavare, tagliare piante e altre designazioni, oltre ad assistere i pazienti da curare, nutrire o operare. Entrano solo i personaggi assegnati a quel tipo di lavoro, e la sicura per bambini vale comunque.</Locks_AllowDesignatedWorkDesc>
   <!-- EN: Stays locked for ordered work -->
   <Locks_NoDesignatedWork>Resta chiusa per i lavori ordinati</Locks_NoDesignatedWork>
   <!-- EN: Path preference -->
