@@ -170,14 +170,14 @@
   <Locks_Presets>Presets</Locks_Presets>
   <Locks_PresetsDesc>Apply a ready-made set of lock settings.</Locks_PresetsDesc>
   <Locks_ApplySuggested>Apply suggested: {0}</Locks_ApplySuggested>
-  <Locks_ApplySuggestedDesc>Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen.</Locks_ApplySuggestedDesc>
+  <Locks_ApplySuggestedDesc>Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen.</Locks_ApplySuggestedDesc>
   <Locks_PresetActive>(current)</Locks_PresetActive>
   <Locks_PresetEveryone>Everyone</Locks_PresetEveryone>
   <Locks_PresetEveryoneDesc>Reset to the default: colonists, slaves, visitors, animals and mechs may all pass. Prisoners may not.</Locks_PresetEveryoneDesc>
   <Locks_PresetUnlocked>Unlocked</Locks_PresetUnlocked>
   <Locks_PresetUnlockedDesc>Unlock the door. Only the animal settings still apply.</Locks_PresetUnlockedDesc>
   <Locks_PresetBedroom>Bedroom: owners only</Locks_PresetBedroom>
-  <Locks_PresetBedroomDesc>Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments.</Locks_PresetBedroomDesc>
+  <Locks_PresetBedroomDesc>Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments.</Locks_PresetBedroomDesc>
   <Locks_PresetColonistsOnly>Colonists only</Locks_PresetColonistsOnly>
   <Locks_PresetColonistsOnlyDesc>Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs.</Locks_PresetColonistsOnlyDesc>
   <Locks_PresetNoVisitors>No visitors</Locks_PresetNoVisitors>

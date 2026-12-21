@@ -141,7 +141,8 @@ public static class LockPresets
 
     /// <summary>
     ///   Presets that fit where <paramref name="door" /> leads, in the order they apply: "Bedroom" for a door into a
-    ///   bedroom, otherwise "No animals" for a door into an animal pen. Reads regions and rooms, so main thread only.
+    ///   bedroom or barracks; otherwise "No visitors" for a door into a storeroom and "No animals" for a door into
+    ///   an animal pen. Reads regions and rooms, so main thread only.
     /// </summary>
     public static List<LockPreset> SuggestedFor(Thing door)
     {
@@ -155,10 +156,21 @@ public static class LockPresets
             return [ByKey(Translations.PresetBedroom)];
         }
 
+        var suggested = new List<LockPreset>();
+        if (LockUtility.LeadsToStoreroom(door))
+        {
+            suggested.Add(ByKey(Translations.PresetNoVisitors));
+        }
+
         // A pens door (a fence gate) already keeps the pen animals in and lets pets through; "No animals" would
         // switch its pens rule off.
         var pensDoor = LockUtility.GetData(door as ThingWithComps)?.WantedState.AnimalDoor.PensDoor ?? false;
-        return !pensDoor && LockUtility.LeadsToPen(door) ? [ByKey(Translations.PresetNoAnimals)] : [];
+        if (!pensDoor && LockUtility.LeadsToPen(door))
+        {
+            suggested.Add(ByKey(Translations.PresetNoAnimals));
+        }
+
+        return suggested;
     }
 
     /// <summary>Returns <paramref name="state" /> with every preset in <paramref name="presets" /> applied.</summary>

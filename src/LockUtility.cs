@@ -426,8 +426,23 @@ public static class LockUtility
         return false;
     }
 
-    /// <summary>Whether a room next to <paramref name="door" /> is a bedroom.</summary>
+    /// <summary>Whether a room next to <paramref name="door" /> is a bedroom or a barracks.</summary>
     internal static bool LeadsToBedroom(Thing door)
+    {
+        return LeadsToRoomWithRole(door, RoomRoleDefOf.Bedroom, RoomRoleDefOf.Barracks);
+    }
+
+    /// <summary>Whether a room next to <paramref name="door" /> is a storeroom. Never true in 1.3, which has none.</summary>
+    internal static bool LeadsToStoreroom(Thing door)
+    {
+        return LeadsToRoomWithRole(door, DefDatabase<RoomRoleDef>.GetNamedSilentFail("Storeroom"));
+    }
+
+    /// <summary>
+    ///   Whether a room next to <paramref name="door" />, other than the door's own and not outdoors, has one of
+    ///   <paramref name="roles" />. Null roles (missing in this game version) never match.
+    /// </summary>
+    private static bool LeadsToRoomWithRole(Thing door, params RoomRoleDef?[] roles)
     {
         var map = door.Map;
         if (map is null)
@@ -439,7 +454,7 @@ public static class LockUtility
         foreach (var cell in GenAdj.CellsAdjacentCardinal(door))
         {
             var room = cell.InBounds(map) ? cell.GetRoom(map) : null;
-            if (room is not null && room != doorRoom && !room.TouchesMapEdge && room.Role == RoomRoleDefOf.Bedroom)
+            if (room is not null && room != doorRoom && !room.TouchesMapEdge && room.Role is not null && roles.Contains(room.Role))
             {
                 return true;
             }

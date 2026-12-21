@@ -325,8 +325,8 @@
   <Locks_PresetsDesc>用意された錠の設定一式を適用します.</Locks_PresetsDesc>
   <!-- EN: Apply suggested: {0} -->
   <Locks_ApplySuggested>おすすめを適用：{0}</Locks_ApplySuggested>
-  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
-  <Locks_ApplySuggestedDesc>このドアの行き先に合ったプリセットを適用します。寝室へのドアには「寝室：所有者のみ」、動物の囲いへのドアには「動物禁止」。</Locks_ApplySuggestedDesc>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>このドアの行き先に合ったプリセットを適用します。寝室や宿舎へのドアには「寝室：所有者のみ」、倉庫へのドアには「訪問者禁止」、動物の囲いへのドアには「動物禁止」。</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(現在)</Locks_PresetActive>
   <!-- EN: Everyone -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>ドアの錠を開けます.動物の設定だけは引き続き適用されます.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>寝室：所有者のみ</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>このドアの奥の寝室の所有者(とそのメカノイド)だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>このドアの奥の寝室や宿舎のベッドの所有者(とそのメカノイド)だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>入植者のみ</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

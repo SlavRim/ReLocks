@@ -325,8 +325,8 @@
   <Locks_PresetsDesc>Applica un insieme già pronto di impostazioni della serratura.</Locks_PresetsDesc>
   <!-- EN: Apply suggested: {0} -->
   <Locks_ApplySuggested>Applica suggerito: {0}</Locks_ApplySuggested>
-  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
-  <Locks_ApplySuggestedDesc>Applica le preimpostazioni adatte al luogo in cui conduce questa porta: "Camera: solo proprietari" per una porta che dà su una camera, "Niente animali" per una porta che dà su un recinto.</Locks_ApplySuggestedDesc>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Applica le preimpostazioni adatte al luogo in cui conduce questa porta: "Camera: solo proprietari" per una porta che dà su una camera o una caserma, "Niente visitatori" per una porta che dà su un magazzino, "Niente animali" per una porta che dà su un recinto.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(attuale)</Locks_PresetActive>
   <!-- EN: Everyone -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>Apre la serratura. Valgono solo le impostazioni sugli animali.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>Camera: solo proprietari</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>Possono passare solo i proprietari della camera dietro questa porta (e i loro meccanoidi). Niente visitatori, niente animali. Segue le riassegnazioni dei letti.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>Possono passare solo i proprietari dei letti nella camera o nella caserma dietro questa porta (e i loro meccanoidi). Niente visitatori, niente animali. Segue le riassegnazioni dei letti.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>Solo coloni</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

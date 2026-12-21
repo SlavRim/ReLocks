@@ -325,8 +325,8 @@
   <Locks_PresetsDesc>套用一組現成的門鎖設定。</Locks_PresetsDesc>
   <!-- EN: Apply suggested: {0} -->
   <Locks_ApplySuggested>套用建議：{0}</Locks_ApplySuggested>
-  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
-  <Locks_ApplySuggestedDesc>套用適合這扇門所通往之處的預設組合：通往臥室的門用「臥室：僅限擁有者」，通往動物圍欄的門用「禁止動物」。</Locks_ApplySuggestedDesc>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>套用適合這扇門所通往之處的預設組合：通往臥室或通鋪的門用「臥室：僅限擁有者」，通往儲物室的門用「禁止訪客」，通往動物圍欄的門用「禁止動物」。</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>（目前）</Locks_PresetActive>
   <!-- EN: Everyone -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>解開門鎖。只有動物設定仍然生效。</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>臥室：僅限擁有者</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>只有此門後臥室的擁有者（及其機械族）可以通過。不准訪客，不准動物。會隨床位重新分配而更新。</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>只有此門後臥室或通鋪中床位的擁有者（及其機械族）可以通過。不准訪客，不准動物。會隨床位重新分配而更新。</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>僅限殖民者</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

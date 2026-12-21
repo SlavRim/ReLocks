@@ -325,8 +325,8 @@
   <Locks_PresetsDesc>Применить готовый набор настроек замка.</Locks_PresetsDesc>
   <!-- EN: Apply suggested: {0} -->
   <Locks_ApplySuggested>Применить рекомендуемое: {0}</Locks_ApplySuggested>
-  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom, "No animals" for a door into an animal pen. -->
-  <Locks_ApplySuggestedDesc>Применяет шаблоны, подходящие к тому, куда ведёт эта дверь: «Спальня: только владельцы» для двери в спальню, «Без животных» для двери в загон.</Locks_ApplySuggestedDesc>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>Применяет шаблоны, подходящие к тому, куда ведёт эта дверь: «Спальня: только владельцы» для двери в спальню или общую спальню, «Без гостей» для двери в хранилище, «Без животных» для двери в загон.</Locks_ApplySuggestedDesc>
   <!-- EN: (current) -->
   <Locks_PresetActive>(текущий)</Locks_PresetActive>
   <!-- EN: Everyone -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>Отпереть дверь. Действуют только настройки для животных.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>Спальня: только владельцы</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the bedroom behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>Проходить могут только владельцы спальни за этой дверью (и их механоиды). Без гостей и животных. Учитывает переназначение кроватей.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetBedroomDesc>Проходить могут только владельцы кроватей в спальне или общей спальне за этой дверью (и их механоиды). Без гостей и животных. Учитывает переназначение кроватей.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>Только поселенцы</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

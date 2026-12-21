@@ -18,7 +18,8 @@ public class CompLock : ThingComp
 
     /// <summary>
     ///   Set for a newly built door until its first tick, when the map's regions include the door and
-    ///   <see cref="ApplySurroundingsDefaults" /> can tell whether it leads to a pen or a bedroom. Not saved.
+    ///   <see cref="ApplySurroundingsDefaults" /> can tell whether it leads to a pen, a bedroom or a storeroom.
+    ///   Not saved.
     /// </summary>
     private bool checkSurroundings;
 
