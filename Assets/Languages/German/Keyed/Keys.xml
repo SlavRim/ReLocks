@@ -294,12 +294,12 @@
 
   <!-- EN: Room owners -->
   <Locks_RoomOwners>Raumbesitzer</Locks_RoomOwners>
-  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
-  <Locks_RoomOwnersDesc>Nur die Besitzer der Betten in den Räumen neben dieser Tür dürfen passieren, dazu alle, die in der Liste angehakt sind. Die Besitzer werden aktualisiert, wenn Betten neu zugewiesen werden.</Locks_RoomOwnersDesc>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass. -->
+  <Locks_RoomOwnersDesc>Nur die Besitzer der Betten in den Räumen neben dieser Tür dürfen passieren, dazu alle, die in der Liste angehakt sind. Die Besitzer werden aktualisiert, wenn Betten neu zugewiesen werden. Solange dort niemandem ein Bett gehört, darf die ganze Gruppe passieren.</Locks_RoomOwnersDesc>
   <!-- EN: Owners now: {0} -->
   <Locks_RoomOwnersCurrent>Besitzer jetzt: {0}</Locks_RoomOwnersCurrent>
-  <!-- EN: No owned bedroom next to this door. -->
-  <Locks_RoomOwnersNone>Kein zugewiesener Schlafraum neben dieser Tür.</Locks_RoomOwnersNone>
+  <!-- EN: No owned bedroom next to this door, so everyone may pass. -->
+  <Locks_RoomOwnersNone>Kein zugewiesener Schlafraum neben dieser Tür, daher darf jeder passieren.</Locks_RoomOwnersNone>
   <!-- EN: Each door uses the owners of its own rooms. -->
   <Locks_RoomOwnersPerDoor>Jede Tür nutzt die Besitzer ihrer eigenen Räume.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>Die Tür aufschließen. Nur die Tiereinstellungen gelten weiter.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>Schlafraum: nur Besitzer</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>Nur die Besitzer der Betten im Schlafraum oder Schlafsaal hinter dieser Tür (und ihre Mechanoiden) dürfen passieren. Keine Besucher, keine Tiere. Folgt Neuzuweisungen von Betten.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there. -->
+  <Locks_PresetBedroomDesc>Nur die Besitzer der Betten im Schlafraum oder Schlafsaal hinter dieser Tür (und ihre Mechanoiden) dürfen passieren. Keine Besucher, keine Tiere. Folgt Neuzuweisungen von Betten. Für alle Kolonisten offen, solange dort niemandem ein Bett gehört.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>Nur Kolonisten</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

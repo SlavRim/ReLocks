@@ -294,12 +294,12 @@
 
   <!-- EN: Room owners -->
   <Locks_RoomOwners>部屋の所有者</Locks_RoomOwners>
-  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
-  <Locks_RoomOwnersDesc>このドアに隣接する部屋のベッドの所有者と,リストでチェックした者だけが通れます.所有者はベッドの割り当てが変わると更新されます.</Locks_RoomOwnersDesc>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass. -->
+  <Locks_RoomOwnersDesc>このドアに隣接する部屋のベッドの所有者と,リストでチェックした者だけが通れます.所有者はベッドの割り当てが変わると更新されます.そこのベッドに所有者がいない間は,このグループの全員が通れます.</Locks_RoomOwnersDesc>
   <!-- EN: Owners now: {0} -->
   <Locks_RoomOwnersCurrent>現在の所有者：{0}</Locks_RoomOwnersCurrent>
-  <!-- EN: No owned bedroom next to this door. -->
-  <Locks_RoomOwnersNone>このドアの隣に所有者のいる寝室はありません.</Locks_RoomOwnersNone>
+  <!-- EN: No owned bedroom next to this door, so everyone may pass. -->
+  <Locks_RoomOwnersNone>このドアの隣に所有者のいる寝室はないので,全員が通れます.</Locks_RoomOwnersNone>
   <!-- EN: Each door uses the owners of its own rooms. -->
   <Locks_RoomOwnersPerDoor>各ドアはそれぞれの部屋の所有者を使います.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>ドアの錠を開けます.動物の設定だけは引き続き適用されます.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>寝室：所有者のみ</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>このドアの奥の寝室や宿舎のベッドの所有者(とそのメカノイド)だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there. -->
+  <Locks_PresetBedroomDesc>このドアの奥の寝室や宿舎のベッドの所有者(とそのメカノイド)だけが通れます.訪問者と動物は通れません.ベッドの割り当て変更に追従します.そこのベッドに所有者がいない間は,全入植者に開放されます.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>入植者のみ</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

@@ -785,7 +785,7 @@ public class LockOptionsDialog : Window
     {
         var closeRect = new Rect((inRect.width - CloseButtonWidth) / 2f, inRect.height - BottomButtonsHeight,
             CloseButtonWidth, BottomButtonsHeight);
-        if (Widgets.ButtonText(closeRect, "CloseButton".Translate()))
+        if (Widgets.ButtonText(closeRect, Translations.CloseButton.Translate()))
         {
             Close();
         }

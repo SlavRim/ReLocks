@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+  <!-- EN: Locks -->
+  <Locks_ModName>Locks</Locks_ModName>
+  <!-- EN: Child lock age: {0} -->
+  <Locks_ChildrenLock>아동 잠금 나이: {0}</Locks_ChildrenLock>
+  <!-- EN: Doors with a child lock keep out children younger than this age. -->
+  <Lock_ChildrenLock_Description>아동 잠금이 설정된 문은 이 나이보다 어린 아이의 통과를 막습니다.</Lock_ChildrenLock_Description>
+  <!-- EN: Always pens door -->
+  <Locks_AlwaysPensDoor>항상 우리 문으로 설정</Locks_AlwaysPensDoor>
+  <!-- EN: When enabled, every newly built door starts as a pens door, so pen animals can't pass it. -->
+  <Locks_AlwaysPensDoor_Description>활성화하면 새로 지은 모든 문이 우리 문으로 시작하므로, 우리 안의 동물은 지나갈 수 없습니다.</Locks_AlwaysPensDoor_Description>
+  <!-- EN: Anomalies ignore locks -->
+  <Locks_AnomaliesIgnoreLocks>이상 현상은 잠금 무시</Locks_AnomaliesIgnoreLocks>
+  <!-- EN: When disabled, anomalies (revenants, mutants that can open any door) respect the lock settings. -->
+  <Locks_AnomaliesIgnoreLocks_Description>비활성화하면 이상 현상(레버넌트, 어떤 문이든 여는 돌연변이)도 잠금 설정을 따릅니다.</Locks_AnomaliesIgnoreLocks_Description>
+  <!-- EN: Debug widget -->
+  <Locks_DebugWidget>디버그 위젯</Locks_DebugWidget>
+  <!-- EN: Adds debug buttons to every player door: check why a pawn can or can't use the door, and reset the lock. -->
+  <Locks_DebugWidget_Description>플레이어의 모든 문에 디버그 버튼을 추가합니다. 캐릭터가 문을 쓸 수 있거나 없는 이유를 확인하고, 잠금을 초기화할 수 있습니다.</Locks_DebugWidget_Description>
+  <!-- EN: Open the Lock tab when a door is selected -->
+  <Locks_OpenTabOnSelect>문을 선택하면 잠금 탭 열기</Locks_OpenTabOnSelect>
+  <!-- EN: When enabled, selecting a single door with a lock opens its Lock tab, unless another tab of the door is already open. -->
+  <Locks_OpenTabOnSelect_Description>활성화하면 잠금이 있는 문 하나를 선택할 때 그 문의 잠금 탭이 열립니다. 단, 문의 다른 탭이 이미 열려 있으면 열지 않습니다.</Locks_OpenTabOnSelect_Description>
+  <!-- EN: Lock -->
+  <Locks_Label>잠금</Locks_Label>
+  <!-- EN: Escaping prisoners respecting locks -->
+  <Locks_PrisonBreak>탈옥하는 죄수도 잠금을 따름</Locks_PrisonBreak>
+  <!-- EN: Rebelling slaves respecting locks -->
+  <Locks_SlaveRebel>반란을 일으킨 노예도 잠금을 따름</Locks_SlaveRebel>
+  <!-- EN: Door -->
+  <Locks_StatePrefix>문</Locks_StatePrefix>
+  <!-- EN: locked -->
+  <Locks_StateLocked>잠김</Locks_StateLocked>
+  <!-- EN: unlocked -->
+  <Locks_StateUnlocked>열림</Locks_StateUnlocked>
+  <!-- EN: Locked -->
+  <Locks_ITabLocked>잠김</Locks_ITabLocked>
+  <!-- EN: When unlocked door settings do not apply, therefore all humanoids capable of opening doors can pass. -->
+  <Locks_ITabLockedDesc>잠금이 해제되면 문 설정이 적용되지 않으므로, 문을 열 수 있는 모든 인간형이 지나갈 수 있습니다.</Locks_ITabLockedDesc>
+  <!-- EN: Let trapped pawns out -->
+  <Locks_LetTrappedOut>갇힌 캐릭터 내보내기</Locks_LetTrappedOut>
+  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting. -->
+  <Locks_LetTrappedOutDesc>활성화하면, 문이 다른 사람을 위해 열려 있는 동안 몰래 들어온 사람(주인을 따라온 애완동물, 방문객, 정착민)이 이 문으로 다시 나갈 수 있습니다. 어떻게 들어갔든 어떤 문으로도 나갈 수 없는 방에 갇힌 사람도 마찬가지입니다. 죄수, 노예, 우리 규칙으로 갇힌 동물은 계속 안에 있습니다. 적대적인 캐릭터는 별도 설정이 있습니다.</Locks_LetTrappedOutDesc>
+  <!-- EN: Pawns that slip in stay trapped -->
+  <Locks_TrappedStayIn>몰래 들어온 캐릭터는 계속 갇힘</Locks_TrappedStayIn>
+  <!-- EN: Let trapped hostiles out -->
+  <Locks_LetTrappedHostilesOut>갇힌 적대 세력 내보내기</Locks_LetTrappedHostilesOut>
+  <!-- EN: When enabled, hostile pawns (raiders, manhunters, berserk colonists) that slip through while the door is open may use this door to get back out as well. Keep it disabled to keep them locked in. -->
+  <Locks_LetTrappedHostilesOutDesc>활성화하면, 문이 열려 있는 동안 몰래 들어온 적대적인 캐릭터(약탈자, 광폭화한 동물, 광란한 정착민)도 이 문으로 다시 나갈 수 있습니다. 가두려면 비활성화해 두세요.</Locks_LetTrappedHostilesOutDesc>
+  <!-- EN: Hostiles that slip in can get back out -->
+  <Locks_TrappedHostilesLetOut>몰래 들어온 적대 세력도 다시 나갈 수 있음</Locks_TrappedHostilesLetOut>
+  <!-- EN: Open in emergencies -->
+  <Locks_EmergencyAccess>비상시 열기</Locks_EmergencyAccess>
+  <!-- EN: When enabled, colonists and slaves may pass while a room behind the door is on fire or has someone downed outside a bed who needs to be rescued, whatever the other settings. Children kept out by the child lock stay out, and so do prisoners, visitors and animals. -->
+  <Locks_EmergencyAccessDesc>활성화하면 문 뒤의 방에 불이 났거나, 침대 밖에 쓰러져 구조가 필요한 사람이 있을 때 다른 설정과 관계없이 정착민과 노예가 지나갈 수 있습니다. 아동 잠금에 막힌 아이는 계속 막히며, 죄수, 방문객, 동물도 마찬가지입니다.</Locks_EmergencyAccessDesc>
+  <!-- EN: Stays locked in emergencies -->
+  <Locks_NoEmergencyAccess>비상시에도 잠긴 채 유지</Locks_NoEmergencyAccess>
+  <!-- EN: Drafted pawns ignore the lock -->
+  <Locks_DraftedIgnoreLock>징집된 캐릭터는 잠금 무시</Locks_DraftedIgnoreLock>
+  <!-- EN: When enabled, the colony's drafted pawns (colonists, slaves, mechanoids) may pass whatever the other settings, the child lock included. -->
+  <Locks_DraftedIgnoreLockDesc>활성화하면 식민지의 징집된 캐릭터(정착민, 노예, 메카노이드)가 아동 잠금을 포함한 다른 설정과 관계없이 지나갈 수 있습니다.</Locks_DraftedIgnoreLockDesc>
+  <!-- EN: Drafted pawns follow the lock -->
+  <Locks_DraftedFollowLock>징집된 캐릭터도 잠금을 따름</Locks_DraftedFollowLock>
+  <!-- EN: Open for ordered work -->
+  <Locks_AllowDesignatedWork>지시된 작업을 위해 열기</Locks_AllowDesignatedWork>
+  <!-- EN: When enabled, the colony's workers (colonists, slaves, mechanoids) may pass to do work ordered in a room behind the door: repairing damaged or broken-down things, building, deconstructing, mining, cutting plants and other designations, and caring for patients who need tending, feeding or surgery. Only pawns assigned to that kind of work get in. A worker you give a direct order (right-click) may also pass to carry it out. The child lock still applies. -->
+  <Locks_AllowDesignatedWorkDesc>활성화하면 식민지의 일꾼(정착민, 노예, 메카노이드)이 문 뒤의 방에 지시된 작업을 하러 지나갈 수 있습니다. 손상되거나 고장 난 물건 수리, 건설, 해체, 채굴, 식물 베기 등 각종 지정 작업과 치료, 식사 수발, 수술이 필요한 환자 돌보기가 해당됩니다. 해당 종류의 작업이 배정된 캐릭터만 들어갈 수 있습니다. 직접 명령(우클릭)을 내린 일꾼도 그 명령을 수행하러 지나갈 수 있습니다. 아동 잠금은 그대로 적용됩니다.</Locks_AllowDesignatedWorkDesc>
+  <!-- EN: Stays locked for ordered work -->
+  <Locks_NoDesignatedWork>지시된 작업에도 잠긴 채 유지</Locks_NoDesignatedWork>
+  <!-- EN: Path preference -->
+  <Locks_PathPreference>경로 선호도</Locks_PathPreference>
+  <!-- EN: How much pawns avoid this door on their way somewhere. An avoided door still opens as usual: pawns go through it when there is no other way, or when the other way is much longer. Hostile pawns ignore this. -->
+  <Locks_PathPreferenceDesc>캐릭터가 어딘가로 가는 길에 이 문을 얼마나 피하는지 정합니다. 피하는 문도 평소처럼 열립니다. 다른 길이 없거나 다른 길이 훨씬 멀면 그 문을 지나갑니다. 적대적인 캐릭터는 이 설정을 무시합니다.</Locks_PathPreferenceDesc>
+  <!-- EN: Path preference: {0} -->
+  <Locks_PathPreferenceSummary>경로 선호도: {0}</Locks_PathPreferenceSummary>
+  <!-- EN: Normal -->
+  <Locks_PreferenceNormal>보통</Locks_PreferenceNormal>
+  <!-- EN: Pawns use this door like any other. -->
+  <Locks_PreferenceNormalDesc>캐릭터가 이 문을 다른 문과 똑같이 사용합니다.</Locks_PreferenceNormalDesc>
+  <!-- EN: Avoid -->
+  <Locks_PreferenceAvoid>피하기</Locks_PreferenceAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 10 cells longer. -->
+  <Locks_PreferenceAvoidDesc>다른 길이 약 10칸 이하로 더 길면 그 길로 갑니다.</Locks_PreferenceAvoidDesc>
+  <!-- EN: Strongly avoid -->
+  <Locks_PreferenceStronglyAvoid>강하게 피하기</Locks_PreferenceStronglyAvoid>
+  <!-- EN: Pawns take another way if it is no more than about 40 cells longer. -->
+  <Locks_PreferenceStronglyAvoidDesc>다른 길이 약 40칸 이하로 더 길면 그 길로 갑니다.</Locks_PreferenceStronglyAvoidDesc>
+  <!-- EN: Last resort -->
+  <Locks_PreferenceLastResort>최후의 수단</Locks_PreferenceLastResort>
+  <!-- EN: Pawns use this door only when there is no other way, or the other way is very long (over about 230 cells). -->
+  <Locks_PreferenceLastResortDesc>다른 길이 없거나 다른 길이 매우 길(약 230칸 이상) 때만 이 문을 사용합니다.</Locks_PreferenceLastResortDesc>
+  <!-- EN: When enabled, pens animals can't pass through the door. Some doors may not block animals (e.g. Animal Flap). Check "roamerCanOpen" in defs. -->
+  <Locks_ITabPensDoorDesc>활성화하면 우리 안의 동물이 문을 지나갈 수 없습니다. 일부 문은 동물을 막지 못할 수 있습니다(예: 동물 문). 정의 파일의 "roamerCanOpen"을 확인하세요.</Locks_ITabPensDoorDesc>
+  <!-- EN: Lock does not belong to {0} -->
+  <Locks_FailOnWrongUser>이 잠금은 {0}의 것이 아닙니다</Locks_FailOnWrongUser>
+  <!-- EN: Locks can't be changed -->
+  <Locks_AlertLocksCantBeChanged>잠금을 변경할 수 없음</Locks_AlertLocksCantBeChanged>
+  <!-- EN: These locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock:\n\n{0} -->
+  <Locks_AlertLocksCantBeChangedDesc>이 잠금들은 어떤 정착민도 할 수 없는 변경을 기다리고 있습니다. (이전 또는 새 설정에서) 문이 통과시켜 주는 캐릭터 중 기본 작업을 하는 캐릭터만 잠금을 바꿀 수 있습니다:\n\n{0}</Locks_AlertLocksCantBeChangedDesc>
+  <!-- EN: Some locks wait for a change no colonist can make. Only a pawn the door lets through (under the old or the new settings) who does basic work can change a lock. -->
+  <Locks_AlertLocksCantBeChangedDefaultDesc>일부 잠금이 어떤 정착민도 할 수 없는 변경을 기다리고 있습니다. (이전 또는 새 설정에서) 문이 통과시켜 주는 캐릭터 중 기본 작업을 하는 캐릭터만 잠금을 바꿀 수 있습니다.</Locks_AlertLocksCantBeChangedDefaultDesc>
+  <!-- EN: Close -->
+  <Locks_Close>닫기</Locks_Close>
+  <!-- EN: Copy -->
+  <Locks_Copy>복사</Locks_Copy>
+  <!-- EN: Paste -->
+  <Locks_Paste>붙여넣기</Locks_Paste>
+  <!-- EN: Edit -->
+  <Locks_Edit>편집</Locks_Edit>
+  <!-- EN: Locked -->
+  <Locks_Locked>잠김</Locks_Locked>
+  <!-- EN: Unlocked -->
+  <Locks_Unlocked>열림</Locks_Unlocked>
+  <!-- EN: Visitors: any -->
+  <Locks_Allies>방문객: 모두</Locks_Allies>
+  <!-- EN: Visitors: none (colony only) -->
+  <Locks_ColonyOnly>방문객: 없음 (식민지 전용)</Locks_ColonyOnly>
+  <!-- EN: Colonists: any -->
+  <Locks_AnyColonistAllowed>정착민: 모두</Locks_AnyColonistAllowed>
+  <!-- EN: Colonists: none -->
+  <Locks_ColonistNone>정착민: 없음</Locks_ColonistNone>
+  <!-- EN: Colonists: {0} allowed -->
+  <Locks_FewColonist>정착민: {0}명 허용</Locks_FewColonist>
+  <!-- EN: Colonists allowed: \n{0} -->
+  <Locks_AllowedColonist>허용된 정착민: \n{0}</Locks_AllowedColonist>
+  <!-- EN: Slaves: any -->
+  <Locks_AnySlaveAllowed>노예: 모두</Locks_AnySlaveAllowed>
+  <!-- EN: Slaves: none -->
+  <Locks_SlaveNone>노예: 없음</Locks_SlaveNone>
+  <!-- EN: Slaves: {0} allowed -->
+  <Locks_FewSlave>노예: {0}명 허용</Locks_FewSlave>
+  <!-- EN: Slaves allowed: \n{0} -->
+  <Locks_AllowedSlaves>허용된 노예: \n{0}</Locks_AllowedSlaves>
+  <!-- EN: Mechs: any -->
+  <Locks_AnyMechanoidAllowed>메카노이드: 모두</Locks_AnyMechanoidAllowed>
+  <!-- EN: Mechs: only mechanitors -->
+  <Locks_OnlyMechanitorsMechs>메카노이드: 메카니터의 것만</Locks_OnlyMechanitorsMechs>
+  <!-- EN: Mechs: {0} types allowed -->
+  <Locks_OnlyAllowedMechs>메카노이드: {0}종 허용</Locks_OnlyAllowedMechs>
+  <!-- EN: Types allowed: \n{0} -->
+  <Locks_AllowedMechsToolTip>허용된 종류: \n{0}</Locks_AllowedMechsToolTip>
+  <!-- EN: Animals: none -->
+  <Locks_NoneAnimalLabel>동물: 없음</Locks_NoneAnimalLabel>
+  <!-- EN: Animals: pens -->
+  <Locks_PensDoorLabel>동물: 우리</Locks_PensDoorLabel>
+  <!-- EN: Animals: pets -->
+  <Locks_OnlyPetLabel>동물: 애완동물</Locks_OnlyPetLabel>
+  <!-- EN: Animals: any -->
+  <Locks_AnyAnimalLabel>동물: 모두</Locks_AnyAnimalLabel>
+  <!-- EN: Any -->
+  <Locks_Any>모두</Locks_Any>
+  <!-- EN: None -->
+  <Locks_None>없음</Locks_None>
+  <!-- EN: Selected -->
+  <Locks_Selected>선택됨</Locks_Selected>
+  <!-- EN: Allowed:  -->
+  <Locks_Allowed>허용:</Locks_Allowed>
+  <!-- EN: Mechanitors -->
+  <Locks_MechanitorsOwned>메카니터</Locks_MechanitorsOwned>
+  <!-- EN: Pets door -->
+  <Locks_PetDoor>애완동물 문</Locks_PetDoor>
+  <!-- EN: Pens door -->
+  <Locks_PensDoor>우리 문</Locks_PensDoor>
+  <!-- EN: Child lock disabled -->
+  <Locks_ChildrenLockDisabled>아동 잠금 꺼짐</Locks_ChildrenLockDisabled>
+  <!-- EN: Child lock: {0} -->
+  <Locks_ChildLockFor>아동 잠금: {0}</Locks_ChildLockFor>
+  <!-- EN: colonists -->
+  <Locks_GroupColonists>정착민</Locks_GroupColonists>
+  <!-- EN: slaves -->
+  <Locks_GroupSlaves>노예</Locks_GroupSlaves>
+  <!-- EN: prisoners -->
+  <Locks_GroupPrisoners>죄수</Locks_GroupPrisoners>
+  <!-- EN: Child lock -->
+  <Locks_PrisonerChildLock>아동 잠금</Locks_PrisonerChildLock>
+  <!-- EN: Prisoner children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_PrisonerChildLockDesc>{0}세 미만의 죄수 아이는 위 설정과 관계없이 지나갈 수 없습니다. 나이는 모드 설정에서 정합니다.</Locks_PrisonerChildLockDesc>
+  <!-- EN: Prisoners -->
+  <Locks_PrisonersRow>죄수</Locks_PrisonersRow>
+  <!-- EN: Prisoners: any -->
+  <Locks_AnyPrisonerAllowed>죄수: 모두</Locks_AnyPrisonerAllowed>
+  <!-- EN: Prisoners: none -->
+  <Locks_PrisonerNone>죄수: 없음</Locks_PrisonerNone>
+  <!-- EN: Prisoners: {0} allowed -->
+  <Locks_FewPrisoner>죄수: {0}명 허용</Locks_FewPrisoner>
+  <!-- EN: Prisoners allowed: \n{0} -->
+  <Locks_AllowedPrisoners>허용된 죄수: \n{0}</Locks_AllowedPrisoners>
+  <!-- EN: Prisoners: cell owners -->
+  <Locks_RoomOwnersPrisoner>죄수: 감방 주인</Locks_RoomOwnersPrisoner>
+  <!-- EN: Prison cell -->
+  <Locks_PresetPrisonCell>감방</Locks_PresetPrisonCell>
+  <!-- EN: Colonists may pass; of the prisoners, only those assigned to a bed behind this door. No visitors, no animals. Follows bed reassignments. -->
+  <Locks_PresetPrisonCellDesc>정착민은 지나갈 수 있습니다. 죄수 중에서는 이 문 뒤의 침대를 배정받은 죄수만 지나갈 수 있습니다. 방문객과 동물은 안 됩니다. 침대 재배정을 따라갑니다.</Locks_PresetPrisonCellDesc>
+  <!-- EN: Prisoners allowed -->
+  <Locks_PresetPrisonersAllowed>죄수 허용</Locks_PresetPrisonersAllowed>
+  <!-- EN: Let all prisoners through, e.g. into a prison yard or dining room. Escaping prisoners can use the door too. Other settings stay as they are. -->
+  <Locks_PresetPrisonersAllowedDesc>죄수 전원을 통과시킵니다. 예를 들어 교도소 마당이나 식당으로 갈 때 씁니다. 탈옥하는 죄수도 이 문을 쓸 수 있습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetPrisonersAllowedDesc>
+  <!-- EN: Child lock -->
+  <Locks_ColonistChildLock>아동 잠금</Locks_ColonistChildLock>
+  <!-- EN: Colonist children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_ColonistChildLockDesc>{0}세 미만의 정착민 아이는 위 설정과 관계없이 지나갈 수 없습니다. 나이는 모드 설정에서 정합니다.</Locks_ColonistChildLockDesc>
+  <!-- EN: Child lock -->
+  <Locks_SlaveChildLock>아동 잠금</Locks_SlaveChildLock>
+  <!-- EN: Slave children younger than {0} may not pass, whatever the setting above. The age is set in the mod options. -->
+  <Locks_SlaveChildLockDesc>{0}세 미만의 노예 아이는 위 설정과 관계없이 지나갈 수 없습니다. 나이는 모드 설정에서 정합니다.</Locks_SlaveChildLockDesc>
+  <!-- EN: General -->
+  <Locks_GeneralRow>일반</Locks_GeneralRow>
+  <!-- EN: Colonists -->
+  <Locks_ColonistRow>정착민</Locks_ColonistRow>
+  <!-- EN: Slaves -->
+  <Locks_SlavesRow>노예</Locks_SlavesRow>
+  <!-- EN: Mechs -->
+  <Locks_MechsRow>메카노이드</Locks_MechsRow>
+  <!-- EN: Animals -->
+  <Locks_AnimalsRow>동물</Locks_AnimalsRow>
+  <!-- EN: Visitors -->
+  <Locks_VisitorsRow>방문객</Locks_VisitorsRow>
+  <!-- EN: Guests, traders and allies may pass, along with their animals and mechs. Prisoners and wild people may not. -->
+  <Locks_VisitorsAnyDesc>손님, 상인, 동맹은 자신의 동물 및 메카노이드와 함께 지나갈 수 있습니다. 죄수와 야생인은 지나갈 수 없습니다.</Locks_VisitorsAnyDesc>
+  <!-- EN: Only members of your colony may pass. Guests, traders and allies are kept out, and so are their animals and mechs. -->
+  <Locks_VisitorsNoneDesc>식민지 구성원만 지나갈 수 있습니다. 손님, 상인, 동맹은 물론 그들의 동물과 메카노이드도 막습니다.</Locks_VisitorsNoneDesc>
+  <!-- EN: Colony and friendly animals may pass. With visitors forbidden, animals of other factions are kept out. -->
+  <Locks_AnimalsAnyDesc>식민지 동물과 우호적인 동물이 지나갈 수 있습니다. 방문객을 금지하면 다른 세력의 동물은 막습니다.</Locks_AnimalsAnyDesc>
+  <!-- EN: No animals may pass. -->
+  <Locks_AnimalsNoneDesc>어떤 동물도 지나갈 수 없습니다.</Locks_AnimalsNoneDesc>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. -->
+  <Locks_AnimalsPetsDesc>개나 고양이 같은 식민지의 작은 동물만 지나갈 수 있습니다.</Locks_AnimalsPetsDesc>
+  <!-- EN: Animal rules apply even when the door is unlocked. An animal led on a rope may always pass with a handler who can use the door. -->
+  <Locks_AnimalsHint>동물 규칙은 문이 열려 있어도 적용됩니다. 밧줄에 이끌린 동물은 문을 쓸 수 있는 조련사와 함께라면 언제든 지나갈 수 있습니다.</Locks_AnimalsHint>
+  <!-- EN: Locks: Debug Check -->
+  <Locks_DebugCheck>Locks: 디버그 확인</Locks_DebugCheck>
+  <!-- EN: Check if selected pawn can use door. Window also contains debug information which should be shared with locks developer. -->
+  <Locks_DebugCheck_Desc>선택한 캐릭터가 문을 쓸 수 있는지 확인합니다. 창에는 Locks 개발자에게 공유해야 할 디버그 정보도 들어 있습니다.</Locks_DebugCheck_Desc>
+  <!-- EN: Save -->
+  <Locks_SaveDebug>저장</Locks_SaveDebug>
+  <!-- EN: Locks: Debug Reset -->
+  <Locks_ForceReset>Locks: 디버그 초기화</Locks_ForceReset>
+  <!-- EN: DEBUG: Force reinitialize locks data to default state -->
+  <Locks_ForceReset_Desc>디버그: 잠금 데이터를 강제로 기본 상태로 다시 초기화합니다</Locks_ForceReset_Desc>
+  <!-- EN: Select a pawn to check against this door. -->
+  <Locks_DebugNoPawn>이 문으로 확인할 캐릭터를 선택하세요.</Locks_DebugNoPawn>
+  <!-- EN: {0} doors -->
+  <Locks_MultipleDoors>문 {0}개</Locks_MultipleDoors>
+  <!-- EN: Only colony mechs whose overseer is allowed to use this door (see the Colonist tab) can pass. -->
+  <Locks_MechanitorsHint>감독자가 이 문을 쓸 수 있는 식민지 메카노이드만 지나갈 수 있습니다(정착민 탭 참고).</Locks_MechanitorsHint>
+  <!-- EN: Copy this door's lock settings. -->
+  <Locks_CopyDesc>이 문의 잠금 설정을 복사합니다.</Locks_CopyDesc>
+  <!-- EN: Paste the copied lock settings to the selected doors. -->
+  <Locks_PasteDesc>복사한 잠금 설정을 선택한 문에 붙여넣습니다.</Locks_PasteDesc>
+  <!-- EN: No lock settings copied yet. -->
+  <Locks_ClipboardEmpty>아직 복사한 잠금 설정이 없습니다.</Locks_ClipboardEmpty>
+  <!-- EN: Link lock settings -->
+  <Locks_LinkSettings>잠금 설정 연결</Locks_LinkSettings>
+  <!-- EN: Link the selected doors so they share lock settings: locking, editing or pasting on one door changes all of them. A pawn still has to visit each door to apply the change.\n\nDoors joining an existing link take its settings; otherwise the settings of the first selected door are used. -->
+  <Locks_LinkSettingsDesc>선택한 문들을 연결해 잠금 설정을 공유합니다. 한 문에서 잠그거나 편집하거나 붙여넣으면 모든 문이 바뀝니다. 변경을 적용하려면 캐릭터가 각 문을 직접 찾아가야 합니다.\n\n기존 연결에 합류하는 문은 그 연결의 설정을 따르고, 그렇지 않으면 처음 선택한 문의 설정을 씁니다.</Locks_LinkSettingsDesc>
+  <!-- EN: Select at least two doors to link. -->
+  <Locks_LinkSelectTwo>연결하려면 문을 두 개 이상 선택하세요.</Locks_LinkSelectTwo>
+  <!-- EN: The selected doors are already linked. -->
+  <Locks_AlreadyLinked>선택한 문들은 이미 연결되어 있습니다.</Locks_AlreadyLinked>
+  <!-- EN: {0} doors now share lock settings. -->
+  <Locks_LinkedMessage>문 {0}개가 이제 잠금 설정을 공유합니다.</Locks_LinkedMessage>
+  <!-- EN: Unlink lock settings -->
+  <Locks_UnlinkSettings>잠금 설정 연결 해제</Locks_UnlinkSettings>
+  <!-- EN: Stop sharing lock settings with the linked doors. This door keeps its current settings. -->
+  <Locks_UnlinkSettingsDesc>연결된 문들과 잠금 설정 공유를 중단합니다. 이 문은 현재 설정을 유지합니다.</Locks_UnlinkSettingsDesc>
+  <!-- EN: Select linked doors -->
+  <Locks_SelectLinked>연결된 문 선택</Locks_SelectLinked>
+  <!-- EN: Select every door whose lock settings are linked with this one. -->
+  <Locks_SelectLinkedDesc>이 문과 잠금 설정이 연결된 모든 문을 선택합니다.</Locks_SelectLinkedDesc>
+  <!-- EN: Settings linked with {0} other doors -->
+  <Locks_LinkedWith>다른 문 {0}개와 설정이 연결됨</Locks_LinkedWith>
+  <!-- EN: Emergency behind the door: open to colonists -->
+  <Locks_EmergencyActive>문 뒤에 비상 상황: 정착민에게 열림</Locks_EmergencyActive>
+  <!-- EN: Work to do behind the door: open to workers -->
+  <Locks_DesignatedWorkActive>문 뒤에 할 일이 있음: 일꾼에게 열림</Locks_DesignatedWorkActive>
+  <!-- EN: Changes made here, including locking and unlocking, also apply to the linked doors. A pawn applies them at each door. -->
+  <Locks_LinkedTabDesc>여기서 한 변경(잠금과 해제 포함)은 연결된 문에도 적용됩니다. 캐릭터가 각 문에서 변경을 적용합니다.</Locks_LinkedTabDesc>
+  <!-- EN: (+{0} linked) -->
+  <Locks_PlusLinked>(+연결 {0}개)</Locks_PlusLinked>
+  <!-- EN: Room owners -->
+  <Locks_RoomOwners>방 주인</Locks_RoomOwners>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass. -->
+  <Locks_RoomOwnersDesc>이 문 옆 방에 있는 침대의 주인과 목록에서 체크한 사람만 지나갈 수 있습니다. 침대가 재배정되면 주인 목록이 갱신됩니다. 그곳의 침대를 가진 사람이 없는 동안에는 이 그룹의 모든 사람이 지나갈 수 있습니다.</Locks_RoomOwnersDesc>
+  <!-- EN: Owners now: {0} -->
+  <Locks_RoomOwnersCurrent>현재 주인: {0}</Locks_RoomOwnersCurrent>
+  <!-- EN: No owned bedroom next to this door, so everyone may pass. -->
+  <Locks_RoomOwnersNone>이 문 옆에 주인이 있는 침실이 없으므로 누구나 지나갈 수 있습니다.</Locks_RoomOwnersNone>
+  <!-- EN: Each door uses the owners of its own rooms. -->
+  <Locks_RoomOwnersPerDoor>각 문은 자기 방의 주인을 기준으로 합니다.</Locks_RoomOwnersPerDoor>
+  <!-- EN: Also allowed: -->
+  <Locks_RoomOwnersExtra>추가로 허용:</Locks_RoomOwnersExtra>
+  <!-- EN: Wardens -->
+  <Locks_Wardens>간수</Locks_Wardens>
+  <!-- EN: Only colonists assigned to warden work may pass, plus anyone ticked in the list. It follows the work tab: assigning or unassigning warden work changes who gets in. -->
+  <Locks_WardensDesc>간수 작업이 배정된 정착민과 목록에서 체크한 사람만 지나갈 수 있습니다. 작업 탭을 따라가므로, 간수 작업을 배정하거나 해제하면 들어갈 수 있는 사람이 바뀝니다.</Locks_WardensDesc>
+  <!-- EN: Wardens now: {0} -->
+  <Locks_WardensCurrent>현재 간수: {0}</Locks_WardensCurrent>
+  <!-- EN: No colonist on this map does warden work. -->
+  <Locks_WardensNone>이 지도에는 간수 작업을 하는 정착민이 없습니다.</Locks_WardensNone>
+  <!-- EN: Colonists: room owners -->
+  <Locks_RoomOwnersColonist>정착민: 방 주인</Locks_RoomOwnersColonist>
+  <!-- EN: Colonists: wardens -->
+  <Locks_WardensColonist>정착민: 간수</Locks_WardensColonist>
+  <!-- EN: Slaves: room owners -->
+  <Locks_RoomOwnersSlave>노예: 방 주인</Locks_RoomOwnersSlave>
+  <!-- EN: Presets -->
+  <Locks_Presets>프리셋</Locks_Presets>
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDesc>미리 만들어 둔 잠금 설정을 적용합니다.</Locks_PresetsDesc>
+  <!-- EN: Apply suggested: {0} -->
+  <Locks_ApplySuggested>추천 적용: {0}</Locks_ApplySuggested>
+  <!-- EN: Applies the presets that fit where this door leads: "Bedroom: owners only" for a door into a bedroom or barracks, "No visitors" for a door into a storeroom, "No animals" for a door into an animal pen. -->
+  <Locks_ApplySuggestedDesc>이 문이 향하는 곳에 맞는 프리셋을 적용합니다. 침실이나 막사로 가는 문에는 "침실: 주인만", 창고로 가는 문에는 "방문객 금지", 동물 우리로 가는 문에는 "동물 금지"입니다.</Locks_ApplySuggestedDesc>
+  <!-- EN: (current) -->
+  <Locks_PresetActive>(현재)</Locks_PresetActive>
+  <!-- EN: Everyone -->
+  <Locks_PresetEveryone>모두</Locks_PresetEveryone>
+  <!-- EN: Reset to the default: colonists, slaves, visitors, animals and mechs may all pass. Prisoners may not. -->
+  <Locks_PresetEveryoneDesc>기본값으로 되돌립니다. 정착민, 노예, 방문객, 동물, 메카노이드는 모두 지나갈 수 있고 죄수는 지나갈 수 없습니다.</Locks_PresetEveryoneDesc>
+  <!-- EN: Unlocked -->
+  <Locks_PresetUnlocked>열림</Locks_PresetUnlocked>
+  <!-- EN: Unlock the door. Only the animal settings still apply. -->
+  <Locks_PresetUnlockedDesc>문을 엽니다. 동물 설정만 계속 적용됩니다.</Locks_PresetUnlockedDesc>
+  <!-- EN: Bedroom: owners only -->
+  <Locks_PresetBedroom>침실: 주인만</Locks_PresetBedroom>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there. -->
+  <Locks_PresetBedroomDesc>이 문 뒤 침실이나 막사에 있는 침대의 주인(과 그들의 메카노이드)만 지나갈 수 있습니다. 방문객과 동물은 안 됩니다. 침대 재배정을 따라갑니다. 그곳의 침대를 가진 사람이 없는 동안에는 모든 정착민에게 열립니다.</Locks_PresetBedroomDesc>
+  <!-- EN: Colonists only -->
+  <Locks_PresetColonistsOnly>정착민 전용</Locks_PresetColonistsOnly>
+  <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->
+  <Locks_PresetColonistsOnlyDesc>자유 정착민만 지나갈 수 있습니다. 노예, 죄수, 방문객, 동물, 메카노이드는 안 됩니다.</Locks_PresetColonistsOnlyDesc>
+  <!-- EN: No visitors -->
+  <Locks_PresetNoVisitors>방문객 금지</Locks_PresetNoVisitors>
+  <!-- EN: Keep visitors, traders and allies out. Other settings stay as they are. -->
+  <Locks_PresetNoVisitorsDesc>방문객, 상인, 동맹을 막습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetNoVisitorsDesc>
+  <!-- EN: No slaves -->
+  <Locks_PresetNoSlaves>노예 금지</Locks_PresetNoSlaves>
+  <!-- EN: Keep slaves out. Other settings stay as they are. -->
+  <Locks_PresetNoSlavesDesc>노예를 막습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetNoSlavesDesc>
+  <!-- EN: No animals -->
+  <Locks_PresetNoAnimals>동물 금지</Locks_PresetNoAnimals>
+  <!-- EN: Keep all animals out. Other settings stay as they are. -->
+  <Locks_PresetNoAnimalsDesc>모든 동물을 막습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetNoAnimalsDesc>
+  <!-- EN: Pets only -->
+  <Locks_PresetPetsOnly>애완동물만</Locks_PresetPetsOnly>
+  <!-- EN: Only small colony animals, like dogs and cats, may pass. Other settings stay as they are. -->
+  <Locks_PresetPetsOnlyDesc>개나 고양이 같은 식민지의 작은 동물만 지나갈 수 있습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetPetsOnlyDesc>
+  <!-- EN: Pen gate -->
+  <Locks_PresetPenGate>우리 출입구</Locks_PresetPenGate>
+  <!-- EN: Pen animals stay in, other animals may pass. Other settings stay as they are. -->
+  <Locks_PresetPenGateDesc>우리 안의 동물은 안에 머물고, 다른 동물은 지나갈 수 있습니다. 다른 설정은 그대로 유지됩니다.</Locks_PresetPenGateDesc>
+  <!-- EN: Waiting for a colonist to lock the door -->
+  <Locks_PendingLock>정착민이 문을 잠그기를 기다리는 중</Locks_PendingLock>
+  <!-- EN: Waiting for a colonist to unlock the door -->
+  <Locks_PendingUnlock>정착민이 문을 열기를 기다리는 중</Locks_PendingUnlock>
+  <!-- EN: Waiting for a colonist to apply the new settings -->
+  <Locks_PendingSettings>정착민이 새 설정을 적용하기를 기다리는 중</Locks_PendingSettings>
+  <!-- EN: Change pending, but no colonist can make it! -->
+  <Locks_PendingBlocked>변경이 대기 중이지만, 변경할 수 있는 정착민이 없습니다!</Locks_PendingBlocked>
+  <!-- EN: Colonists, slaves, visitors and animals follow the new settings right away. Prisoners, enemies and pawns in a mental state still face the old lock until a colonist who does basic work changes it at the door. -->
+  <Locks_PendingDesc>정착민, 노예, 방문객, 동물은 새 설정을 즉시 따릅니다. 죄수, 적, 정신 붕괴 상태의 캐릭터는 기본 작업을 하는 정착민이 문에서 잠금을 바꿀 때까지 이전 잠금을 그대로 적용받습니다.</Locks_PendingDesc>
+  <!-- EN: No colonist on this map who does basic work may change this lock. A pawn can change it when the door lets them through under the old or the new settings. Allow someone through, or enable basic work for a pawn who is allowed. -->
+  <Locks_PendingBlockedDesc>이 지도에는 기본 작업을 하면서 이 잠금을 바꿀 수 있는 정착민이 없습니다. (이전 또는 새 설정에서) 문이 통과시켜 주는 캐릭터는 잠금을 바꿀 수 있습니다. 누군가를 통과시키거나, 허용된 캐릭터의 기본 작업을 활성화하세요.</Locks_PendingBlockedDesc>
+  <!-- EN: Unlocked: everyone who can open doors may pass. Only the animal settings still apply. -->
+  <Locks_ITabUnlockedDesc>열림: 문을 열 수 있는 모든 이가 지나갈 수 있습니다. 동물 설정만 계속 적용됩니다.</Locks_ITabUnlockedDesc>
+  <!-- EN: Locked: only those allowed on the other pages may pass. -->
+  <Locks_GeneralLockedDesc>잠김: 다른 페이지에서 허용된 이들만 지나갈 수 있습니다.</Locks_GeneralLockedDesc>
+  <!-- EN: This door is locked: only those its settings allow may pass.\n\nClick to unlock. -->
+  <Locks_GizmoLockedDesc>이 문은 잠겨 있습니다. 설정이 허용한 이들만 지나갈 수 있습니다.\n\n클릭하면 엽니다.</Locks_GizmoLockedDesc>
+  <!-- EN: This door is unlocked: everyone who can open doors may pass. Animal settings still apply.\n\nClick to lock. -->
+  <Locks_GizmoUnlockedDesc>이 문은 열려 있습니다. 문을 열 수 있는 모든 이가 지나갈 수 있습니다. 동물 설정은 계속 적용됩니다.\n\n클릭하면 잠급니다.</Locks_GizmoUnlockedDesc>
+  <!-- EN: Right-click for all lock settings. With several doors selected, the settings apply to all of them. -->
+  <Locks_GizmoHint>우클릭하면 모든 잠금 설정이 열립니다. 문을 여러 개 선택하면 설정이 모두에 적용됩니다.</Locks_GizmoHint>
+  <!-- EN: Click to edit. -->
+  <Locks_ClickToEdit>클릭하여 편집합니다.</Locks_ClickToEdit>
+  <!-- EN: Lock settings copied. -->
+  <Locks_CopiedMessage>잠금 설정을 복사했습니다.</Locks_CopiedMessage>
+  <!-- EN: Paste the copied lock settings to this door. -->
+  <Locks_PasteTabDesc>복사한 잠금 설정을 이 문에 붙여넣습니다.</Locks_PasteTabDesc>
+  <!-- EN: Open all lock settings of this door.\n\nTip: right-click the lock button to edit several selected doors at once. -->
+  <Locks_EditDesc>이 문의 모든 잠금 설정을 엽니다.\n\n팁: 잠금 버튼을 우클릭하면 선택한 여러 문을 한꺼번에 편집할 수 있습니다.</Locks_EditDesc>
+  <!-- EN: child lock -->
+  <Locks_ChildLockShort>아동 잠금</Locks_ChildLockShort>
+  <!-- EN: Children younger than {0} in these groups may not pass, whatever the other settings. The age is set in the mod options. -->
+  <Locks_ChildLockSummaryDesc>이 그룹의 {0}세 미만 아이는 다른 설정과 관계없이 지나갈 수 없습니다. 나이는 모드 설정에서 정합니다.</Locks_ChildLockSummaryDesc>
+  <!-- EN: Apply a ready-made set of lock settings. -->
+  <Locks_PresetsDialogDesc>미리 만들어 둔 잠금 설정을 적용합니다.</Locks_PresetsDialogDesc>
+  <!-- EN: Who may pass (click a line to change it): -->
+  <Locks_SummaryHeader>누가 지나갈 수 있는지 (줄을 클릭해 변경):</Locks_SummaryHeader>
+  <!-- EN: Showing the settings of {0}. Any change gives all {1} doors these settings. -->
+  <Locks_MultipleDoorsNote>{0}의 설정을 표시 중입니다. 무엇을 바꾸든 문 {1}개 전부에 이 설정이 적용됩니다.</Locks_MultipleDoorsNote>
+  <!-- EN: Changes apply right away, but a colonist has to visit the door to change the lock. -->
+  <Locks_ApplyNote>변경은 즉시 적용되지만, 잠금을 바꾸려면 정착민이 문을 찾아가야 합니다.</Locks_ApplyNote>
+  <!-- EN: {0} selected -->
+  <Locks_SelectedCount>{0}명 선택됨</Locks_SelectedCount>
+  <!-- EN: All -->
+  <Locks_SelectAll>전체</Locks_SelectAll>
+  <!-- EN: Tick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectAllDesc>목록의 모든 항목을 체크합니다. 검색 중에는 일치하는 항목만 체크합니다.</Locks_SelectAllDesc>
+  <!-- EN: None -->
+  <Locks_SelectNone>해제</Locks_SelectNone>
+  <!-- EN: Untick every entry in the list. With a search, only the matching ones. -->
+  <Locks_SelectNoneDesc>목록의 모든 항목 체크를 해제합니다. 검색 중에는 일치하는 항목만 해제합니다.</Locks_SelectNoneDesc>
+  <!-- EN: Nobody of this group is on the map. -->
+  <Locks_NoCandidates>이 그룹에 속한 이가 지도에 없습니다.</Locks_NoCandidates>
+  <!-- EN: (room owner) -->
+  <Locks_RoomOwnerTag>(방 주인)</Locks_RoomOwnerTag>
+  <!-- EN: (warden) -->
+  <Locks_WardenTag>(간수)</Locks_WardenTag>
+  <!-- EN: (dead) -->
+  <Locks_DeadTag>(사망)</Locks_DeadTag>
+  <!-- EN: Everyone in this group may pass. -->
+  <Locks_AccessAnyDesc>이 그룹의 모든 이가 지나갈 수 있습니다.</Locks_AccessAnyDesc>
+  <!-- EN: Only the pawns ticked below may pass. -->
+  <Locks_AccessSelectedDesc>아래에서 체크한 캐릭터만 지나갈 수 있습니다.</Locks_AccessSelectedDesc>
+  <!-- EN: No one in this group may pass. -->
+  <Locks_AccessNoneDesc>이 그룹에서는 아무도 지나갈 수 없습니다.</Locks_AccessNoneDesc>
+  <!-- EN: Every friendly mech may pass. With visitors forbidden, mechs of other factions are kept out. -->
+  <Locks_MechsAnyDesc>우호적인 모든 메카노이드가 지나갈 수 있습니다. 방문객을 금지하면 다른 세력의 메카노이드는 막습니다.</Locks_MechsAnyDesc>
+  <!-- EN: Only colony mechs of the types ticked below may pass. -->
+  <Locks_MechsSelectedDesc>아래에서 체크한 종류의 식민지 메카노이드만 지나갈 수 있습니다.</Locks_MechsSelectedDesc>
+  <!-- EN: No mechs may pass. -->
+  <Locks_MechsNoneDesc>어떤 메카노이드도 지나갈 수 없습니다.</Locks_MechsNoneDesc>
+  <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_PrisonBreak_Description>활성화하면 탈옥하는 죄수는 자신을 통과시키는 문만 쓸 수 있습니다. 비활성화하면 기본 게임처럼 어떤 문이든 엽니다.</Locks_PrisonBreak_Description>
+  <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
+  <Locks_SlaveRebel_Description>활성화하면 반란을 일으킨 노예는 자신을 통과시키는 문만 쓸 수 있습니다. 비활성화하면 기본 게임처럼 어떤 문이든 엽니다.</Locks_SlaveRebel_Description>
+  <!-- EN: Reset to defaults -->
+  <Locks_ResetSettings>기본값으로 초기화</Locks_ResetSettings>
+  <!-- EN: Debug report saved to {0} -->
+  <Locks_DebugSaved>디버그 보고서를 {0}에 저장했습니다</Locks_DebugSaved>
+  <!-- EN: Could not save the debug report: {0} -->
+  <Locks_DebugSaveFailed>디버그 보고서를 저장하지 못했습니다: {0}</Locks_DebugSaveFailed>
+</LanguageData>

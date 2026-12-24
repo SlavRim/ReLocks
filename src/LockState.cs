@@ -71,6 +71,13 @@ public struct DoorAllowed : IEquatable<DoorAllowed>, IMarkdown
             return false;
         }
 
+        // Nobody owns the rooms (an unassigned bedroom, or no bedroom at all): nobody could ever get in, so the
+        // door lets everyone of this group pass until someone claims a bed.
+        if (roomOwners.Count == 0)
+        {
+            return true;
+        }
+
         for (var i = 0; i < roomOwners.Count; i++)
         {
             if (roomOwners[i] == pawn)

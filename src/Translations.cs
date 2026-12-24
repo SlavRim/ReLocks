@@ -257,6 +257,8 @@ internal static class Translations
     public const string ForceResetDescription = "Locks_ForceReset_Desc";
     public const string SaveDebug = "Locks_SaveDebug";
     public const string Close = "Locks_Close";
+    /// <summary>The game's own "Close" label.</summary>
+    public const string CloseButton = nameof(CloseButton);
     public const string DebugSaved = "Locks_DebugSaved";
     public const string DebugSaveFailed = "Locks_DebugSaveFailed";
     #endregion

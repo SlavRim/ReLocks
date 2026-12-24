@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- EN: lock/unlock door -->
+  <Locks_Flick.label>문 잠금/해제</Locks_Flick.label>
+  <!-- EN: lock/unlock -->
+  <Locks_Flick.verb>잠그기/열기</Locks_Flick.verb>
+  <!-- EN: locking/unlocking -->
+  <Locks_Flick.gerund>잠그는 중/여는 중</Locks_Flick.gerund>
+</LanguageData>

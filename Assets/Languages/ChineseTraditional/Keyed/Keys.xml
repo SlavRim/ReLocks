@@ -294,12 +294,12 @@
 
   <!-- EN: Room owners -->
   <Locks_RoomOwners>房間擁有者</Locks_RoomOwners>
-  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
-  <Locks_RoomOwnersDesc>只有此門旁房間裡床鋪的擁有者可以通過，另加清單中勾選的人。床位重新分配時擁有者會自動更新。</Locks_RoomOwnersDesc>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass. -->
+  <Locks_RoomOwnersDesc>只有此門旁房間裡床鋪的擁有者可以通過，另加清單中勾選的人。床位重新分配時擁有者會自動更新。無人擁有那裡的床位時，此組所有人都可通過。</Locks_RoomOwnersDesc>
   <!-- EN: Owners now: {0} -->
   <Locks_RoomOwnersCurrent>目前擁有者：{0}</Locks_RoomOwnersCurrent>
-  <!-- EN: No owned bedroom next to this door. -->
-  <Locks_RoomOwnersNone>此門旁沒有已分配的臥室。</Locks_RoomOwnersNone>
+  <!-- EN: No owned bedroom next to this door, so everyone may pass. -->
+  <Locks_RoomOwnersNone>此門旁沒有已分配的臥室，所以所有人都可通過。</Locks_RoomOwnersNone>
   <!-- EN: Each door uses the owners of its own rooms. -->
   <Locks_RoomOwnersPerDoor>每扇門使用各自房間的擁有者。</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>解開門鎖。只有動物設定仍然生效。</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>臥室：僅限擁有者</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>只有此門後臥室或通鋪中床位的擁有者（及其機械族）可以通過。不准訪客，不准動物。會隨床位重新分配而更新。</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there. -->
+  <Locks_PresetBedroomDesc>只有此門後臥室或通鋪中床位的擁有者（及其機械族）可以通過。不准訪客，不准動物。會隨床位重新分配而更新。無人擁有那裡的床位時，對所有殖民者開放。</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>僅限殖民者</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->

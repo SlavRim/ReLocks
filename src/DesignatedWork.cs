@@ -170,6 +170,44 @@ public class DesignatedWork
             return thing.Spawned && thing.Position.GetRoom(map) is { } room && rooms.Contains(room);
         }
 
+        // Something to build or take apart that stands in a cell without a room (a conduit under a wall, a wall
+        // itself): the builder works from the cells next to it, so a room next to those cells counts.
+        bool InRoomsOrBeside(Thing thing)
+        {
+            if (!thing.Spawned)
+            {
+                return false;
+            }
+
+            foreach (var cell in thing.OccupiedRect())
+            {
+                if (!cell.InBounds(map))
+                {
+                    continue;
+                }
+
+                if (cell.GetRoom(map) is { } room)
+                {
+                    if (rooms.Contains(room))
+                    {
+                        return true;
+                    }
+
+                    continue;
+                }
+
+                foreach (var next in GenAdj.CellsAdjacentCardinal(cell, Rot4.North, IntVec2.One))
+                {
+                    if (next.InBounds(map) && next.GetRoom(map) is { } nextRoom && rooms.Contains(nextRoom))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         void Add(WorkTypeDef? type)
         {
             if (type is not null && !types.Contains(type))
@@ -203,11 +241,21 @@ public class DesignatedWork
             }
         }
 
+        // A blueprint to install or reinstall something: the pawn first fetches the minified item (or the building
+        // that is being reinstalled), which may lie behind the door while the blueprint is somewhere else.
+        if (!types.Contains(construction) &&
+            map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Any(thing =>
+                thing is Blueprint_Install { MiniToInstallOrBuildingToReinstall: { } toMove } &&
+                thing.Faction == faction && InRooms(toMove)))
+        {
+            Add(construction);
+        }
+
         if (!types.Contains(construction) &&
             (map.listerThings.ThingsInGroup(ThingRequestGroup.Blueprint).Any(thing =>
-                 thing.Faction == faction && InRooms(thing)) ||
+                 thing.Faction == faction && InRoomsOrBeside(thing)) ||
              map.listerThings.ThingsInGroup(ThingRequestGroup.BuildingFrame).Any(thing =>
-                 thing.Faction == faction && InRooms(thing))))
+                 thing.Faction == faction && InRoomsOrBeside(thing))))
         {
             Add(construction);
         }

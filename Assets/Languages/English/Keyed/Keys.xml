@@ -154,9 +154,9 @@
   <Locks_PlusLinked>(+{0} linked)</Locks_PlusLinked>
 
   <Locks_RoomOwners>Room owners</Locks_RoomOwners>
-  <Locks_RoomOwnersDesc>Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned.</Locks_RoomOwnersDesc>
+  <Locks_RoomOwnersDesc>Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass.</Locks_RoomOwnersDesc>
   <Locks_RoomOwnersCurrent>Owners now: {0}</Locks_RoomOwnersCurrent>
-  <Locks_RoomOwnersNone>No owned bedroom next to this door.</Locks_RoomOwnersNone>
+  <Locks_RoomOwnersNone>No owned bedroom next to this door, so everyone may pass.</Locks_RoomOwnersNone>
   <Locks_RoomOwnersPerDoor>Each door uses the owners of its own rooms.</Locks_RoomOwnersPerDoor>
   <Locks_RoomOwnersExtra>Also allowed:</Locks_RoomOwnersExtra>
   <Locks_Wardens>Wardens</Locks_Wardens>
@@ -177,7 +177,7 @@
   <Locks_PresetUnlocked>Unlocked</Locks_PresetUnlocked>
   <Locks_PresetUnlockedDesc>Unlock the door. Only the animal settings still apply.</Locks_PresetUnlockedDesc>
   <Locks_PresetBedroom>Bedroom: owners only</Locks_PresetBedroom>
-  <Locks_PresetBedroomDesc>Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments.</Locks_PresetBedroomDesc>
+  <Locks_PresetBedroomDesc>Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there.</Locks_PresetBedroomDesc>
   <Locks_PresetColonistsOnly>Colonists only</Locks_PresetColonistsOnly>
   <Locks_PresetColonistsOnlyDesc>Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs.</Locks_PresetColonistsOnlyDesc>
   <Locks_PresetNoVisitors>No visitors</Locks_PresetNoVisitors>

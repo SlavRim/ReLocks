@@ -294,12 +294,12 @@
 
   <!-- EN: Room owners -->
   <Locks_RoomOwners>Propriétaires de la pièce</Locks_RoomOwners>
-  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. -->
-  <Locks_RoomOwnersDesc>Seuls les propriétaires des lits des pièces voisines de cette porte peuvent passer, plus tous ceux cochés dans la liste. Les propriétaires sont mis à jour quand les lits sont réattribués.</Locks_RoomOwnersDesc>
+  <!-- EN: Only the owners of the beds in the rooms next to this door may pass, plus anyone ticked in the list. The owners are kept up to date when beds are reassigned. While no one owns a bed there, everyone of this group may pass. -->
+  <Locks_RoomOwnersDesc>Seuls les propriétaires des lits des pièces voisines de cette porte peuvent passer, plus tous ceux cochés dans la liste. Les propriétaires sont mis à jour quand les lits sont réattribués. Tant que personne n'y possède de lit, tout le groupe peut passer.</Locks_RoomOwnersDesc>
   <!-- EN: Owners now: {0} -->
   <Locks_RoomOwnersCurrent>Propriétaires actuels : {0}</Locks_RoomOwnersCurrent>
-  <!-- EN: No owned bedroom next to this door. -->
-  <Locks_RoomOwnersNone>Aucune chambre attribuée à côté de cette porte.</Locks_RoomOwnersNone>
+  <!-- EN: No owned bedroom next to this door, so everyone may pass. -->
+  <Locks_RoomOwnersNone>Aucune chambre attribuée à côté de cette porte : tout le monde peut passer.</Locks_RoomOwnersNone>
   <!-- EN: Each door uses the owners of its own rooms. -->
   <Locks_RoomOwnersPerDoor>Chaque porte utilise les propriétaires de ses propres pièces.</Locks_RoomOwnersPerDoor>
   <!-- EN: Also allowed: -->
@@ -339,8 +339,8 @@
   <Locks_PresetUnlockedDesc>Déverrouiller la porte. Seuls les réglages des animaux s'appliquent encore.</Locks_PresetUnlockedDesc>
   <!-- EN: Bedroom: owners only -->
   <Locks_PresetBedroom>Chambre : propriétaires seulement</Locks_PresetBedroom>
-  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. -->
-  <Locks_PresetBedroomDesc>Seuls les propriétaires des lits de la chambre ou du dortoir derrière cette porte (et leurs mécanoïdes) peuvent passer. Pas de visiteurs, pas d'animaux. Suit les réattributions de lits.</Locks_PresetBedroomDesc>
+  <!-- EN: Only the owners of the beds in the bedroom or barracks behind this door (and their mechs) may pass. No visitors, no animals. Follows bed reassignments. Open to all colonists while no one owns a bed there. -->
+  <Locks_PresetBedroomDesc>Seuls les propriétaires des lits de la chambre ou du dortoir derrière cette porte (et leurs mécanoïdes) peuvent passer. Pas de visiteurs, pas d'animaux. Suit les réattributions de lits. Ouverte à tous les colons tant que personne n'y possède de lit.</Locks_PresetBedroomDesc>
   <!-- EN: Colonists only -->
   <Locks_PresetColonistsOnly>Colons seulement</Locks_PresetColonistsOnly>
   <!-- EN: Only free colonists may pass: no slaves, prisoners, visitors, animals or mechs. -->
