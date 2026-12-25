@@ -54,12 +54,35 @@ dotnet build src/Locks.csproj -c 1.6_DEBUG
 dotnet build Locks.slnx -c 1.7_DEBUG
 ```
 
-Always build every supported game version, never a single one: run `rim-mod-tool verify`, or
-`rim-mod-tool build` when you need the Debug configuration. Do not pass `--version` or build one
-`-c <version>_DEBUG` configuration to check a change; a change that compiles for one version can
-break another. Building specific versions also still ships them all into the single shared build
-folder, so a partial build leaves it with a mix of fresh and stale versions. Building all versions
-keeps it consistent.
+### Building
+
+Always run the full `rim-mod-tool build` and `rim-mod-tool verify` (all versions), not only the
+version you are working on. Code is shared across versions through `#if RW_X_Y` branches, so a
+change that compiles for one version can break another. Fix every compile error, warning and
+verify failure in any version. Do not use `-p:Deploy=false`.
+
+### A missing game directory is expected, not an issue
+
+"Deploy" means copying the built mod into the game's `Mods/` folder so it can be tested in
+game. It does not commit, push or publish anything.
+
+Only some game versions are installed on a given machine, usually just the `defaultVersion`
+(`GAME_DIR` points at it). For the other versions the build cannot see a matching game folder.
+It still compiles that version into `build/`, skips the copy into the game and says so, for
+example:
+
+- `GameDir '<GAME_DIR>' is game Y, not X; skipping deploy of the X build`
+
+This only means no install for that version is configured (`LocalPaths.props` has no matching
+`<GameDir Condition="'$(GameVersion)' == 'X.Y'">`). It is not a code problem. Do not clear or
+change `GAME_DIR`, change `versions.json` or the SDK because of it. Only add a per-version
+`<GameDir>` when the user provides that install path.
+
+When reporting, separate the two kinds of result:
+
+- Real failures (compile errors, warnings, verify checks): fix them in every version.
+- "No game directory / skipping deploy" for a version: expected. Say that version was built
+  but not copied to the game or tested in game, and do not count it as a failure.
 
 ## Source of truth
 
@@ -228,6 +251,25 @@ Applying patches:
   the mod is absent, and wrap it in `try`/`catch` that logs the error with the mod's name, so one
   failing compatibility patch does not break the rest.
 - Patches for only some game versions go inside `#if RW_...` blocks covering the whole patch class.
+
+## Implicit use
+
+Mark every type that is used from outside the compiled code, as seen by static analysis, with
+`[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]` (`JetBrains.Annotations`). That covers:
+
+- Mod API types other mods call or reference by reflection (public classes, interfaces, settings,
+  defs' `Worker`/`CompClass` types, and so on).
+- Harmony patch classes: the attribute patches and their `Prefix`/`Postfix`/`Transpiler`/`Finalizer`
+  methods are only ever called by Harmony, so they look unused without it.
+- Types and members the game instantiates or reads by name: `Def`/`Comp`/`ThingClass` classes
+  referenced from XML, and fields filled from XML or `ExposeData`.
+
+Put it on the type with `WithMembers` rather than on each member, so the members are covered too.
+
+Mark only types that are really used implicitly, that is, never referenced from the assembly's own
+code. A type the assembly uses explicitly does not get the attribute: the `Mod` class, for
+example, is referenced by the code (`Mod.Instance`), whereas Harmony patch classes are
+only discovered by `PatchAll`, so they need it.
 
 ## Translations
 
