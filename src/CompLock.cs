@@ -111,6 +111,14 @@ public class CompLock : ThingComp
     public override void PostDestroy(DestroyMode mode, Map? previousMap)
     {
         base.PostDestroy(mode, previousMap);
+        if (mode == DestroyMode.KillFinalize && previousMap is not null && parent.Faction == Faction.OfPlayer)
+        {
+            // The game may place a blueprint to rebuild the door; its link and settings wait for the new door. The
+            // link group is dissolved later if no blueprint came.
+            RebuiltDoors.Remember(parent, this, previousMap);
+            return;
+        }
+
         if (linkGroup == LockLinks.None || previousMap is null)
         {
             return;
@@ -173,6 +181,16 @@ public class CompLock : ThingComp
     public override void PostSpawnSetup(bool respawningAfterLoad)
     {
         base.PostSpawnSetup(respawningAfterLoad);
+        if (!respawningAfterLoad && !initialized && RebuiltDoors.Take(parent) is { } rebuilt)
+        {
+            // The door built in place of a destroyed one gets back its link and settings.
+            rebuilt.Data!.NextRoomOwnersRefresh = -1;
+            LockData = rebuilt.Data;
+            linkGroup = rebuilt.LinkGroup;
+            initialized = true;
+            parent.Map.reachability.ClearCache();
+        }
+
         if (!respawningAfterLoad && linkGroup != LockLinks.None)
         {
             // A reinstalled door takes the settings its link group has now.

@@ -1,6 +1,4 @@
-﻿using System.Reflection.Emit;
-using HarmonyLib;
-using Locks.HarmonyPatches;
+﻿using HarmonyLib;
 
 namespace Locks.CompatibilityPatches;
 
@@ -15,7 +13,7 @@ internal class SoS2
         if (doorDef is not null)
         {
             var harmony = new Harmony("Harmony_Locks_SoS2");
-            harmony.Patch(doorDef, transpiler: new HarmonyMethod(typeof(SoS2).GetMethod(nameof(AirLockTranspiler))));
+            harmony.Patch(doorDef, prefix: new HarmonyMethod(typeof(SoS2), nameof(AirLockPrefix)));
             Log.Message("Locks: SoS2 patched");
         }
         else
@@ -24,36 +22,10 @@ internal class SoS2
         }
     }
 
-    // LockUtility has several PawnCanOpen overloads: pick the (door, pawn) one explicitly.
-    private static readonly MethodInfo PawnCanOpenMethod = AccessTools.Method(typeof(LockUtility),
-        nameof(LockUtility.PawnCanOpen), [typeof(ThingWithComps), typeof(Pawn)]);
-
-    public static IEnumerable<CodeInstruction> AirLockTranspiler(ILGenerator gen, MethodBase mBase,
-        IEnumerable<CodeInstruction> instr)
+    // The airlock's own logic is replaced: the door lock rules decide who may open it.
+    public static bool AirLockPrefix(ThingWithComps __instance, Pawn __0, ref bool __result)
     {
-        OpCode[] codeToFind =
-        [
-            OpCodes.Ldarg_1,
-            OpCodes.Call,
-            OpCodes.Stloc_0
-        ];
-
-        string[] labelToFind =
-        [
-            "",
-            "Verse.AI.Group.Lord GetLord(Verse.Pawn)",
-            ""
-        ];
-        var step = 0;
-        foreach (var codeInst in instr)
-        {
-            yield return codeInst;
-            if (!HarmonyPatcher.IsFragment(codeToFind, labelToFind, codeInst, ref step)) 
-                continue;
-            yield return new CodeInstruction(OpCodes.Ldarg_0);
-            yield return new CodeInstruction(OpCodes.Ldarg_1);
-            yield return new CodeInstruction(OpCodes.Call, PawnCanOpenMethod);
-            yield return new CodeInstruction(OpCodes.Ret);
-        }
+        __result = LockUtility.PawnCanOpen(__instance, __0);
+        return false;
     }
 }

@@ -1,6 +1,5 @@
 using HarmonyLib;
 using System.Reflection;
-using System.Reflection.Emit;
 using JetBrains.Annotations;
 
 namespace Locks.HarmonyPatches;
@@ -158,8 +157,7 @@ public static class Patch_ImprisonSlaveIsPlayerOrder
         nameof(RestUtility.FindBedFor),
         [typeof(Pawn), typeof(Pawn), typeof(bool), typeof(bool), typeof(GuestStatus?)]);
 
-    private static readonly MethodInfo FindBedForOrder =
-        AccessTools.Method(typeof(PlayerOrders), nameof(PlayerOrders.FindBedForOrder));
+    internal static bool InTab;
 
     private static IEnumerable<MethodBase> TargetMethods()
     {
@@ -169,17 +167,42 @@ public static class Patch_ImprisonSlaveIsPlayerOrder
             PatchProcessor.GetOriginalInstructions(method).Any(instruction => instruction.Calls(FindBedFor)));
     }
 
-    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    private static void Prefix(out bool __state)
     {
-        foreach (var instruction in instructions)
-        {
-            if (instruction.Calls(FindBedFor))
-            {
-                instruction.opcode = OpCodes.Call;
-                instruction.operand = FindBedForOrder;
-            }
+        // Nested calls leave the outer scope alone.
+        __state = !InTab;
+        InTab = true;
+    }
 
-            yield return instruction;
+    private static Exception? Finalizer(Exception? __exception, bool __state)
+    {
+        if (__state)
+        {
+            InTab = false;
         }
+
+        return __exception;
+    }
+}
+
+/// <summary>The bed search of <see cref="Patch_ImprisonSlaveIsPlayerOrder" />, with the traveler ordered.</summary>
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+[HarmonyPatch(typeof(RestUtility), nameof(RestUtility.FindBedFor),
+    [typeof(Pawn), typeof(Pawn), typeof(bool), typeof(bool), typeof(GuestStatus?)])]
+public static class Patch_ImprisonSlaveBedSearchIsPlayerOrder
+{
+    private static void Prefix(Pawn traveler, out List<Pawn>? __state)
+    {
+        __state = Patch_ImprisonSlaveIsPlayerOrder.InTab ? PlayerOrders.BeginOrder(traveler) : null;
+    }
+
+    private static Exception? Finalizer(Exception? __exception, List<Pawn>? __state)
+    {
+        if (Patch_ImprisonSlaveIsPlayerOrder.InTab)
+        {
+            PlayerOrders.EndOrder(__state);
+        }
+
+        return __exception;
     }
 }

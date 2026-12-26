@@ -147,6 +147,9 @@ public class LocksGameComponent : GameComponent
 {
     public int nextLinkGroup = 1;
 
+    /// <summary>Destroyed doors waiting to be rebuilt. See <see cref="RebuiltDoors" />.</summary>
+    public List<RebuiltDoor> rebuilt = [];
+
     public LocksGameComponent(Game game)
     {
     }
@@ -154,5 +157,15 @@ public class LocksGameComponent : GameComponent
     public override void ExposeData()
     {
         Scribe_Values.Look(ref nextLinkGroup, ScribePrefix.Locks + "NextLinkGroup", 1);
+        Scribe_Collections.Look(ref rebuilt, ScribePrefix.Locks + "Rebuilt", LookMode.Deep);
+        rebuilt ??= [];
+    }
+
+    public override void GameComponentTick()
+    {
+        if (rebuilt.Count > 0 && Find.TickManager.TicksGame % 250 == 0)
+        {
+            RebuiltDoors.Cleanup();
+        }
     }
 }

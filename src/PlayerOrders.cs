@@ -91,22 +91,6 @@ public static class PlayerOrders
         orderPawns = previous;
     }
 
-    /// <summary><see cref="RestUtility.FindBedFor(Pawn, Pawn, bool, bool, GuestStatus?)" />, with the traveler ordered.</summary>
-    public static Building_Bed? FindBedForOrder(Pawn sleeper, Pawn traveler, bool checkSocialProperness,
-        bool ignoreOtherReservations, GuestStatus? guestStatus)
-    {
-        var previous = BeginOrder(traveler);
-        try
-        {
-            return RestUtility.FindBedFor(sleeper, traveler, checkSocialProperness, ignoreOtherReservations,
-                guestStatus);
-        }
-        finally
-        {
-            EndOrder(previous);
-        }
-    }
-
     internal static void ClearReachability(Pawn? pawn)
     {
         if (pawn is { Spawned: true, Map: { } map })

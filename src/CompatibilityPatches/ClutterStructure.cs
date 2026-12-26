@@ -1,5 +1,4 @@
-﻿using System.Reflection.Emit;
-using HarmonyLib;
+﻿using HarmonyLib;
 
 namespace Locks.CompatibilityPatches;
 
@@ -17,31 +16,18 @@ public class ClutterStructure
 
         var harmony = new Harmony("Harmony_Locks_ClutterStructure");
         harmony.Patch(method,
-            transpiler: new HarmonyMethod(typeof(ClutterStructure).GetMethod("DisableClutterTranspiler")));
+            prefix: new HarmonyMethod(typeof(ClutterStructure), nameof(DisableClutterPrefix)));
     }
 
-    public static IEnumerable<CodeInstruction> DisableClutterTranspiler(ILGenerator gen, MethodBase mBase,
-        IEnumerable<CodeInstruction> instr)
+    public static bool DisableClutterPrefix(Building_Door __instance, Pawn? __0, ref bool __result)
     {
-        var label = gen.DefineLabel();
-        yield return new CodeInstruction(OpCodes.Ldarg_0);
-        yield return new CodeInstruction(OpCodes.Ldarg_1);
-        yield return new CodeInstruction(OpCodes.Call, typeof(ClutterStructure).GetMethod(nameof(CanSurpass)));
-        yield return new CodeInstruction(OpCodes.Brfalse, label);
-        yield return new CodeInstruction(OpCodes.Ldc_I4_1);
-        yield return new CodeInstruction(OpCodes.Ret);
-
-        var first = true;
-        foreach (var ci in instr)
+        if (!CanSurpass(__instance, __0))
         {
-            if (first)
-            {
-                ci.labels.Add(label);
-                first = false;
-            }
-
-            yield return ci;
+            return true;
         }
+
+        __result = true;
+        return false;
     }
 
     public static bool CanSurpass(Building_Door door, Pawn? p)

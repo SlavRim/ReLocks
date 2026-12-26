@@ -6,13 +6,13 @@
         <ModName>Locks</ModName>
         <RootNamespace>Locks</RootNamespace>
         <PackageId>Sl4vP0weR.ReLocks</PackageId>
+        <Harmony>true</Harmony>
     </PropertyGroup>
 
     <ItemGroup>
         <Reference Include="0MultiplayerAPI">
             <HintPath>..\Libraries\0MultiplayerAPI.dll</HintPath>
         </Reference>
-        <PackageReference Include="Lib.Harmony" Version="2.3.3" ExcludeAssets="runtime" PrivateAssets="all"/>
         <PackageReference Include="System.Data.DataSetExtensions" Version="4.5.0"/>
     </ItemGroup>
 

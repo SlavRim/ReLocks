@@ -50,6 +50,16 @@ public class ExitPasses
 {
     private const int TrappedRefreshInterval = 250;
 
+    /// <summary>
+    ///   How long a pawn has to be shut in before it counts as trapped (about an hour of game time): a trader or
+    ///   visitor who walks into a room whose door is locked behind them, or a room whose other door is about to open,
+    ///   is not stuck yet, and should not react as if it were.
+    /// </summary>
+    private const int TrappedDelayTicks = 2500;
+
+    /// <summary>Game tick a pawn was first found shut in, until it is free again. Not saved: loading restarts the wait.</summary>
+    private readonly Dictionary<Pawn, int> shutInSince = [];
+
     private static readonly List<Pawn> NoPasses = [];
 
     private List<Slip> slips = [];
@@ -102,6 +112,8 @@ public class ExitPasses
                 trapped = NoPasses;
                 changed = true;
             }
+
+            shutInSince.Clear();
         }
 
         if (slips.Count > 0 || door is not Building_Door { Open: false })
@@ -109,7 +121,7 @@ public class ExitPasses
             changed |= TrackSlips(door, data, map, letOut);
         }
 
-        // Also right after loading, so pawns stuck in an older save get out without waiting.
+        // Also right after loading, which starts the wait of pawns already shut in.
         if (letOut && (dirty || door.IsHashIntervalTick(TrappedRefreshInterval)))
         {
             changed |= RefreshTrapped(door, data, map);
@@ -170,6 +182,7 @@ public class ExitPasses
         }
 
         slips.Clear();
+        shutInSince.Clear();
         trapped = NoPasses;
         friendlyPasses = NoPasses;
         hostilePasses = NoPasses;
@@ -320,6 +333,8 @@ public class ExitPasses
         var rect = door.OccupiedRect();
         var doorRooms = AdjacentRooms(door, map);
         var result = new List<Pawn>();
+        var now = Find.TickManager.TicksGame;
+        var shutIn = new List<Pawn>();
         if (doorRooms.Count > 0)
         {
             foreach (var pawn in map.mapPawns.AllPawnsSpawned)
@@ -335,6 +350,7 @@ public class ExitPasses
                     if (trapped.Contains(pawn))
                     {
                         result.Add(pawn);
+                        shutIn.Add(pawn);
                     }
 
                     continue;
@@ -347,8 +363,23 @@ public class ExitPasses
                     continue;
                 }
 
-                result.Add(pawn);
+                shutIn.Add(pawn);
+                if (!shutInSince.TryGetValue(pawn, out var since))
+                {
+                    shutInSince[pawn] = since = now;
+                }
+
+                // Only a pawn that stays shut in for a while is trapped; most are just waiting for a door.
+                if (now - since >= TrappedDelayTicks)
+                {
+                    result.Add(pawn);
+                }
             }
+        }
+
+        foreach (var pawn in shutInSince.Keys.Where(pawn => !shutIn.Contains(pawn)).ToList())
+        {
+            shutInSince.Remove(pawn);
         }
 
         if (LockUtility.Equals(trapped, result))

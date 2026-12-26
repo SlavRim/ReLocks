@@ -48,13 +48,13 @@ public static class LockUtility
 #if RW_1_4_OR_GREATER
     public static bool BiotechActive => ModsConfig.BiotechActive;
 #else
-        public static bool BiotechActive => false;
+    public static bool BiotechActive => false;
 #endif
 
 #if RW_1_5_OR_GREATER
     public static bool AnomalyActive => ModsConfig.AnomalyActive;
 #else
-        public static bool AnomalyActive => false;
+    public static bool AnomalyActive => false;
 #endif
 
     public static LockData? GetData(ThingWithComps? door)
