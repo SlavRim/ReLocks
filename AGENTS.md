@@ -30,7 +30,7 @@ The command examples below use `rim-mod-tool`; with the local tool, prefix them 
 
 ```powershell
 rim-mod-tool setup                       # detect RimWorld and write local paths/profiles
-rim-mod-tool sync                        # regenerate version-derived files
+rim-mod-tool sync                        # regenerate version-derived files only (update runs it too)
 rim-mod-tool build                       # build and deploy every supported version, debug configs
 rim-mod-tool build -c Release            # build and deploy every supported version, release configs
 rim-mod-tool build --version 1.7         # build one game version
@@ -39,7 +39,7 @@ rim-mod-tool verify                      # build all versions (Release) and vali
 rim-mod-tool verify --version 1.7 --no-build
 rim-mod-tool verify -c Debug             # validate the debug build instead
 rim-mod-tool package --build             # build Release and package a universal zip
-rim-mod-tool update                      # update SDK/tool pins to latest NuGet versions
+rim-mod-tool update                      # recommended: update SDK/tool pins to latest NuGet versions, then run sync
 rim-mod-tool update --check              # fail when pins are out of date
 rim-mod-tool version patch               # tag HEAD with the next vX.Y.Z (or minor, major, X.Y.Z) and push the tag
 rim-mod-tool publish --change-note TEXT  # build, verify, and upload to the Steam Workshop
@@ -88,10 +88,10 @@ When reporting, separate the two kinds of result:
 
 `versions.json` defines the supported game versions and `defaultVersion`.
 
-Edit `versions.json`, then run:
+Edit `versions.json`, then run (`update` also runs `sync`):
 
 ```powershell
-rim-mod-tool sync
+rim-mod-tool update
 ```
 
 The tool regenerates:
@@ -328,6 +328,26 @@ Keep every translation up to date whenever you work on the code:
   key too and silently drops the saved value. Before renaming a shipped field, keep its old key as
   a `const string` (`private const string OldMyField = "myField";`) and pass it to the Scribe call
   in `ExposeData`.
+
+## Code style
+
+This section applies to a mod that has an `.editorconfig`. Without one (a mod that never included it), the
+code style is not enforced: skip the steps below and match the surrounding code.
+
+`.editorconfig` in the solution root is the code style: read it, and its comments, for what the style is.
+`rim-mod-tool sync` replaces it with the latest shared one, so put rules for this mod only in
+`src/.editorconfig`.
+Follow it strictly in every file you write or change. Its rules are reported as build warnings (`IDE...`),
+but not all of them (wrapping and alignment are not), so after making changes, always run both steps
+from the solution root:
+
+1. `dotnet format style --severity warn` fixes the reported `IDE...` warnings (add `--diagnostics IDE0005`
+   and so on for one rule). Build again to confirm none remain.
+2. `dotnet jb cleanupcode Locks.slnx` applies the rest (wrapping, alignment). It reformats whole
+   files, so review the diff.
+
+If `dotnet jb` is not found, the `jb` tool is not in this mod's tool manifest: run `rim-mod-tool update`
+to add it (it installs a large package, so it can take a few minutes), then `dotnet tool restore`.
 
 ## Notes
 
