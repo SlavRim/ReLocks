@@ -29,9 +29,10 @@ public enum ExitPassKind
 ///     <item>
 ///       Trapped: a pawn is in a room it cannot leave by any door, however it got there (before this was tracked,
 ///       or the lock changed while it was inside). It may use the locked doors of that room. Confinement that is
-///       usually on purpose is left alone: prisoners, slaves, and roamer animals kept in by the door's animal rules.
-///       Those roamers don't get a pass for slipping through either, as vanilla gates never open for them: one that
-///       followed someone through the open gate stays where it got to.
+///       usually on purpose is left alone: prisoners in their own cell, slaves, and roamer animals kept in by the
+///       door's animal rules. Those roamers don't get a pass for slipping through either, as vanilla gates never open
+///       for them: one that followed someone through the open gate stays where it got to. A prisoner shut in
+///       another prisoner's cell is trapped like anyone else, see <see cref="IsInForeignCell" />.
 ///     </item>
 ///   </list>
 ///   A pawn the door only let in for a while (drafted, an emergency, ordered work, see
@@ -339,7 +340,7 @@ public class ExitPasses
         {
             foreach (var pawn in map.mapPawns.AllPawnsSpawned)
             {
-                if (!CanHoldPass(pawn) || pawn.IsPrisoner || pawn.IsSlave)
+                if (!CanHoldPass(pawn) || pawn.IsSlave)
                 {
                     continue;
                 }
@@ -358,7 +359,7 @@ public class ExitPasses
 
                 var room = pawn.GetRoom();
                 if (room is null || !doorRooms.Contains(room) || IsPennedOnPurpose(door, pawn) ||
-                    CanLeave(room, pawn))
+                    (pawn.IsPrisoner && !IsInForeignCell(pawn, room)) || CanLeave(room, pawn))
                 {
                     continue;
                 }
@@ -389,6 +390,32 @@ public class ExitPasses
 
         trapped = result.Count == 0 ? NoPasses : result;
         return true;
+    }
+
+    /// <summary>
+    ///   Whether a prisoner is in a cell that belongs to someone else: the room of its own bed is its cell, and
+    ///   without a bed, a room with a bed claimed by another prisoner is not. A prisoner shut in its own cell, or in a
+    ///   room nobody claimed, is locked in on purpose and gets no pass.
+    /// </summary>
+    private static bool IsInForeignCell(Pawn prisoner, Room room)
+    {
+        if (prisoner.ownership?.OwnedBed is { Spawned: true } own)
+        {
+            return own.GetRoom() != room;
+        }
+
+        foreach (var bed in room.ContainedBeds)
+        {
+            foreach (var owner in bed.OwnersForReading)
+            {
+                if (owner is not null && owner != prisoner && owner.IsPrisoner)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     /// <summary>A roamer that this door's animal rules keep in, the way a fence gate would.</summary>

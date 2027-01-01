@@ -44,8 +44,8 @@
   <Locks_ITabLockedDesc>门未上锁时，门锁设置不生效，任何能开门的角色都可以通行。</Locks_ITabLockedDesc>
   <!-- EN: Let trapped pawns out -->
   <Locks_LetTrappedOut>放被困者出去</Locks_LetTrappedOut>
-  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting. -->
-  <Locks_LetTrappedOutDesc>启用后，趁门为他人打开时溜进来的角色（跟随主人的宠物、访客、殖民者）可以通过此门再出去。被困在无法从任何一扇门离开的房间里的角色也可以，无论他们是怎么进去的；囚犯、奴隶以及被畜栏规则关住的动物仍会留在里面。敌对角色有单独的设置。</Locks_LetTrappedOutDesc>
+  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; slaves and animals kept in by the pens rule stay in, and so do prisoners in their own cell. A prisoner shut in another prisoner's cell is let out. Hostile pawns have their own setting. -->
+  <Locks_LetTrappedOutDesc>启用后，趁门为他人打开时溜进来的角色（跟随主人的宠物、访客、殖民者）可以通过此门再出去。被困在无法从任何一扇门离开的房间里的角色也可以，无论他们是怎么进去的；奴隶以及被畜栏规则关住的动物仍会留在里面，待在自己牢房里的囚犯也一样；被关在其他囚犯牢房里的囚犯则可以出来。敌对角色有单独的设置。</Locks_LetTrappedOutDesc>
   <!-- EN: Pawns that slip in stay trapped -->
   <Locks_TrappedStayIn>溜进来的角色会被困住</Locks_TrappedStayIn>
   <!-- EN: Let trapped hostiles out -->

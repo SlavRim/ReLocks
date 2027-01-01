@@ -44,8 +44,8 @@
   <Locks_ITabLockedDesc>施錠されていないドアでは設定が適用されず,ドアを開けられる者なら誰でも通れます.</Locks_ITabLockedDesc>
   <!-- EN: Let trapped pawns out -->
   <Locks_LetTrappedOut>閉じ込められた人物を出す</Locks_LetTrappedOut>
-  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; prisoners, slaves and animals kept in by the pens rule stay in. Hostile pawns have their own setting. -->
-  <Locks_LetTrappedOutDesc>有効にすると,ほかの誰かのためにドアが開いている間に紛れ込んだ者(主人について来たペット,訪問者,入植者)は,このドアを使って外へ戻れます.どのドアからも出られない部屋に閉じ込められた者も,入り方にかかわらず同様に出られます.ただし囚人,奴隷,ペンのルールで留められた家畜は中に残ります.敵対する人物には別の設定があります.</Locks_LetTrappedOutDesc>
+  <!-- EN: When enabled, anyone who slips through while the door is open for someone else (a pet following its master, a visitor, a colonist) may use this door to get back out. So may anyone stuck in a room they can't leave by any door, however they got there; slaves and animals kept in by the pens rule stay in, and so do prisoners in their own cell. A prisoner shut in another prisoner's cell is let out. Hostile pawns have their own setting. -->
+  <Locks_LetTrappedOutDesc>有効にすると,ほかの誰かのためにドアが開いている間に紛れ込んだ者(主人について来たペット,訪問者,入植者)は,このドアを使って外へ戻れます.どのドアからも出られない部屋に閉じ込められた者も,入り方にかかわらず同様に出られます.ただし奴隷,ペンのルールで留められた家畜,自分の独房にいる囚人は中に残ります.別の囚人の独房に閉じ込められた囚人は出られます.敵対する人物には別の設定があります.</Locks_LetTrappedOutDesc>
   <!-- EN: Pawns that slip in stay trapped -->
   <Locks_TrappedStayIn>紛れ込んだ人物は閉じ込められたまま</Locks_TrappedStayIn>
   <!-- EN: Let trapped hostiles out -->
