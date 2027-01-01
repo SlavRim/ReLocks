@@ -12,6 +12,8 @@ internal static class Translations
     public const string ChildrenLockDescription = "Lock_ChildrenLock_Description";
     public const string PrisonBreak = "Locks_PrisonBreak";
     public const string PrisonBreakDescription = "Locks_PrisonBreak_Description";
+    public const string PrisonersEatBeyondDoors = "Locks_PrisonersEatBeyondDoors";
+    public const string PrisonersEatBeyondDoorsDescription = "Locks_PrisonersEatBeyondDoors_Description";
     public const string SlaveRebel = "Locks_SlaveRebel";
     public const string SlaveRebelDescription = "Locks_SlaveRebel_Description";
     public const string AlwaysPensDoor = "Locks_AlwaysPensDoor";

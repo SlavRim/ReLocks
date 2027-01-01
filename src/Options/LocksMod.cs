@@ -26,6 +26,11 @@ internal class LocksMod : Mod
             Translations.PrisonBreakDescription.Translate());
         listingStandard.Gap(GAP_HEIGHT);
 
+        listingStandard.CheckboxLabeled(Translations.PrisonersEatBeyondDoors.Translate(),
+            ref LocksSettings.prisonersEatBeyondDoors,
+            Translations.PrisonersEatBeyondDoorsDescription.Translate());
+        listingStandard.Gap(GAP_HEIGHT);
+
         listingStandard.CheckboxLabeled(Translations.SlaveRebel.Translate(), ref LocksSettings.revoltRespectsLocks,
             Translations.SlaveRebelDescription.Translate());
         listingStandard.Gap(GAP_HEIGHT);

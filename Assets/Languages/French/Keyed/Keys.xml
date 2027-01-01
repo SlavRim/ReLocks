@@ -449,6 +449,10 @@
   <!-- Mod settings -->
   <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_PrisonBreak_Description>Si activé, les prisonniers en fuite ne peuvent utiliser que les portes qui les laissent passer. Si désactivé, ils ouvrent n'importe quelle porte, comme dans le jeu de base.</Locks_PrisonBreak_Description>
+  <!-- EN: Prisoners eat behind open doors -->
+  <Locks_PrisonersEatBeyondDoors>Les prisonniers mangent derrière les portes ouvertes</Locks_PrisonersEatBeyondDoors>
+  <!-- EN: When enabled, prisoners also eat in a room behind a door of their own room that lets them through, so prison cells can open onto a shared dining hall. When disabled, they only eat in their own room, as in vanilla (wardens bring them food). -->
+  <Locks_PrisonersEatBeyondDoors_Description>Si activé, les prisonniers mangent aussi dans une pièce située derrière une porte de leur pièce qui les laisse passer : les cellules peuvent ainsi donner sur un réfectoire commun. Si désactivé, ils ne mangent que dans leur propre pièce, comme dans le jeu de base (les gardiens leur apportent la nourriture).</Locks_PrisonersEatBeyondDoors_Description>
   <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_SlaveRebel_Description>Si activé, les esclaves rebelles ne peuvent utiliser que les portes qui les laissent passer. Si désactivé, ils ouvrent n'importe quelle porte, comme dans le jeu de base.</Locks_SlaveRebel_Description>
   <!-- EN: Reset to defaults -->

@@ -424,6 +424,10 @@
   <Locks_MechsNoneDesc>Żaden mechanoid nie może przejść.</Locks_MechsNoneDesc>
   <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_PrisonBreak_Description>Gdy włączone, więźniowie uciekający z więzienia mogą używać tylko drzwi, które ich przepuszczają. Gdy wyłączone, otwierają dowolne drzwi, jak w podstawowej grze.</Locks_PrisonBreak_Description>
+  <!-- EN: Prisoners eat behind open doors -->
+  <Locks_PrisonersEatBeyondDoors>Więźniowie jedzą za otwartymi drzwiami</Locks_PrisonersEatBeyondDoors>
+  <!-- EN: When enabled, prisoners also eat in a room behind a door of their own room that lets them through, so prison cells can open onto a shared dining hall. When disabled, they only eat in their own room, as in vanilla (wardens bring them food). -->
+  <Locks_PrisonersEatBeyondDoors_Description>Gdy włączone, więźniowie jedzą także w pomieszczeniu za drzwiami swojego pomieszczenia, które ich przepuszczają, dzięki czemu cele mogą prowadzić do wspólnej stołówki. Gdy wyłączone, jedzą tylko we własnym pomieszczeniu, jak w podstawowej grze (strażnicy przynoszą im jedzenie).</Locks_PrisonersEatBeyondDoors_Description>
   <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_SlaveRebel_Description>Gdy włączone, buntujący się niewolnicy mogą używać tylko drzwi, które ich przepuszczają. Gdy wyłączone, otwierają dowolne drzwi, jak w podstawowej grze.</Locks_SlaveRebel_Description>
   <!-- EN: Reset to defaults -->

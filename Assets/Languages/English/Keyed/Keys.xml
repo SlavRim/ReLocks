@@ -237,6 +237,8 @@
 
   <!-- Mod settings -->
   <Locks_PrisonBreak_Description>When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla.</Locks_PrisonBreak_Description>
+  <Locks_PrisonersEatBeyondDoors>Prisoners eat behind open doors</Locks_PrisonersEatBeyondDoors>
+  <Locks_PrisonersEatBeyondDoors_Description>When enabled, prisoners also eat in a room behind a door of their own room that lets them through, so prison cells can open onto a shared dining hall. When disabled, they only eat in their own room, as in vanilla (wardens bring them food).</Locks_PrisonersEatBeyondDoors_Description>
   <Locks_SlaveRebel_Description>When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla.</Locks_SlaveRebel_Description>
   <Locks_ResetSettings>Reset to defaults</Locks_ResetSettings>
 

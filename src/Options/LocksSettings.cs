@@ -8,6 +8,7 @@ public class LocksSettings : ModSettings
 
     public static int childLockAge = DefaultChildLockAge;
     public static bool prisonerBreakRespectsLock = true;
+    public static bool prisonersEatBeyondDoors = true;
     public static bool revoltRespectsLocks = true;
     public static bool alwaysPensDoor;
     public static bool anomaliesIgnoreLocks = true;
@@ -18,6 +19,7 @@ public class LocksSettings : ModSettings
     {
         childLockAge = DefaultChildLockAge;
         prisonerBreakRespectsLock = true;
+        prisonersEatBeyondDoors = true;
         revoltRespectsLocks = true;
         alwaysPensDoor = false;
         anomaliesIgnoreLocks = true;
@@ -30,6 +32,7 @@ public class LocksSettings : ModSettings
         Scribe_Values.Look(ref childLockAge, ScribePrefix.Locks + nameof(childLockAge), DefaultChildLockAge, true);
 
         Scribe_Values.Look(ref prisonerBreakRespectsLock, ScribePrefix.Locks + "BreakRespectsLocks", true, true);
+        Scribe_Values.Look(ref prisonersEatBeyondDoors, ScribePrefix.Locks + nameof(prisonersEatBeyondDoors), true, true);
         Scribe_Values.Look(ref revoltRespectsLocks, ScribePrefix.Locks + "RevoltRespectLocks", true, true);
 
         Scribe_Values.Look(ref alwaysPensDoor, ScribePrefix.Locks + "AlwaysPensDoor", false, true);
@@ -45,6 +48,7 @@ public class LocksSettings : ModSettings
         builder.AppendLine("|----|----|");
         builder.AppendLine($"|childLockAge|{childLockAge}|");
         builder.AppendLine($"|prisonerBreakRespectsLock|{prisonerBreakRespectsLock}|");
+        builder.AppendLine($"|prisonersEatBeyondDoors|{prisonersEatBeyondDoors}|");
         builder.AppendLine($"|revoltRespectsLocks|{revoltRespectsLocks}|");
         builder.AppendLine($"|alwaysPensDoor|{alwaysPensDoor}|");
         builder.AppendLine($"|anomaliesIgnoreLocks|{anomaliesIgnoreLocks}|");

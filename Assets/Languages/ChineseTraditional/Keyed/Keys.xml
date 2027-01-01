@@ -449,6 +449,10 @@
   <!-- Mod settings -->
   <!-- EN: When enabled, prisoners breaking out can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_PrisonBreak_Description>啟用後，逃獄的俘虜只能使用會放行他們的門。停用時，他們會像原版一樣打開任何門。</Locks_PrisonBreak_Description>
+  <!-- EN: Prisoners eat behind open doors -->
+  <Locks_PrisonersEatBeyondDoors>俘虜可在放行門後的房間進食</Locks_PrisonersEatBeyondDoors>
+  <!-- EN: When enabled, prisoners also eat in a room behind a door of their own room that lets them through, so prison cells can open onto a shared dining hall. When disabled, they only eat in their own room, as in vanilla (wardens bring them food). -->
+  <Locks_PrisonersEatBeyondDoors_Description>啟用後，俘虜也會在所處房間中會放行他們的門後面的房間裡進食，因此牢房可以通往共用的餐廳。停用時，他們只在自己的房間裡進食，與原版一樣（由獄卒送餐）。</Locks_PrisonersEatBeyondDoors_Description>
   <!-- EN: When enabled, rebelling slaves can only use doors that let them through. When disabled, they open any door, as in vanilla. -->
   <Locks_SlaveRebel_Description>啟用後，叛亂的奴隸只能使用會放行他們的門。停用時，他們會像原版一樣打開任何門。</Locks_SlaveRebel_Description>
   <!-- EN: Reset to defaults -->
